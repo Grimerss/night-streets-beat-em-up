@@ -2,7 +2,10 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Night Streets: Panther &amp; Jaguar — 32-Bit Beat 'Em Up</title>
   <style>
     :root {
@@ -26,19 +29,43 @@
 
     html, body {
       width: 100%;
+      height: 100dvh;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #stage-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #050a14;
+      flex-shrink: 0;
     }
 
     #game-canvas {
       display: block;
-      width: 100vw;
-      height: 100vh;
+      max-width: 100%;
+      max-height: 100%;
       image-rendering: auto;
       cursor: crosshair;
+      touch-action: none;
     }
 
     /* HUD */
@@ -396,11 +423,326 @@
       box-shadow: 0 10px 26px rgba(255, 34, 61, 0.45);
     }
     #play-btn:hover { filter: brightness(1.08); }
+
+    /* =========================================================================
+       MOBILE TOUCH CONTROLS & RESPONSIVE LAYOUT
+       ========================================================================= */
+    #touch-controls {
+      display: none;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 20;
+      pointer-events: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 8px max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      touch-action: none;
+    }
+
+    body.touch-mode #touch-controls { display: flex; }
+    body.touch-mode #hud-bottom { display: none; }
+    body.touch-mode #game-canvas { cursor: default; }
+    body:not(.playing) #touch-controls { display: none !important; }
+
+    .kb-chips { display: flex; flex-wrap: wrap; gap: inherit; }
+    .touch-chips { display: none; flex-wrap: wrap; gap: inherit; }
+    body.touch-mode .kb-chips { display: none; }
+    body.touch-mode .touch-chips { display: flex; }
+
+    /* Portrait Phone Cabinet Mode: top HUD + unstretched arena + dedicated control deck */
+    body.portrait-mobile.playing {
+      justify-content: flex-start;
+      background: radial-gradient(circle at 50% 78%, rgba(20, 32, 62, 0.55), #050812 72%);
+    }
+    body.portrait-mobile.playing #hud {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+      flex-shrink: 0;
+    }
+    body.portrait-mobile.playing #stage-wrap {
+      width: 100%;
+      height: auto;
+      border-top: 1px solid rgba(0, 229, 255, 0.24);
+      border-bottom: 1px solid rgba(255, 34, 61, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+    body.portrait-mobile.playing #hud-center {
+      position: fixed;
+      top: var(--stage-top, 82px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(320px, calc(100vw - 20px));
+      pointer-events: none;
+      z-index: 15;
+    }
+    body.portrait-mobile.playing #touch-controls {
+      display: flex;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      pointer-events: auto;
+      background: linear-gradient(180deg, rgba(8, 13, 26, 0.75), rgba(5, 8, 16, 0.98));
+    }
+
+    .tc-left, .tc-right {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      touch-action: none;
+    }
+
+    #joy-zone {
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    #joy-base {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(22, 34, 64, 0.72), rgba(8, 12, 24, 0.86));
+      border: 2px solid rgba(0, 229, 255, 0.36);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), inset 0 0 18px rgba(0, 229, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.12s;
+    }
+    #joy-base.active {
+      border-color: rgba(0, 229, 255, 0.85);
+      box-shadow: 0 6px 26px rgba(0, 229, 255, 0.28), inset 0 0 20px rgba(0, 229, 255, 0.22);
+    }
+
+    .joy-arrows span {
+      position: absolute;
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.28);
+      font-weight: 900;
+      pointer-events: none;
+    }
+    .joy-arrows span:nth-child(1) { top: 7px; left: 50%; transform: translateX(-50%); }
+    .joy-arrows span:nth-child(2) { right: 8px; top: 50%; transform: translateY(-50%); }
+    .joy-arrows span:nth-child(3) { bottom: 7px; left: 50%; transform: translateX(-50%); }
+    .joy-arrows span:nth-child(4) { left: 8px; top: 50%; transform: translateY(-50%); }
+
+    #joy-knob {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #72f2ff, #0095c8 65%, #074166);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7), 0 0 14px rgba(0, 229, 255, 0.45);
+      transform: translate3d(0, 0, 0);
+      pointer-events: none;
+    }
+
+    .tc-right {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .tc-utility-row, .tc-combat-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+    }
+
+    .tc-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.06s, filter 0.08s, box-shadow 0.08s;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .tc-btn .tc-ico { font-size: 13px; line-height: 1; }
+    .tc-btn .tc-lbl { font-size: 9px; line-height: 1; opacity: 0.94; }
+    .tc-btn.active {
+      transform: scale(0.92);
+      filter: brightness(1.26);
+    }
+    .tc-btn.disabled {
+      opacity: 0.42;
+      filter: grayscale(0.5);
+    }
+
+    .tc-punch {
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 86, 108, 0.92), rgba(168, 12, 34, 0.92));
+      border-color: rgba(255, 165, 178, 0.72);
+      box-shadow: 0 6px 20px rgba(255, 34, 61, 0.42);
+    }
+    .tc-punch .tc-ico { font-size: 15px; }
+    .tc-punch .tc-lbl { font-size: 10px; }
+
+    .tc-kick {
+      width: 58px;
+      height: 58px;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 145, 58, 0.9), rgba(176, 66, 8, 0.92));
+      border-color: rgba(255, 200, 130, 0.65);
+    }
+
+    .tc-special {
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 214, 70, 0.92), rgba(178, 102, 0, 0.92));
+      border-color: rgba(255, 240, 140, 0.78);
+      color: #140d00;
+    }
+    .tc-special .tc-lbl { color: #140d00; }
+
+    .tc-jump {
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 35% 30%, rgba(44, 212, 255, 0.88), rgba(10, 96, 148, 0.9));
+      border-color: rgba(145, 238, 255, 0.68);
+    }
+
+    .tc-block {
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 35% 30%, rgba(104, 148, 235, 0.88), rgba(34, 58, 120, 0.92));
+      border-color: rgba(164, 198, 255, 0.65);
+    }
+    .tc-block.active {
+      border-color: #4ef4ff;
+      box-shadow: 0 0 18px rgba(78, 244, 255, 0.65);
+    }
+
+    .tc-heal {
+      width: 52px;
+      height: 44px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 35% 30%, rgba(56, 224, 128, 0.9), rgba(12, 118, 58, 0.92));
+      border-color: rgba(154, 255, 196, 0.68);
+    }
+
+    /* Compact Mobile & Landscape Phone Adjustments */
+    @media (max-width: 920px), (max-height: 520px) {
+      #hud {
+        padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+      }
+      .hud-top { gap: 6px; }
+      .hud-card { padding: 6px 8px; border-radius: 8px; }
+      #player-card {
+        min-width: 0;
+        flex: 1 1 0;
+        max-width: 310px;
+        gap: 7px;
+        overflow: hidden;
+      }
+      #hud-portrait { width: 38px; height: 38px; border-radius: 6px; }
+      .bars-col { min-width: 0; overflow: hidden; gap: 3px; }
+      .bar-head { font-size: 9.5px; gap: 4px; }
+      .bar-track { height: 7px; }
+      .mini-stats { gap: 6px; font-size: 9px; white-space: nowrap; }
+      #hud-center { max-width: 220px; gap: 4px; }
+      #go-banner { font-size: 11px; padding: 4px 10px; }
+      #hud-right { flex: 0 0 auto; gap: 4px; }
+      .score-row { gap: 6px; }
+      #score-val { font-size: 16px; }
+      #combo-badge { font-size: 11px; padding: 1px 6px; }
+      .hud-btns { gap: 4px; }
+      .btn { font-size: 10px; padding: 4px 7px; min-height: 26px; }
+      .show-xs { display: none; }
+
+      /* Responsive Overlay Menu */
+      #overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      }
+      .menu-card {
+        margin: auto;
+        padding: 14px;
+        border-radius: 12px;
+      }
+      .kicker { font-size: 10px; margin-bottom: 4px; }
+      .title { font-size: clamp(20px, 5.2vw, 28px); margin-bottom: 4px; }
+      .subtitle { font-size: 11.5px; line-height: 1.38; margin-bottom: 10px; }
+      .fighters-grid { gap: 8px; margin-bottom: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      .fighter-card { padding: 8px 10px; gap: 10px; border-radius: 10px; }
+      .fighter-preview { width: 72px; height: 72px; border-radius: 8px; }
+      .fighter-info h3 { font-size: 14px; margin-bottom: 2px; }
+      .fighter-tag { font-size: 9px; padding: 1px 6px; margin-bottom: 4px; }
+      .fighter-info p { font-size: 10.5px; line-height: 1.32; }
+      .controls-strip { gap: 5px; margin-bottom: 10px; font-size: 10px; }
+      .ctrl-chip { padding: 4px 7px; }
+      #end-stats { gap: 6px; margin-bottom: 10px; }
+      .stat-tile { padding: 7px 6px; }
+      .stat-tile .val { font-size: 17px; }
+      #play-btn { padding: 11px 16px; font-size: 14px; }
+    }
+
+    .show-xs { display: none; }
+
+    @media (max-width: 560px) {
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+      .hud-top { gap: 5px; }
+      #player-card { padding: 5px 6px; gap: 6px; }
+      #hud-portrait { width: 34px; height: 34px; }
+      .bar-head { font-size: 9px; }
+      .mini-stats { gap: 5px; font-size: 8.5px; }
+      #hud-right { padding: 5px 6px; }
+      .btn { font-size: 9.5px; padding: 4px 5.5px; }
+      #joy-zone { width: 132px; height: 132px; }
+      #joy-base { width: 104px; height: 104px; }
+      #joy-knob { width: 44px; height: 44px; }
+      .tc-utility-row, .tc-combat-row { gap: 7px; }
+      .tc-punch { width: 64px; height: 64px; }
+      .tc-kick { width: 55px; height: 55px; }
+      .tc-special { width: 50px; height: 50px; }
+      .tc-jump { width: 52px; height: 52px; }
+      .tc-jump .tc-lbl { font-size: 8px; letter-spacing: 0; }
+      .tc-block { width: 48px; height: 48px; }
+      .tc-heal { width: 48px; height: 40px; }
+    }
+
+    @media (max-height: 480px) {
+      #joy-zone { width: 122px; height: 122px; }
+      #joy-base { width: 96px; height: 96px; }
+      #joy-knob { width: 40px; height: 40px; }
+      .tc-right { gap: 6px; }
+      .tc-utility-row, .tc-combat-row { gap: 6px; }
+      .tc-punch { width: 58px; height: 58px; }
+      .tc-kick { width: 50px; height: 50px; }
+      .tc-special { width: 46px; height: 46px; }
+      .tc-block { width: 44px; height: 44px; }
+      .tc-jump { width: 48px; height: 48px; }
+      .tc-jump .tc-lbl { font-size: 7.5px; letter-spacing: 0; }
+      .tc-heal { width: 46px; height: 36px; }
+    }
   </style>
 </head>
 <body>
-  <canvas id="game-canvas"></canvas>
-
   <div id="hud">
     <div class="hud-top">
       <div class="hud-card" id="player-card">
@@ -412,13 +754,13 @@
           </div>
           <div class="bar-track"><div class="bar-fill" id="green-hp-fill"></div><div class="bar-fill" id="hp-fill"></div></div>
           <div class="bar-head">
-            <span style="color:var(--gold)">⚡ ЯРОСТЬ (SPECIAL)</span>
+            <span style="color:var(--gold)">⚡ ЯРОСТЬ<span class="hide-xs"> (SPECIAL)</span></span>
             <span id="rage-text">100%</span>
           </div>
           <div class="bar-track" style="height:8px"><div class="bar-fill" id="rage-fill"></div></div>
           <div class="mini-stats">
             <span>ЖИЗНИ: <b id="lives-val" style="color:#fff">3</b></span>
-            <span>ПОВЕРЖЕНО: <b id="kills-val" style="color:#ffd470">0</b></span>
+            <span><span class="hide-xs">ПОВЕРЖЕНО:</span><span class="show-xs">СБИТО:</span> <b id="kills-val" style="color:#ffd470">0</b></span>
             <span id="zone-label" style="color:#85d9ff">ЗОНА 1/3</span>
           </div>
         </div>
@@ -450,6 +792,51 @@
 
     <div id="hud-bottom">
       <b>WASD</b> Ходьба · <b>Y</b> Комбо (1-2-3) · <b>U</b> Удар ногами · <b>I</b> Защита · <b>O</b> Лечение · <b>Space</b> Прыжок · <b>Shift</b> Супер (зелёное HP) · <b>Tab</b> Скин
+    </div>
+  </div>
+
+  <div id="stage-wrap">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="touch-controls" aria-hidden="true">
+    <div class="tc-left">
+      <div id="joy-zone">
+        <div id="joy-base">
+          <div class="joy-arrows"><span>▲</span><span>▶</span><span>▼</span><span>◀</span></div>
+          <div id="joy-knob"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tc-right">
+      <div class="tc-utility-row">
+        <button type="button" class="tc-btn tc-heal" id="mbtn-heal">
+          <span class="tc-ico">+40</span>
+          <span class="tc-lbl">ЛЕЧ.</span>
+        </button>
+        <button type="button" class="tc-btn tc-block" id="mbtn-block">
+          <span class="tc-ico">БЛОК</span>
+          <span class="tc-lbl">ЩИТ</span>
+        </button>
+        <button type="button" class="tc-btn tc-jump" id="mbtn-jump">
+          <span class="tc-ico">▲</span>
+          <span class="tc-lbl">ПРЫЖОК</span>
+        </button>
+      </div>
+      <div class="tc-combat-row">
+        <button type="button" class="tc-btn tc-special" id="mbtn-special">
+          <span class="tc-ico">⚡</span>
+          <span class="tc-lbl">СУПЕР</span>
+        </button>
+        <button type="button" class="tc-btn tc-kick" id="mbtn-kick">
+          <span class="tc-ico">НОГА</span>
+          <span class="tc-lbl">УДАР</span>
+        </button>
+        <button type="button" class="tc-btn tc-punch" id="mbtn-punch">
+          <span class="tc-ico">РУКА</span>
+          <span class="tc-lbl">КОМБО</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -488,12 +875,21 @@
       </div>
 
       <div class="controls-strip" id="controls-strip">
-        <div class="ctrl-chip"><b>WASD</b> Ходьба (2.5D улица)</div>
-        <div class="ctrl-chip"><b>Y</b> Удар руками (комбо)</div>
-        <div class="ctrl-chip"><b>U</b> Удар ногами</div>
-        <div class="ctrl-chip"><b>I</b> Защита (блок)</div>
-        <div class="ctrl-chip"><b>O</b> Лечение (+40 HP)</div>
-        <div class="ctrl-chip"><b>Space · Shift · Tab</b> Прыжок · Супер · Скин</div>
+        <div class="kb-chips">
+          <div class="ctrl-chip"><b>WASD</b> Ходьба (2.5D улица)</div>
+          <div class="ctrl-chip"><b>Y</b> Удар руками (комбо)</div>
+          <div class="ctrl-chip"><b>U</b> Удар ногами</div>
+          <div class="ctrl-chip"><b>I</b> Защита (блок)</div>
+          <div class="ctrl-chip"><b>O</b> Лечение (+40 HP)</div>
+          <div class="ctrl-chip"><b>Space · Shift · Tab</b> Прыжок · Супер · Скин</div>
+        </div>
+        <div class="touch-chips">
+          <div class="ctrl-chip"><b>Стик слева</b> 2.5D ходьба</div>
+          <div class="ctrl-chip"><b>Рука / Нога</b> Комбо и пинки</div>
+          <div class="ctrl-chip"><b>Блок</b> Держать для защиты</div>
+          <div class="ctrl-chip"><b>Леч. +40</b> Стоит 35 Ярости</div>
+          <div class="ctrl-chip"><b>Прыжок · ⚡ Супер</b> Атака в воздухе / спецприём</div>
+        </div>
       </div>
 
       <button id="play-btn">В БОЙ!</button>
@@ -521,16 +917,91 @@
 
       const HD_SCALE = 2;
 
+      let touchMode = new URLSearchParams(window.location.search).get('mobile') === '1'
+        || window.innerWidth <= 920
+        || window.matchMedia('(pointer: coarse)').matches;
+      let hudSkinKey = 'panther';
+      let hudMuted = false;
+
+      function getViewportSize() {
+        const vv = window.visualViewport;
+        return {
+          w: Math.round(vv ? vv.width : window.innerWidth),
+          h: Math.round(vv ? vv.height : window.innerHeight)
+        };
+      }
+
+      function syncHudButtonLabels() {
+        const skinBtn = document.getElementById('btn-skin');
+        const muteBtn = document.getElementById('btn-mute');
+        if (!skinBtn || !muteBtn) return;
+        const compact = getViewportSize().w <= 600;
+        const heroName = hudSkinKey === 'jaguar' ? 'ЯГУАР' : 'ПАНТЕРА';
+        skinBtn.textContent = compact ? 'СКИН' : `СКИН: ${heroName}`;
+        muteBtn.textContent = compact ? (hudMuted ? 'ЗВУК: ✕' : 'ЗВУК') : (hudMuted ? 'ЗВУК: ВЫКЛ' : 'ЗВУК: ВКЛ');
+      }
+
       function resizeCanvas() {
-        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-        VW = Math.max(560, Math.min(1120, Math.round(VH * aspect)));
-        canvas.width = VW * HD_SCALE;
-        canvas.height = VH * HD_SCALE;
+        const { w: availW, h: availH } = getViewportSize();
+        const aspect = availW / Math.max(1, availH);
+        const isPortrait = aspect < 1.15;
+        const isTouchActive = touchMode || availW <= 920 || window.matchMedia('(pointer: coarse)').matches;
+
+        document.body.classList.toggle('touch-mode', isTouchActive);
+        document.body.classList.toggle('portrait-mobile', isPortrait);
+
+        const playingNow = document.body.classList.contains('playing');
+        if (isPortrait && playingNow) {
+          VW = 640;
+          const hudNode = document.getElementById('hud');
+          const hudH = hudNode ? Math.ceil(hudNode.getBoundingClientRect().height) : 0;
+          const minDeckH = Math.max(200, Math.min(265, Math.round(availH * 0.31)));
+          const maxStageH = Math.max(210, availH - hudH - minDeckH);
+          let dispH = Math.min(Math.round(availW * (VH / VW)), maxStageH);
+          let dispW = Math.round(dispH * (VW / VH));
+          if (dispW > availW) {
+            dispW = availW;
+            dispH = Math.round(dispW * (VH / VW));
+          }
+          canvas.style.width = `${dispW}px`;
+          canvas.style.height = `${dispH}px`;
+          document.documentElement.style.setProperty('--stage-top', `${hudH + 6}px`);
+        } else if (isPortrait) {
+          VW = 640;
+          let dispW = availW;
+          let dispH = Math.round(dispW * (VH / VW));
+          if (dispH > availH) {
+            dispH = availH;
+            dispW = Math.round(dispH * (VW / VH));
+          }
+          canvas.style.width = `${dispW}px`;
+          canvas.style.height = `${dispH}px`;
+        } else {
+          VW = Math.max(600, Math.min(1120, Math.round(VH * aspect)));
+          let dispW = availW;
+          let dispH = Math.round(dispW * (VH / VW));
+          if (dispH > availH) {
+            dispH = availH;
+            dispW = Math.round(dispH * (VW / VH));
+          }
+          canvas.style.width = `${dispW}px`;
+          canvas.style.height = `${dispH}px`;
+        }
+
+        const targetW = VW * HD_SCALE;
+        const targetH = VH * HD_SCALE;
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
         ctx.setTransform(HD_SCALE, 0, 0, HD_SCALE, 0, 0);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
+        syncHudButtonLabels();
       }
       window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 60));
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -2605,19 +3076,149 @@
 
       function setSkin(skinKey) {
         player.skin = skinKey;
+        hudSkinKey = skinKey;
         pickPantherBtn.classList.toggle('selected', skinKey === 'panther');
         pickJaguarBtn.classList.toggle('selected', skinKey === 'jaguar');
         const name = skinKey === 'panther' ? 'ПАНТЕРА' : 'ЯГУАР';
         hudHeroName.textContent = name;
         hudHeroName.style.color = skinKey === 'panther' ? '#ff6b7f' : '#ffc94d';
-        btnSkin.textContent = `СКИН: ${name}`;
+        syncHudButtonLabels();
         drawSkinPreview(hudPortrait, skinKey, 0);
       }
+
+      function toggleMute() {
+        sfx.setMuted(!sfx.muted);
+        hudMuted = sfx.muted;
+        syncHudButtonLabels();
+      }
       setSkin('panther');
+
+      const joyZoneEl = document.getElementById('joy-zone');
+      const joyBaseEl = document.getElementById('joy-base');
+      const joyKnobEl = document.getElementById('joy-knob');
+      const mbtnPunchEl = document.getElementById('mbtn-punch');
+      const mbtnKickEl = document.getElementById('mbtn-kick');
+      const mbtnJumpEl = document.getElementById('mbtn-jump');
+      const mbtnBlockEl = document.getElementById('mbtn-block');
+      const mbtnSpecialEl = document.getElementById('mbtn-special');
+      const mbtnHealEl = document.getElementById('mbtn-heal');
+
+      const touchJoy = { x: 0, y: 0 };
+      let joyPointerId = null;
+      let joyCenter = { x: 0, y: 0 };
+      const blockPointers = new Set();
+      let touchBlock = false;
+
+      function resetTouchInputs() {
+        joyPointerId = null;
+        touchJoy.x = 0;
+        touchJoy.y = 0;
+        if (joyKnobEl) joyKnobEl.style.transform = 'translate3d(0, 0, 0)';
+        if (joyBaseEl) joyBaseEl.classList.remove('active');
+        blockPointers.clear();
+        touchBlock = false;
+        [mbtnPunchEl, mbtnKickEl, mbtnJumpEl, mbtnBlockEl, mbtnSpecialEl, mbtnHealEl].forEach((b) => {
+          if (b) b.classList.remove('active');
+        });
+      }
+
+      function updateJoyFromPoint(clientX, clientY) {
+        const dx = clientX - joyCenter.x;
+        const dy = clientY - joyCenter.y;
+        const maxR = 34;
+        const deadR = 11;
+        const dist = Math.hypot(dx, dy);
+        const clamped = dist > maxR ? maxR / dist : 1;
+        const kx = dx * clamped;
+        const ky = dy * clamped;
+        joyKnobEl.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
+
+        if (dist < deadR) {
+          touchJoy.x = 0;
+          touchJoy.y = 0;
+        } else {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          touchJoy.x = Math.abs(nx) >= 0.36 ? Math.sign(nx) : 0;
+          touchJoy.y = Math.abs(ny) >= 0.36 ? Math.sign(ny) : 0;
+        }
+      }
+
+      joyZoneEl.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (gameState !== 'playing' || joyPointerId !== null) return;
+        sfx.init();
+        joyPointerId = e.pointerId;
+        try { joyZoneEl.setPointerCapture(e.pointerId); } catch (_) {}
+        const rect = joyBaseEl.getBoundingClientRect();
+        joyCenter = { x: rect.left + rect.width * 0.5, y: rect.top + rect.height * 0.5 };
+        joyBaseEl.classList.add('active');
+        updateJoyFromPoint(e.clientX, e.clientY);
+      });
+
+      const handleJoyMove = (e) => {
+        if (e.pointerId !== joyPointerId) return;
+        e.preventDefault();
+        updateJoyFromPoint(e.clientX, e.clientY);
+      };
+      const handleJoyEnd = (e) => {
+        if (e.pointerId !== joyPointerId) return;
+        joyPointerId = null;
+        touchJoy.x = 0;
+        touchJoy.y = 0;
+        joyKnobEl.style.transform = 'translate3d(0, 0, 0)';
+        joyBaseEl.classList.remove('active');
+      };
+      joyZoneEl.addEventListener('pointermove', handleJoyMove);
+      joyZoneEl.addEventListener('pointerup', handleJoyEnd);
+      joyZoneEl.addEventListener('pointercancel', handleJoyEnd);
+      joyZoneEl.addEventListener('lostpointercapture', handleJoyEnd);
+
+      function bindTouchAction(btn, onDown, isHold = false) {
+        if (!btn) return;
+        const activeIds = isHold ? blockPointers : new Set();
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (gameState !== 'playing') return;
+          sfx.init();
+          activeIds.add(e.pointerId);
+          btn.classList.add('active');
+          try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          if (isHold) touchBlock = activeIds.size > 0;
+          else onDown();
+        });
+        const release = (e) => {
+          if (!activeIds.has(e.pointerId)) return;
+          activeIds.delete(e.pointerId);
+          if (isHold) touchBlock = activeIds.size > 0;
+          if (activeIds.size === 0) btn.classList.remove('active');
+        };
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointercancel', release);
+        btn.addEventListener('lostpointercapture', release);
+      }
+
+      bindTouchAction(mbtnPunchEl, () => player.buffer.press('attack'));
+      bindTouchAction(mbtnKickEl, () => player.buffer.press('kick'));
+      bindTouchAction(mbtnJumpEl, () => player.buffer.press('jump'));
+      bindTouchAction(mbtnSpecialEl, () => player.buffer.press('special'));
+      bindTouchAction(mbtnHealEl, () => triggerHeal());
+      bindTouchAction(mbtnBlockEl, null, true);
+
+      window.addEventListener('touchstart', () => {
+        sfx.init();
+        if (!touchMode) {
+          touchMode = true;
+          resizeCanvas();
+        }
+      }, { passive: true });
+      window.addEventListener('blur', resetTouchInputs);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) resetTouchInputs(); });
 
       function startMission() {
         sfx.init();
         victoryQueued = false;
+        resetTouchInputs();
         buildStageAndEntities();
         Object.assign(player, {
           x: 130, y: 416, z: 0, vx: 0, vy: 0, vz: 0, facing: 1,
@@ -2629,6 +3230,10 @@
         });
         player.buffer.actions.clear();
         player.hitSet.clear();
+        document.body.classList.add('playing');
+        hudEl.style.display = 'block';
+        overlayEl.classList.add('hidden');
+        resizeCanvas();
         levelManager.reset(VW, 0, 0);
         const zOpt = new URLSearchParams(window.location.search).get('zone');
         if (zOpt === '2') {
@@ -2644,16 +3249,17 @@
         bossCardEl.style.display = 'none';
         goBannerEl.style.display = 'none';
         gameState = 'playing';
-        overlayEl.classList.add('hidden');
-        hudEl.style.display = 'block';
         setSkin(player.skin);
         if (document.activeElement) document.activeElement.blur();
       }
 
       function showEndScreen(victory) {
         gameState = victory ? 'victory' : 'gameover';
+        document.body.classList.remove('playing');
+        resetTouchInputs();
         hudEl.style.display = 'none';
         overlayEl.classList.remove('hidden');
+        resizeCanvas();
         fightersGridEl.style.display = 'grid';
         controlsStripEl.style.display = 'none';
         endStatsEl.style.display = 'grid';
@@ -2663,19 +3269,22 @@
         menuTitleEl.innerHTML = victory ? 'УЛИЦА <span>ЗАЧИЩЕНА!</span>' : 'НОКАУТ · <span>ПОПРОБУЙ ЕЩЁ</span>';
         menuSubEl.textContent = victory
           ? 'Все банды разбиты! Можешь выбрать другой скин и повторить зачистку.'
-          : 'Жизни закончились. Выбери бойца и бей комбо + супер-удары (Shift)!';
+          : 'Жизни закончились. Выбери бойца и бей комбо + супер-удары!';
         playBtn.textContent = 'ИГРАТЬ СНОВА';
       }
 
       function openMenu() {
         gameState = 'menu';
+        document.body.classList.remove('playing');
+        resetTouchInputs();
         hudEl.style.display = 'none';
         overlayEl.classList.remove('hidden');
+        resizeCanvas();
         fightersGridEl.style.display = 'grid';
         controlsStripEl.style.display = 'flex';
         endStatsEl.style.display = 'none';
         menuTitleEl.innerHTML = 'NIGHT STREETS: <span>PANTHER &amp; JAGUAR</span>';
-        menuSubEl.textContent = 'Выбери одного из двух главных бойцов для прорыва по ночному Гарлему. Второй боец остаётся в меню как скин (переключить можно здесь или по клавише Tab прямо в бою). Ломай синие бочки по улице — внутри лежат аптечки-энергетики!';
+        menuSubEl.textContent = 'Выбери одного из двух главных бойцов для прорыва по ночному Гарлему. Второй боец остаётся в меню как скин (переключить можно прямо в бою). Ломай синие бочки по улице — внутри лежат аптечки-энергетики!';
         playBtn.textContent = 'В БОЙ!';
       }
 
@@ -2684,10 +3293,7 @@
       playBtn.addEventListener('click', startMission);
       btnMenu.addEventListener('click', openMenu);
       btnSkin.addEventListener('click', () => setSkin(player.skin === 'panther' ? 'jaguar' : 'panther'));
-      btnMute.addEventListener('click', () => {
-        sfx.setMuted(!sfx.muted);
-        btnMute.textContent = sfx.muted ? 'ЗВУК: ВЫКЛ' : 'ЗВУК: ВКЛ';
-      });
+      btnMute.addEventListener('click', toggleMute);
 
       const keys = Object.create(null);
 
@@ -2717,15 +3323,14 @@
         } else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyF') {
           player.buffer.press('special');
         } else if (e.code === 'KeyM') {
-          sfx.setMuted(!sfx.muted);
-          btnMute.textContent = sfx.muted ? 'ЗВУК: ВЫКЛ' : 'ЗВУК: ВКЛ';
+          toggleMute();
         }
       });
 
       window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
-      canvas.addEventListener('mousedown', (e) => {
-        if (gameState !== 'playing') return;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (gameState !== 'playing' || e.pointerType !== 'mouse') return;
         sfx.init();
         const rect = canvas.getBoundingClientRect();
         const mx = cam.x + ((e.clientX - rect.left) / rect.width) * VW;
@@ -3174,9 +3779,11 @@
         }
         player.rage = Math.min(100, player.rage + dt * 3.5);
 
-        const moveX = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
-        const moveY = (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0) - (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0);
-        const wantBlock = Boolean(keys['KeyI'] || keys['KeyL']);
+        const kbX = (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0);
+        const kbY = (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0) - (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0);
+        const moveX = clamp(kbX + touchJoy.x, -1, 1);
+        const moveY = clamp(kbY + touchJoy.y, -1, 1);
+        const wantBlock = Boolean(keys['KeyI'] || keys['KeyL'] || touchBlock);
 
         // Special cancel available from neutral, walk, block, or any grounded attack!
         if (['IDLE', 'WALK', 'BLOCK', 'ATTACK', 'KICK'].includes(player.state) && player.buffer.consume('special')) {
@@ -3207,7 +3814,7 @@
               player.vy = 0;
             } else if (moveX !== 0 || moveY !== 0) {
               if (player.state !== 'WALK') changePlayerState('WALK');
-              if (moveX !== 0) player.facing = moveX;
+              if (moveX !== 0) player.facing = moveX > 0 ? 1 : -1;
               player.vx = moveX * 190;
               player.vy = moveY * 124;
               player.walkDist += Math.hypot(player.vx, player.vy) * dt * 0.042;
@@ -3221,7 +3828,7 @@
           case 'JUMP': {
             player.vx = moveX * 190 * 0.85;
             player.vy = moveY * 124 * 0.5;
-            if (moveX !== 0) player.facing = moveX;
+            if (moveX !== 0) player.facing = moveX > 0 ? 1 : -1;
             if (player.buffer.consume('attack') || player.buffer.consume('kick')) {
               changePlayerState('AIR_ATTACK');
             }
@@ -3395,6 +4002,8 @@
         scoreValEl.textContent = player.score.toLocaleString('ru-RU');
         comboBadgeEl.textContent = `x${player.combo}`;
         zoneLabelEl.textContent = `ЗОНА ${Math.min(3, levelManager.currentZoneIndex + 1)}/3`;
+        if (mbtnHealEl) mbtnHealEl.classList.toggle('disabled', player.rage < 35 || (player.hp >= player.maxHp && player.greenHp <= 0));
+        if (mbtnSpecialEl) mbtnSpecialEl.classList.toggle('disabled', player.hp <= 1);
       }
 
       // =========================================================================
