@@ -19,26 +19,27 @@
       --muted: #9eb0d4;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
     }
 
     html, body {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      height: 100dvh;
       height: 100%;
       overflow: hidden;
       overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      touch-action: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -506,6 +507,17 @@
       touch-action: none;
     }
 
+    #overlay, #overlay * {
+      touch-action: manipulation;
+    }
+    #overlay {
+      touch-action: pan-y;
+    }
+
+    .btn {
+      touch-action: manipulation;
+    }
+
     #joy-base {
       position: relative;
       width: 112px;
@@ -518,6 +530,7 @@
       align-items: center;
       justify-content: center;
       transition: border-color 0.12s;
+      pointer-events: none;
     }
     #joy-base.active {
       border-color: rgba(0, 229, 255, 0.85);
@@ -579,8 +592,8 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-    .tc-btn .tc-ico { font-size: 13px; line-height: 1; }
-    .tc-btn .tc-lbl { font-size: 9px; line-height: 1; opacity: 0.94; }
+    .tc-btn .tc-ico { font-size: 13px; line-height: 1; pointer-events: none; }
+    .tc-btn .tc-lbl { font-size: 9px; line-height: 1; opacity: 0.94; pointer-events: none; }
     .tc-btn.active {
       transform: scale(0.92);
       filter: brightness(1.26);
@@ -924,11 +937,14 @@
       let hudMuted = false;
 
       function getViewportSize() {
-        const vv = window.visualViewport;
         return {
-          w: Math.round(vv ? vv.width : window.innerWidth),
-          h: Math.round(vv ? vv.height : window.innerHeight)
+          w: Math.round(document.documentElement.clientWidth || window.innerWidth),
+          h: Math.round(document.documentElement.clientHeight || window.innerHeight)
         };
+      }
+
+      function resetViewportScroll() {
+        if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0);
       }
 
       function syncHudButtonLabels() {
@@ -998,10 +1014,18 @@
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         syncHudButtonLabels();
+        resetViewportScroll();
       }
       window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('scroll', resetViewportScroll, { passive: true });
       window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 60));
-      if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+          resetViewportScroll();
+          resizeCanvas();
+        });
+        window.visualViewport.addEventListener('scroll', resetViewportScroll, { passive: true });
+      }
       resizeCanvas();
 
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -3205,13 +3229,40 @@
       bindTouchAction(mbtnHealEl, () => triggerHeal());
       bindTouchAction(mbtnBlockEl, null, true);
 
-      window.addEventListener('touchstart', () => {
+      window.addEventListener('touchstart', (e) => {
         sfx.init();
         if (!touchMode) {
           touchMode = true;
           resizeCanvas();
         }
-      }, { passive: true });
+        if (gameState === 'playing' && !e.target.closest('button, #joy-zone')) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      ['gesturestart', 'gesturechange', 'gestureend', 'dblclick'].forEach((evt) => {
+        document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+      });
+
+      document.addEventListener('touchmove', (e) => {
+        if (gameState === 'playing' || !e.target.closest('#overlay')) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      let lastTouchEndTime = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = performance.now();
+        if (
+          e.target.closest('#touch-controls')
+          || e.target.closest('#stage-wrap')
+          || (now - lastTouchEndTime < 420 && !e.target.closest('button.btn, #overlay'))
+        ) {
+          e.preventDefault();
+        }
+        lastTouchEndTime = now;
+      }, { passive: false });
+
       window.addEventListener('blur', resetTouchInputs);
       document.addEventListener('visibilitychange', () => { if (document.hidden) resetTouchInputs(); });
 
