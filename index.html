@@ -438,6 +438,69 @@
     }
     #play-btn:hover { filter: brightness(1.08); }
 
+    /* Story Cut-In Banner */
+    #story-banner {
+      display: none;
+      margin: 8px auto 0;
+      max-width: 560px;
+      padding: 9px 14px;
+      background: linear-gradient(95deg, rgba(10, 14, 26, 0.94), rgba(24, 16, 42, 0.92));
+      border: 1px solid rgba(255, 184, 0, 0.55);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      animation: storySlide 0.24s ease-out;
+    }
+    @keyframes storySlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .story-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .story-skip { font-size: 9px; color: var(--muted); font-weight: 700; }
+    .story-text { font-size: 12.5px; line-height: 1.35; color: #eef3ff; font-weight: 600; }
+
+    /* Chapter Selector Row */
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stage-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .stage-btn:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+    .stage-btn.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.2);
+    }
+    .stage-num { font-size: 9.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--cyan); text-transform: uppercase; }
+    .stage-name { font-size: 12px; font-weight: 800; color: #fff; margin: 1px 0; }
+    .stage-boss { font-size: 10px; color: var(--muted); }
+
     /* =========================================================================
        MOBILE TOUCH CONTROLS & RESPONSIVE LAYOUT
        ========================================================================= */
@@ -733,6 +796,13 @@
       .stat-tile { padding: 7px 6px; }
       .stat-tile .val { font-size: 17px; }
       #play-btn { padding: 11px 16px; font-size: 14px; }
+      .stages-row { gap: 6px; margin-bottom: 9px; }
+      .stage-btn { padding: 6px 7px; }
+      .stage-num { font-size: 8.5px; }
+      .stage-name { font-size: 10.5px; }
+      .stage-boss { font-size: 9px; }
+      #story-banner { margin-top: 5px; padding: 6px 10px; }
+      .story-text { font-size: 11px; }
     }
 
     .show-xs { display: none; }
@@ -799,7 +869,7 @@
           <div class="mini-stats">
             <span>ЖИЗНИ: <b id="lives-val" style="color:#fff">3</b></span>
             <span><span class="hide-xs">ПОВЕРЖЕНО:</span><span class="show-xs">СБИТО:</span> <b id="kills-val" style="color:#ffd470">0</b></span>
-            <span id="zone-label" style="color:#85d9ff">ЗОНА 1/3</span>
+            <span id="zone-label" style="color:#85d9ff">УР. 1/3 · 1/3</span>
           </div>
         </div>
       </div>
@@ -827,6 +897,11 @@
           <button class="btn" id="btn-menu">МЕНЮ</button>
         </div>
       </div>
+    </div>
+
+    <div id="story-banner" title="Нажми, чтобы скрыть">
+      <div class="story-head"><span id="story-chapter">ГЛАВА 1 · ПЕРЕУЛОК ГАРЛЕМА</span><span class="story-skip">НАЖМИ ЧТОБЫ СКРЫТЬ ✕</span></div>
+      <div class="story-text" id="story-text">Банда Костолома перекрыла переулки Гарлема. Выбей врагов и доберись до выхода!</div>
     </div>
 
     <div id="hud-bottom">
@@ -897,6 +972,24 @@
         <div class="stat-tile"><div class="val" id="stat-combo">x1</div><div class="lbl">МАКС. КОМБО</div></div>
       </div>
 
+      <div class="stages-row" id="stages-row">
+        <button type="button" class="stage-btn selected" data-stage="0">
+          <div class="stage-num">Уровень 1</div>
+          <div class="stage-name">Переулок Гарлема</div>
+          <div class="stage-boss">Босс: Шрам</div>
+        </button>
+        <button type="button" class="stage-btn" data-stage="1">
+          <div class="stage-num">Уровень 2</div>
+          <div class="stage-name">Клуб METRO</div>
+          <div class="stage-boss">Босс: Диджей Молот</div>
+        </button>
+        <button type="button" class="stage-btn" data-stage="2">
+          <div class="stage-num">Уровень 3</div>
+          <div class="stage-name">Бункер ROXXON</div>
+          <div class="stage-boss">Финал: Костолом</div>
+        </button>
+      </div>
+
       <div class="fighters-grid" id="fighters-grid">
         <button type="button" class="fighter-card selected" id="pick-panther">
           <canvas class="fighter-preview" id="preview-panther" width="128" height="128"></canvas>
@@ -951,7 +1044,7 @@
       const VH = 520;
       let VW = 840;
 
-      const LEVEL_W = 4600;
+      let LEVEL_W = 2800;
       const SIDEWALK_Y = 286;
       const CURB_Y = 340;
       const WALK_TOP = 338;
@@ -2373,6 +2466,88 @@
         });
       }
 
+      const variantCache = new Map();
+
+      function shiftSpriteHSL(data, hueDeg, satMult, valMult) {
+        const hRad = (hueDeg * Math.PI) / 180;
+        const cosA = Math.cos(hRad), sinA = Math.sin(hRad);
+        const r0 = 0.299, g0 = 0.587, b0 = 0.114;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 24) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+          // Preserve crisp black ink outlines and near-white highlights/teeth
+          if (maxC < 40 || (minC > 224 && maxC - minC < 26)) continue;
+          const lum = r * r0 + g * g0 + b * b0;
+          const c0 = r - lum, c1 = g - lum, c2 = b - lum;
+          // Standard YIQ/luminance hue + saturation rotation
+          const nr = lum + (cosA + (1 - cosA) * r0) * c0 * satMult + (sinA * -0.328) * c1 * satMult + (sinA * 1.25) * c2 * satMult;
+          const ng = lum + (sinA * 0.143) * c0 * satMult + (cosA + (1 - cosA) * g0) * c1 * satMult + (sinA * -0.283) * c2 * satMult;
+          const nb = lum + (sinA * -0.787) * c0 * satMult + (sinA * 0.415) * c1 * satMult + (cosA + (1 - cosA) * b0) * c2 * satMult;
+          data[i] = Math.max(0, Math.min(255, nr * valMult));
+          data[i + 1] = Math.max(0, Math.min(255, ng * valMult));
+          data[i + 2] = Math.max(0, Math.min(255, nb * valMult));
+        }
+      }
+
+      const VARIANT_SPECS = {
+        white:        { fill: '#ffffff' },
+        ghostPanther: { fill: '#ff3858' },
+        ghostJaguar:  { fill: '#ffd24d' },
+        darkKO:       { hue: 0,   sat: 0.72, val: 0.84 },
+        thrower:      { hue: 248, sat: 1.38, val: 1.04 },
+        scarBoss:     { hue: -24, sat: 1.48, val: 1.05 },
+        clubBoss:     { hue: 185, sat: 1.52, val: 1.08 },
+        boss:         { hue: -10, sat: 1.36, val: 1.04 },
+        bossRage:     { hue: -18, sat: 1.72, val: 1.12 }
+      };
+
+      function getCachedVariant(baseKey, img, mode) {
+        if (!mode || !img || !img.complete || img.naturalWidth === 0) return img;
+        const cKey = `${baseKey}|${mode}`;
+        const hit = variantCache.get(cKey);
+        if (hit) return hit;
+
+        const spec = VARIANT_SPECS[mode];
+        if (!spec) return img;
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const off = document.createElement('canvas');
+        off.width = w; off.height = h;
+        const oc = off.getContext('2d');
+        oc.imageSmoothingEnabled = false;
+        oc.drawImage(img, 0, 0);
+
+        if (spec.fill) {
+          oc.globalCompositeOperation = 'source-atop';
+          oc.fillStyle = spec.fill;
+          oc.fillRect(0, 0, w, h);
+        } else {
+          try {
+            const imgData = oc.getImageData(0, 0, w, h);
+            shiftSpriteHSL(imgData.data, spec.hue, spec.sat, spec.val);
+            oc.putImageData(imgData, 0, 0);
+          } catch (_) {
+            oc.globalCompositeOperation = 'source-atop';
+            oc.fillStyle = 'rgba(255, 70, 90, 0.25)';
+            oc.fillRect(0, 0, w, h);
+          }
+        }
+        variantCache.set(cKey, off);
+        return off;
+      }
+
+      function easeOutCubic(t) {
+        const inv = 1 - clamp(t, 0, 1);
+        return 1 - inv * inv * inv;
+      }
+
+      function computeStrikeCurve(p) {
+        const t = clamp(p, 0, 1);
+        if (t < 0.16) return -(t / 0.16) * 0.85;
+        if (t < 0.42) return -0.25 + easeOutCubic((t - 0.16) / 0.26) * 1.25;
+        return Math.pow(1 - (t - 0.42) / 0.58, 1.35);
+      }
+
       function resolvePoseKey(charKey, statePose, state = null) {
         if (state && state.walking && (statePose === 'idle' || statePose === 'Idle')) {
           const wf = Math.abs(Math.floor(state.walkPhase || 0)) % 6;
@@ -2397,71 +2572,99 @@
 
       function drawAnimatedSprite(ctx, charKey, state) {
         const resolvedKey = resolvePoseKey(charKey, state.pose, state);
-        const img = charImages[resolvedKey] || charImages[charKey];
+        const rawImg = charImages[resolvedKey] || charImages[charKey];
         const meta = CHAR_META[resolvedKey] || CHAR_META[charKey];
-        if (!img || !img.complete || img.naturalWidth === 0) return;
+        if (!rawImg || !rawImg.complete || rawImg.naturalWidth === 0) return;
 
+        const img = state.variant ? getCachedVariant(resolvedKey, rawImg, state.variant) : rawImg;
         const hasPoseArt = resolvedKey !== charKey;
-        const w = img.naturalWidth || meta.w;
-        const h = img.naturalHeight || meta.h;
+        const w = rawImg.naturalWidth || meta.w;
+        const h = rawImg.naturalHeight || meta.h;
         const scaleM = state.scale || 1.0;
 
         let dx = 0, dy = 0, rot = 0, sx = 1, sy = 1;
         const breathe = Math.sin((state.time || 0) * 4.2 + (state.phase || 0));
+        const p = clamp(state.poseProgress !== undefined ? state.poseProgress : 0.34, 0, 1);
 
         if (state.pose === 'hurt') {
-          dx = -9; dy = -2; rot = -0.17; sx = 0.96; sy = 1.02;
-        } else if (hasPoseArt) {
-          if (state.pose === 'jab' || state.pose === 'cross' || state.pose === 'Attack') {
-            dx = 5;
-          } else if (state.pose === 'uppercut') {
-            dx = charKey === 'panther' ? 6 : 10;
-            dy = charKey === 'panther' ? -10 : -14;
-            rot = charKey === 'jaguar' ? -0.09 : 0;
-          } else if (state.pose === 'kick' || state.pose === 'jumpKick') {
-            dx = 7;
-            dy = state.pose === 'jumpKick' ? -4 : 0;
-          } else if (state.pose === 'windup') {
-            dx = -4;
-          }
+          const recoil = Math.sin(p * Math.PI) * 0.78 + (1 - p) * 0.38;
+          dx = -10 * recoil; dy = -3 * recoil; rot = -0.18 * recoil;
+          sx = 1 - 0.04 * recoil; sy = 1 + 0.03 * recoil;
         } else if (state.pose === 'block') {
-          dx = -4; dy = 2; rot = -0.04; sx = 1.07; sy = 0.91;
-        } else if (state.pose === 'jab') {
-          dx = 14; rot = 0.11; sx = 1.06; sy = 0.96;
-        } else if (state.pose === 'cross') {
-          dx = 22; rot = 0.15; sx = 1.09; sy = 0.95;
+          const pulse = 0.5 + 0.5 * Math.sin((state.time || 0) * 9);
+          dx = -4; dy = 2 + pulse * 1.1; rot = -0.045;
+          sx = hasPoseArt ? 1.02 : 1.06; sy = hasPoseArt ? 0.97 : 0.92;
+        } else if (state.pose === 'jab' || state.pose === 'cross' || state.pose === 'Attack') {
+          const curve = computeStrikeCurve(p);
+          const reach = hasPoseArt
+            ? (state.pose === 'cross' ? 11 : (state.pose === 'Attack' ? 9.5 : 8))
+            : (charKey === 'heavy' ? 23 : (state.pose === 'cross' ? 22 : 15));
+          dx = curve * reach;
+          rot = curve * (hasPoseArt ? (state.pose === 'cross' ? 0.07 : 0.05) : 0.14);
+          sx = 1 + Math.max(0, curve) * (hasPoseArt ? 0.045 : 0.08) - Math.max(0, -curve) * 0.03;
+          sy = 1 - Math.max(0, curve) * (hasPoseArt ? 0.035 : 0.05) + Math.max(0, -curve) * 0.03;
         } else if (state.pose === 'uppercut') {
-          dx = 12; dy = -18; rot = -0.08; sx = 0.94; sy = 1.09;
+          const coil = p < 0.20 ? easeOutCubic(p / 0.20) : 0;
+          const launch = p >= 0.20 ? Math.sin(clamp((p - 0.20) / 0.58, 0, 1) * Math.PI) : 0;
+          dx = -coil * 4 + launch * (hasPoseArt ? 10 : 14);
+          dy = coil * 5 - launch * (hasPoseArt ? 16 : 22);
+          rot = coil * 0.05 - launch * (charKey === 'jaguar' ? 0.11 : 0.08);
+          sx = 1 + coil * 0.04 - launch * 0.045;
+          sy = 1 - coil * 0.05 + launch * 0.085;
         } else if (state.pose === 'kick' || state.pose === 'jumpKick') {
-          dx = 16; dy = state.pose === 'kick' ? -14 : 0; rot = -0.32; sx = 1.04; sy = 0.97;
-        } else if (state.pose === 'jump') {
-          rot = 0.08; sx = 0.95; sy = 1.06;
-        } else if (state.pose === 'Attack') {
-          dx = charKey === 'heavy' ? 22 : 16;
-          rot = charKey === 'heavy' ? 0.16 : 0.13;
-          sx = 1.07; sy = 0.96;
+          const curve = computeStrikeCurve(p);
+          dx = curve * (hasPoseArt ? 10 : 16);
+          dy = state.pose === 'jumpKick' ? -4 : -Math.max(0, curve) * (hasPoseArt ? 4 : 14);
+          rot = (hasPoseArt ? -0.05 : -0.30) * Math.max(0, curve) + Math.min(0, curve) * 0.05;
+          sx = 1 + Math.max(0, curve) * 0.05;
+          sy = 1 - Math.max(0, curve) * 0.03;
         } else if (state.pose === 'windup') {
-          dx = -8; rot = -0.11; sx = 1.04; sy = 0.96;
+          const e = easeOutCubic(p);
+          dx = -e * (hasPoseArt ? 7 : 10);
+          dy = e * 3.5;
+          rot = -e * (hasPoseArt ? 0.075 : 0.12);
+          sx = 1 + e * 0.04;
+          sy = 1 - e * 0.05;
+        } else if (state.pose === 'jump') {
+          rot = 0.07; sx = 0.96; sy = 1.05;
         } else if (state.walking) {
           const wp = state.walkPhase || 0;
-          dy = -Math.abs(Math.sin(wp)) * 5.2;
-          rot = 0.045 + Math.sin(wp) * 0.042;
-          sx = 1 + Math.cos(wp * 2) * 0.02;
-          sy = 1 - Math.cos(wp * 2) * 0.02;
+          const stride = Math.sin(wp);
+          const bounce = Math.abs(stride);
+          if (hasPoseArt) {
+            dy = -Math.pow(bounce, 1.35) * (state.dashing ? 5.2 : 2.8);
+            rot = (state.dashing ? 0.13 : 0.03) + stride * 0.022;
+            dx = state.dashing ? 6 : 0;
+            sx = 1 + (state.dashing ? 0.055 : 0) - Math.cos(wp * 2) * 0.015;
+            sy = 1 - (state.dashing ? 0.04 : 0) + Math.cos(wp * 2) * 0.016;
+          } else {
+            dy = -bounce * 5.2;
+            rot = (state.dashing ? 0.14 : 0.045) + stride * 0.042;
+            sx = 1 + Math.cos(wp * 2) * 0.02;
+            sy = 1 - Math.cos(wp * 2) * 0.02;
+          }
         } else {
-          sy = 1 + breathe * 0.015;
-          sx = 1 - breathe * 0.01;
+          dy = breathe * 1.35;
+          sy = 1 + breathe * 0.018;
+          sx = 1 - breathe * 0.012;
         }
+
+        const anchorX = -Math.round(w * meta.anchorX);
+        const anchorY = -h + 2;
 
         ctx.save();
         ctx.translate(dx, dy);
         ctx.scale(scaleM, scaleM);
         ctx.rotate(rot);
         ctx.scale(sx, sy);
-        if (state.filter) ctx.filter = state.filter;
         const prevSmooth = ctx.imageSmoothingEnabled;
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, -Math.round(w * meta.anchorX), -h + 2);
+        ctx.drawImage(img, anchorX, anchorY);
+        if ((state.flashAlpha || 0) > 0.02) {
+          const flashMask = getCachedVariant(resolvedKey, rawImg, 'white');
+          ctx.globalAlpha = clamp(state.flashAlpha, 0, 1);
+          ctx.drawImage(flashMask, anchorX, anchorY);
+        }
         ctx.imageSmoothingEnabled = prevSmooth;
         ctx.restore();
 
@@ -2694,6 +2897,7 @@
         buffer: new InputBuffer(0.15),
         hitSet: new Set(),
         walkDist: 0,
+        lastStepFrame: -1,
         score: 0,
         combo: 1,
         maxCombo: 1,
@@ -2735,11 +2939,13 @@
       }
 
       const ENEMY_CONFIG = {
-        fast:    { radius: 20, maxHp: 48,  speedX: 128, speedY: 92, attackRangeX: 54,  attackRangeY: 22, attackDamage: 9,  windupDuration: 0.28, attackDuration: 0.24, recoverDuration: 0.45 },
-        normal:  { radius: 22, maxHp: 68,  speedX: 84,  speedY: 62, attackRangeX: 58,  attackRangeY: 22, attackDamage: 12, windupDuration: 0.36, attackDuration: 0.26, recoverDuration: 0.55 },
-        thrower: { radius: 20, maxHp: 56,  speedX: 104, speedY: 86, attackRangeX: 280, attackRangeY: 24, attackDamage: 14, windupDuration: 0.44, attackDuration: 0.26, recoverDuration: 1.25 },
-        heavy:   { radius: 28, maxHp: 145, speedX: 60,  speedY: 56, attackRangeX: 70,  attackRangeY: 24, attackDamage: 17, windupDuration: 0.48, attackDuration: 0.30, recoverDuration: 0.68 },
-        boss:    { radius: 32, maxHp: 380, speedX: 84,  speedY: 66, attackRangeX: 78,  attackRangeY: 26, attackDamage: 22, windupDuration: 0.42, attackDuration: 0.30, recoverDuration: 0.48 }
+        fast:     { radius: 20, maxHp: 48,  speedX: 128, speedY: 92, attackRangeX: 54,  attackRangeY: 22, attackDamage: 9,  windupDuration: 0.28, attackDuration: 0.24, recoverDuration: 0.45 },
+        normal:   { radius: 22, maxHp: 68,  speedX: 84,  speedY: 62, attackRangeX: 58,  attackRangeY: 22, attackDamage: 12, windupDuration: 0.36, attackDuration: 0.26, recoverDuration: 0.55 },
+        thrower:  { radius: 20, maxHp: 56,  speedX: 104, speedY: 86, attackRangeX: 280, attackRangeY: 24, attackDamage: 14, windupDuration: 0.44, attackDuration: 0.26, recoverDuration: 1.25 },
+        heavy:    { radius: 28, maxHp: 145, speedX: 60,  speedY: 56, attackRangeX: 70,  attackRangeY: 24, attackDamage: 17, windupDuration: 0.48, attackDuration: 0.30, recoverDuration: 0.68, isHeavyClass: true },
+        scarBoss: { radius: 30, maxHp: 240, speedX: 72,  speedY: 60, attackRangeX: 74,  attackRangeY: 24, attackDamage: 18, windupDuration: 0.44, attackDuration: 0.30, recoverDuration: 0.56, isBoss: true, isHeavyClass: true, baseSprite: 'heavy', variant: 'scarBoss', rageVariant: 'boss', scale: 1.14, bossTitle: '🥊 ГЛАВАРЬ РАЙОНА: ШРАМ', rageTitle: '🥊 ШРАМ · ЯРОСТЬ!', bossSkills: false },
+        clubBoss: { radius: 31, maxHp: 310, speedX: 80,  speedY: 64, attackRangeX: 76,  attackRangeY: 25, attackDamage: 20, windupDuration: 0.42, attackDuration: 0.30, recoverDuration: 0.50, isBoss: true, isHeavyClass: true, baseSprite: 'heavy', variant: 'clubBoss', rageVariant: 'clubBoss', scale: 1.18, bossTitle: '🎧 БОСС КЛУБА: ДИДЖЕЙ МОЛОТ', rageTitle: '🎧 ДИДЖЕЙ МОЛОТ · ПЕРЕГРУЗ!', bossSkills: true },
+        boss:     { radius: 32, maxHp: 420, speedX: 86,  speedY: 68, attackRangeX: 78,  attackRangeY: 26, attackDamage: 22, windupDuration: 0.40, attackDuration: 0.30, recoverDuration: 0.46, isBoss: true, isHeavyClass: true, baseSprite: 'heavy', variant: 'boss', rageVariant: 'bossRage', scale: 1.24, bossTitle: '☠ ГЛАВАРЬ БАНДЫ: КОСТОЛОМ (БОСС)', rageTitle: '☠ КОСТОЛОМ · ЯРОСТЬ!', bossSkills: true }
       };
 
       const enemyDirector = new EnemyDirector(2);
@@ -2748,6 +2954,16 @@
         constructor(kind, x, y) {
           const cfg = ENEMY_CONFIG[kind] || ENEMY_CONFIG.normal;
           this.kind = kind;
+          this.isBoss = Boolean(cfg.isBoss);
+          this.isHeavyClass = Boolean(cfg.isHeavyClass || kind === 'heavy' || this.isBoss);
+          this.baseSprite = cfg.baseSprite || (this.isHeavyClass ? 'heavy' : (kind === 'fast' || kind === 'thrower' ? 'fast' : 'normal'));
+          this.variant = cfg.variant || (kind === 'thrower' ? 'thrower' : null);
+          this.rageVariant = cfg.rageVariant || this.variant;
+          this.scale = cfg.scale || (kind === 'thrower' ? 0.96 : 1.0);
+          this.bossTitle = cfg.bossTitle || '☠ БОСС';
+          this.rageTitle = cfg.rageTitle || `${this.bossTitle} · ЯРОСТЬ!`;
+          this.bossSkills = Boolean(cfg.bossSkills);
+
           this.x = x;
           this.y = y; // ground depth WALK_TOP..WALK_BOT
           this.z = 0; // altitude above street
@@ -2792,13 +3008,14 @@
           this.bossTargetY = y;
           this.bossAfterTimer = 0;
           this.throwKind = 'bottle';
+          this.walkDist = rand(0, 6);
           this.animT = rand(0, 6);
         }
         get isTelegraphing() {
           return ['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_SLAM_PREP'].includes(this.state);
         }
         get hasHyperArmor() {
-          return this.kind === 'boss' && ['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_CHARGE', 'BOSS_SLAM_PREP', 'BOSS_SLAM'].includes(this.state);
+          return this.isBoss && ['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_CHARGE', 'BOSS_SLAM_PREP', 'BOSS_SLAM'].includes(this.state);
         }
         changeState(newState, director = enemyDirector) {
           this.state = newState;
@@ -2817,10 +3034,13 @@
           }
         }
         moveToward(tx, ty, dt, mult = 1.0) {
+          const prevX = this.x, prevY = this.y;
           const dx = tx - this.x;
           const dy = ty - this.y;
           if (Math.abs(dx) > 4) this.x += Math.sign(dx) * this.speedX * mult * dt;
           if (Math.abs(dy) > 4) this.y = clamp(this.y + Math.sign(dy) * this.speedY * mult * dt, WALK_TOP, WALK_BOT);
+          const moved = Math.hypot(this.x - prevX, this.y - prevY);
+          if (moved > 0.05) this.walkDist += moved * 0.052;
         }
         update(dt, targetPlayer, director) {
           this.animT += dt;
@@ -2831,15 +3051,15 @@
           if (this.hitstopTimer > 0) { this.hitstopTimer -= dt; return; }
 
           this.stateTime += dt;
-          if (this.kind === 'boss' && !this.bossEnraged && this.hp > 0 && this.hp <= this.maxHp * 0.5 && !['KNOCKDOWN', 'DEAD'].includes(this.state)) {
+          if (this.isBoss && !this.bossEnraged && this.hp > 0 && this.hp <= this.maxHp * 0.5 && !['KNOCKDOWN', 'DEAD'].includes(this.state)) {
             this.bossEnraged = true;
-            this.speedX = 104;
-            this.speedY = 82;
-            this.windupDuration = 0.34;
-            this.recoverDuration = 0.38;
+            this.speedX *= 1.18;
+            this.speedY *= 1.18;
+            this.windupDuration = Math.max(0.30, this.windupDuration - 0.08);
+            this.recoverDuration = Math.max(0.34, this.recoverDuration - 0.10);
             this.invuln = 0.7;
             this.bossCooldown = 0.3;
-            bossNameEl.textContent = '☠ КОСТОЛОМ · ЯРОСТЬ!';
+            bossNameEl.textContent = this.rageTitle;
             sfx.boom();
             cam.shake = Math.max(cam.shake, 8);
             shockwaves.push({ x: this.x, y: this.y, r: 18, maxR: 145, life: 0.42, maxLife: 0.42, color: '#ff334d' });
@@ -2911,7 +3131,7 @@
             }
             case 'APPROACH': {
               if (!this.assignedSlot) { this.changeState('ORBIT', director); break; }
-              if (this.kind === 'boss' && this.bossCooldown <= 0 && this.enteredArena) {
+              if (this.bossSkills && this.bossCooldown <= 0 && this.enteredArena) {
                 const distToP = Math.abs(this.x - targetPlayer.x);
                 this.bossCycle = (this.bossCycle + 1) % 3;
                 if (this.bossCycle === 1 && distToP >= 95) {
@@ -3026,7 +3246,7 @@
                 if (dx <= 48 && dy <= 24 && dz <= 46) {
                   this.hasDealtDamage = true;
                   this.hitstopTimer = 0.05;
-                  hurtPlayer(this.attackDamage, 130 * this.facing, this.atkVariant === 'kick' || this.kind === 'boss');
+                  hurtPlayer(this.attackDamage, 130 * this.facing, this.atkVariant === 'kick' || this.isBoss);
                 }
               }
               if (this.stateTime >= this.attackDuration) this.changeState('RECOVER', director);
@@ -3045,8 +3265,7 @@
               break;
             }
             case 'HURT': {
-              const isH = this.kind === 'heavy' || this.kind === 'boss';
-              if (this.stateTime >= (isH ? 0.22 : this.hurtDuration)) this.changeState('IDLE', director);
+              if (this.stateTime >= (this.isHeavyClass ? 0.22 : this.hurtDuration)) this.changeState('IDLE', director);
               break;
             }
             case 'GRABBED': {
@@ -3109,60 +3328,265 @@
       let victoryQueued = false;
       let gameState = 'menu'; // 'menu', 'playing', 'victory', 'gameover'
 
-      const LEVEL_1_DATA = {
-        length: LEVEL_W,
-        laneMinY: WALK_TOP,
-        laneMaxY: WALK_BOT,
-        zones: [
-          {
-            id: 'zone_1',
-            triggerX: 110,
-            waves: [
-              [
-                { type: 'normal', side: 'right', y: 386 },
-                { type: 'fast', side: 'right', y: 454 }
-              ],
-              [
-                { type: 'fast', side: 'left', y: 382 },
-                { type: 'normal', side: 'right', y: 448 },
-                { type: 'thrower', side: 'right', y: 398 },
-                { type: 'heavy', side: 'right', y: 414 }
+      let currentStageIdx = 0;
+      let selectedStageIdx = 0;
+      let campaignContinue = false;
+      let storyTimer = 0;
+
+      const STAGES_DATA = [
+        {
+          id: 0,
+          theme: 'z1',
+          name: 'Переулок Гарлема',
+          length: 2800,
+          laneMinY: WALK_TOP,
+          laneMaxY: WALK_BOT,
+          introChapter: 'ГЛАВА 1 · ПЕРЕУЛОК ГАРЛЕМА',
+          introLine: 'Банда Костолома перекрыла ночной Гарлем. Прорвись к выходу — в синих бочках лежат энергетики!',
+          bossChapter: 'БОСС ГЛАВЫ 1 · ШРАМ',
+          bossLine: 'Шрам: «Дальше квартала не пройдёте! Снесите этих двоих!»',
+          clearTitle: 'ПЕРЕУЛОК <span>ЗАЧИЩЕН!</span>',
+          clearSub: 'Дорога на неоновую крышу клуба METRO открыта! (+35 HP и полная Ярость на следующий этап)',
+          buildings: [
+            { x: 0, spr: 'z1StoopAndGate' }, { x: 290, spr: 'z1BrickNeon' }, { x: 620, spr: 'z1ShutterBarriers' },
+            { x: 920, spr: 'z1StoopAndGate' }, { x: 1210, spr: 'z1BrickNeon' }, { x: 1540, spr: 'z1ShutterBarriers' },
+            { x: 1840, spr: 'z1StoopAndGate' }, { x: 2130, spr: 'z1BrickNeon' }, { x: 2460, spr: 'z1ShutterBarriers' }
+          ],
+          props: [
+            ['hydrant', 165, CURB_Y + 2, false],
+            ['trashCan', 280, CURB_Y + 1, true],
+            ['supplyBarrel', 330, CURB_Y + 8, true],
+            ['crate', 470, CURB_Y + 6, true, 'bat'],
+            ['barrel', 505, CURB_Y + 7, true],
+            ['taxi', 640, CURB_Y + 6, false],
+            ['supplyBarrel', 820, CURB_Y + 8, true],
+            ['trashCan', 1020, CURB_Y + 1, true],
+            ['crate', 1240, CURB_Y + 5, true, 'pipe'],
+            ['barrel', 1275, CURB_Y + 6, true],
+            ['supplyBarrel', 1460, CURB_Y + 8, true],
+            ['taxi', 1650, CURB_Y + 6, false],
+            ['hydrant', 1840, CURB_Y + 2, false],
+            ['supplyBarrel', 1995, CURB_Y + 8, true],
+            ['crate', 2160, CURB_Y + 6, true, 'bat'],
+            ['barrel', 2195, CURB_Y + 5, true],
+            ['supplyBarrel', 2480, CURB_Y + 8, true]
+          ],
+          zones: [
+            {
+              id: 's1_z1',
+              triggerX: 110,
+              waves: [
+                [
+                  { type: 'normal', side: 'right', y: 386 },
+                  { type: 'fast', side: 'right', y: 454 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 382 },
+                  { type: 'normal', side: 'right', y: 448 },
+                  { type: 'heavy', side: 'right', y: 414 }
+                ]
               ]
-            ]
-          },
-          {
-            id: 'zone_2',
-            triggerX: 1580,
-            waves: [
-              [
-                { type: 'fast', side: 'left', y: 386 },
-                { type: 'normal', side: 'right', y: 454 },
-                { type: 'thrower', side: 'right', y: 400 },
-                { type: 'heavy', side: 'right', y: 416 }
-              ],
-              [
-                { type: 'fast', side: 'left', y: 374 },
-                { type: 'fast', side: 'right', y: 462 },
-                { type: 'thrower', side: 'left', y: 438 },
-                { type: 'heavy', side: 'left', y: 412 },
-                { type: 'normal', side: 'right', y: 432 }
+            },
+            {
+              id: 's1_z2',
+              triggerX: 960,
+              waves: [
+                [
+                  { type: 'fast', side: 'left', y: 386 },
+                  { type: 'normal', side: 'right', y: 452 },
+                  { type: 'thrower', side: 'right', y: 400 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 374 },
+                  { type: 'fast', side: 'right', y: 460 },
+                  { type: 'heavy', side: 'left', y: 412 },
+                  { type: 'normal', side: 'right', y: 432 }
+                ]
               ]
-            ]
-          },
-          {
-            id: 'zone_boss',
-            triggerX: 3100,
-            isBoss: true,
-            waves: [
-              [
-                { type: 'normal', side: 'left', y: 384 },
-                { type: 'thrower', side: 'left', y: 456 },
-                { type: 'boss', side: 'right', y: 422 }
+            },
+            {
+              id: 's1_boss',
+              triggerX: 1840,
+              isBoss: true,
+              bossName: '🥊 ГЛАВАРЬ РАЙОНА: ШРАМ',
+              waves: [
+                [
+                  { type: 'normal', side: 'left', y: 384 },
+                  { type: 'thrower', side: 'left', y: 456 },
+                  { type: 'scarBoss', side: 'right', y: 422 }
+                ]
               ]
-            ]
-          }
-        ]
-      };
+            }
+          ]
+        },
+        {
+          id: 1,
+          theme: 'z2',
+          name: 'Клуб METRO',
+          length: 2950,
+          laneMinY: WALK_TOP,
+          laneMaxY: WALK_BOT,
+          introChapter: 'ГЛАВА 2 · КЛУБ НА КРЫШЕ «METRO»',
+          introLine: 'Ты пробился на крышу клуба METRO. Разберись с охраной и доберись до Диджея Молота!',
+          bossChapter: 'БОСС ГЛАВЫ 2 · ДИДЖЕЙ МОЛОТ',
+          bossLine: 'Диджей Молот: «Включаю бас на максимум — вас сдует с крыши!»',
+          clearTitle: 'КЛУБ METRO <span>ЗАХВАЧЕН!</span>',
+          clearSub: 'Охрана крыши повержена! Впереди финал — подземный бетонный бункер ROXXON.',
+          buildings: [
+            { x: 0, spr: 'z2SpeakerBay' }, { x: 290, spr: 'z2DjStage' },
+            { x: 690, spr: 'z2SpeakerBay' }, { x: 980, spr: 'z2DjStage' },
+            { x: 1380, spr: 'z2SpeakerBay' }, { x: 1670, spr: 'z2DjStage' },
+            { x: 2070, spr: 'z2SpeakerBay' }, { x: 2360, spr: 'z2DjStage' },
+            { x: 2760, spr: 'z2SpeakerBay' }
+          ],
+          props: [
+            ['supplyBarrel', 190, CURB_Y + 8, true],
+            ['crate', 390, CURB_Y + 6, true, 'bat'],
+            ['barrel', 430, CURB_Y + 6, true],
+            ['supplyBarrel', 710, CURB_Y + 8, true],
+            ['crate', 1050, CURB_Y + 5, true, 'pipe'],
+            ['barrel', 1085, CURB_Y + 6, true],
+            ['supplyBarrel', 1320, CURB_Y + 8, true],
+            ['crate', 1680, CURB_Y + 6, true, 'bat'],
+            ['barrel', 1715, CURB_Y + 5, true],
+            ['supplyBarrel', 2020, CURB_Y + 8, true],
+            ['crate', 2350, CURB_Y + 5, true, 'pipe'],
+            ['supplyBarrel', 2560, CURB_Y + 8, true]
+          ],
+          zones: [
+            {
+              id: 's2_z1',
+              triggerX: 120,
+              waves: [
+                [
+                  { type: 'fast', side: 'right', y: 382 },
+                  { type: 'fast', side: 'right', y: 454 },
+                  { type: 'thrower', side: 'right', y: 416 }
+                ],
+                [
+                  { type: 'normal', side: 'left', y: 384 },
+                  { type: 'heavy', side: 'right', y: 418 },
+                  { type: 'thrower', side: 'right', y: 456 }
+                ]
+              ]
+            },
+            {
+              id: 's2_z2',
+              triggerX: 1060,
+              waves: [
+                [
+                  { type: 'fast', side: 'left', y: 386 },
+                  { type: 'thrower', side: 'right', y: 454 },
+                  { type: 'heavy', side: 'right', y: 416 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 374 },
+                  { type: 'normal', side: 'right', y: 462 },
+                  { type: 'thrower', side: 'left', y: 438 },
+                  { type: 'heavy', side: 'left', y: 412 }
+                ]
+              ]
+            },
+            {
+              id: 's2_boss',
+              triggerX: 2020,
+              isBoss: true,
+              bossName: '🎧 БОСС КЛУБА: ДИДЖЕЙ МОЛОТ',
+              waves: [
+                [
+                  { type: 'fast', side: 'left', y: 382 },
+                  { type: 'thrower', side: 'left', y: 456 },
+                  { type: 'clubBoss', side: 'right', y: 422 }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          id: 2,
+          theme: 'z3',
+          name: 'Бункер ROXXON',
+          length: 2550,
+          laneMinY: WALK_TOP,
+          laneMaxY: WALK_BOT,
+          introChapter: 'ФИНАЛ · БУНКЕР ROXXON',
+          introLine: 'Подземная бетонная арена корпорации. Собери оружие и победи Костолома в решающем бою!',
+          bossChapter: 'ФИНАЛЬНЫЙ БОСС · КОСТОЛОМ',
+          bossLine: 'Костолом: «Вы пришли прямо в моё логово. Сейчас я раздавлю обоих!»',
+          clearTitle: 'ИСТОРИЯ <span>ПРОЙДЕНА!</span>',
+          clearSub: 'Главари разгромлены и ночной Гарлем свободен! Отличная работа — можешь повторить зачистку другим бойцом.',
+          buildings: [
+            { x: 0, spr: 'z3ArenaWallA' }, { x: 390, spr: 'z3ArenaWallB' },
+            { x: 780, spr: 'z3ArenaWallA' }, { x: 1170, spr: 'z3ArenaWallB' },
+            { x: 1560, spr: 'z3ArenaWallA' }, { x: 1950, spr: 'z3ArenaWallB' },
+            { x: 2340, spr: 'z3ArenaWallA' }
+          ],
+          props: [
+            ['supplyBarrel', 180, CURB_Y + 8, true],
+            ['crate', 360, CURB_Y + 5, true, 'pipe'],
+            ['barrel', 395, CURB_Y + 6, true],
+            ['supplyBarrel', 790, CURB_Y + 8, true],
+            ['crate', 1020, CURB_Y + 6, true, 'bat'],
+            ['barrel', 1055, CURB_Y + 5, true],
+            ['supplyBarrel', 1420, CURB_Y + 8, true],
+            ['crate', 1710, CURB_Y + 5, true, 'pipe'],
+            ['barrel', 1745, CURB_Y + 6, true],
+            ['supplyBarrel', 1940, CURB_Y + 8, true],
+            ['crate', 2140, CURB_Y + 6, true, 'bat']
+          ],
+          zones: [
+            {
+              id: 's3_z1',
+              triggerX: 130,
+              waves: [
+                [
+                  { type: 'normal', side: 'right', y: 388 },
+                  { type: 'heavy', side: 'right', y: 422 },
+                  { type: 'thrower', side: 'right', y: 458 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 378 },
+                  { type: 'fast', side: 'right', y: 456 },
+                  { type: 'heavy', side: 'right', y: 418 }
+                ]
+              ]
+            },
+            {
+              id: 's3_z2',
+              triggerX: 960,
+              waves: [
+                [
+                  { type: 'fast', side: 'left', y: 384 },
+                  { type: 'heavy', side: 'right', y: 418 },
+                  { type: 'thrower', side: 'right', y: 456 }
+                ],
+                [
+                  { type: 'normal', side: 'left', y: 380 },
+                  { type: 'heavy', side: 'left', y: 446 },
+                  { type: 'heavy', side: 'right', y: 412 }
+                ]
+              ]
+            },
+            {
+              id: 's3_boss',
+              triggerX: 1650,
+              isBoss: true,
+              bossName: '☠ ГЛАВАРЬ БАНДЫ: КОСТОЛОМ (БОСС)',
+              waves: [
+                [
+                  { type: 'normal', side: 'left', y: 384 },
+                  { type: 'thrower', side: 'left', y: 456 },
+                  { type: 'boss', side: 'right', y: 422 }
+                ]
+              ]
+            }
+          ]
+        }
+      ];
+
+      function getStage() {
+        return STAGES_DATA[currentStageIdx] || STAGES_DATA[0];
+      }
 
       class LevelManager {
         constructor(levelData, viewWidth = 832, spawnEnemyFn) {
@@ -3181,6 +3605,9 @@
         }
         get currentZone() {
           return this.level.zones[this.currentZoneIndex] || null;
+        }
+        setLevel(levelData) {
+          this.level = levelData;
         }
         reset(viewWidth, zoneIdx = 0, camX = 0) {
           this.viewWidth = viewWidth;
@@ -3267,16 +3694,28 @@
             const enemy = this.spawnEnemyFn(kind, spawnX, spawn.y);
             enemies.push(enemy);
           }
-          if (zone && zone.isBoss) bossCardEl.style.display = 'block';
+          if (zone && zone.isBoss) {
+            const st = getStage();
+            if (zone.bossName) bossNameEl.textContent = zone.bossName;
+            bossCardEl.style.display = 'block';
+            if (typeof showStoryBanner === 'function') {
+              showStoryBanner(st.bossChapter, st.bossLine, 3.8);
+            }
+          }
         }
         isGoArrowVisible() {
           return this.showGoArrow && Math.floor(this.goBlinkTimer * 3) % 2 === 0;
         }
       }
 
-      const levelManager = new LevelManager(LEVEL_1_DATA, VW, (kind, x, y) => new Enemy(kind, x, y));
+      const levelManager = new LevelManager(STAGES_DATA[0], VW, (kind, x, y) => new Enemy(kind, x, y));
 
-      function buildStageAndEntities() {
+      function buildStageAndEntities(stageIdx = currentStageIdx) {
+        currentStageIdx = clamp(stageIdx, 0, STAGES_DATA.length - 1);
+        const stage = getStage();
+        LEVEL_W = stage.length;
+        levelManager.setLevel(stage);
+
         buildings.length = 0;
         neonSigns.length = 0;
         streetLamps.length = 0;
@@ -3301,74 +3740,16 @@
           upgradeSOR4Props();
           sprites._sor4PropsReady = true;
         }
-        // Seamless 3-Zone Stage Composition (Zone 1: NYC Alley, Zone 2: Rooftop DJ Club, Zone 3: Concrete Bunker Arena)
-        buildings.push({ x: 0, sprite: sprites.z1StoopAndGate });
-        buildings.push({ x: 290, sprite: sprites.z1BrickNeon });
-        buildings.push({ x: 620, sprite: sprites.z1ShutterBarriers });
-        buildings.push({ x: 920, sprite: sprites.z1StoopAndGate });
-        buildings.push({ x: 1210, sprite: sprites.z1BrickNeon });
 
-        buildings.push({ x: 1520, sprite: sprites.z2SpeakerBay });
-        buildings.push({ x: 1810, sprite: sprites.z2DjStage });
-        buildings.push({ x: 2210, sprite: sprites.z2SpeakerBay });
-        buildings.push({ x: 2500, sprite: sprites.z2DjStage });
-        buildings.push({ x: 2900, sprite: sprites.z2SpeakerBay });
+        stage.buildings.forEach((b) => {
+          buildings.push({ x: b.x, sprite: sprites[b.spr] });
+        });
 
-        buildings.push({ x: 3100, sprite: sprites.z3ArenaWallA });
-        buildings.push({ x: 3490, sprite: sprites.z3ArenaWallB });
-        buildings.push({ x: 3880, sprite: sprites.z3ArenaWallA });
-        buildings.push({ x: 4270, sprite: sprites.z3ArenaWallB });
-
-        neonSigns.push(
-          { x: 165, y: 192, text: 'HARLEM', color: '#ff2b55' },
-          { x: 455, y: 196, text: 'JAZZ 24H', color: '#ffb800' },
-          { x: 820, y: 190, text: 'F.E.A.S.T', color: '#ff55aa' },
-          { x: 1210, y: 196, text: 'PIZZA', color: '#ff7722' },
-          { x: 1640, y: 190, text: 'METRO', color: '#00e5ff' },
-          { x: 2120, y: 194, text: 'ARCADE', color: '#44ffaa' },
-          { x: 2620, y: 190, text: 'CLUB 99', color: '#d44dff' },
-          { x: 3120, y: 184, text: 'ROXXON', color: '#00e5ff' },
-          { x: 3740, y: 184, text: 'ARENA', color: '#ff2b55' }
-        );
-
-        for (let x = 110; x < LEVEL_W - 80; x += 265) streetLamps.push({ x, y: CURB_Y - 2 });
-        for (let x = 220; x < LEVEL_W - 120; x += 380) {
-          manholes.push({ x, y: 414 + (x % 34) });
-          puddles.push({ x: x + 140, y: 382 + (x % 66), w: 82 + (x % 36), h: 18 });
-        }
-
-        const propList = [
-          ['hydrant', 165, CURB_Y + 2, false],
-          ['trashCan', 280, CURB_Y + 1, true],
-          ['supplyBarrel', 330, CURB_Y + 8, true],
-          ['crate', 470, CURB_Y + 6, true, 'bat'],
-          ['barrel', 505, CURB_Y + 7, true],
-          ['taxi', 640, CURB_Y + 6, false],
-          ['supplyBarrel', 795, CURB_Y + 8, true],
-          ['trashCan', 960, CURB_Y + 1, true],
-          ['crate', 1180, CURB_Y + 5, true, 'pipe'],
-          ['barrel', 1214, CURB_Y + 6, true],
-          ['supplyBarrel', 1350, CURB_Y + 8, true],
-          ['hydrant', 1520, CURB_Y + 2, false],
-          ['supplyBarrel', 1665, CURB_Y + 8, true],
-          ['barrel', 1790, CURB_Y + 5, true],
-          ['crate', 1825, CURB_Y + 6, true, 'bat'],
-          ['supplyBarrel', 2010, CURB_Y + 8, true],
-          ['taxi', 2150, CURB_Y + 6, false],
-          ['trashCan', 2440, CURB_Y + 1, true],
-          ['supplyBarrel', 2585, CURB_Y + 8, true],
-          ['crate', 2960, CURB_Y + 5, true, 'pipe'],
-          ['barrel', 2995, CURB_Y + 6, true],
-          ['supplyBarrel', 3180, CURB_Y + 8, true],
-          ['crate', 3420, CURB_Y + 5, true, 'pipe'],
-          ['barrel', 3455, CURB_Y + 6, true],
-          ['supplyBarrel', 3690, CURB_Y + 8, true],
-          ['barrel', 3850, CURB_Y + 5, true],
-          ['crate', 3885, CURB_Y + 6, true, 'bat']
-        ];
-        propList.forEach(([type, x, y, breakable, drop]) => props.push({ type, x, y, breakable, hp: 2, drop: drop || null }));
+        stage.props.forEach(([type, x, y, breakable, drop]) => {
+          props.push({ type, x, y, breakable, hp: 2, drop: drop || null });
+        });
       }
-      buildStageAndEntities();
+      buildStageAndEntities(0);
 
       // =========================================================================
       // 6. UI, SKIN SELECTION & INPUT
@@ -3407,6 +3788,38 @@
       const endStatsEl = document.getElementById('end-stats');
       const fightersGridEl = document.getElementById('fighters-grid');
       const controlsStripEl = document.getElementById('controls-strip');
+      const storyBannerEl = document.getElementById('story-banner');
+      const storyChapterEl = document.getElementById('story-chapter');
+      const storyTextEl = document.getElementById('story-text');
+      const stageBtns = Array.from(document.querySelectorAll('.stage-btn'));
+
+      function showStoryBanner(chapter, text, duration = 4.0) {
+        if (!storyBannerEl) return;
+        storyChapterEl.textContent = chapter;
+        storyTextEl.textContent = text;
+        storyBannerEl.style.display = 'block';
+        storyTimer = duration;
+      }
+
+      function hideStoryBanner() {
+        storyTimer = 0;
+        if (storyBannerEl) storyBannerEl.style.display = 'none';
+      }
+
+      function selectStage(idx, keepContinue = false) {
+        selectedStageIdx = clamp(idx, 0, STAGES_DATA.length - 1);
+        campaignContinue = Boolean(keepContinue);
+        stageBtns.forEach((btn) => {
+          btn.classList.toggle('selected', Number(btn.dataset.stage) === selectedStageIdx);
+        });
+        if (!keepContinue && gameState !== 'playing') {
+          if (gameState === 'menu') {
+            playBtn.textContent = selectedStageIdx === 0 ? 'В БОЙ!' : `НАЧАТЬ УРОВЕНЬ ${selectedStageIdx + 1}`;
+          } else {
+            playBtn.textContent = selectedStageIdx === 0 ? 'ИГРАТЬ СНАЧАЛА' : `НАЧАТЬ УРОВЕНЬ ${selectedStageIdx + 1}`;
+          }
+        }
+      }
 
       function drawSkinPreview(canvasEl, skinKey, frameIdx) {
         const g = canvasEl.getContext('2d');
@@ -3624,39 +4037,45 @@
       window.addEventListener('blur', resetTouchInputs);
       document.addEventListener('visibilitychange', () => { if (document.hidden) resetTouchInputs(); });
 
-      function startMission() {
+      function startMission(stageArg = selectedStageIdx, keepStats = false) {
+        const targetStage = typeof stageArg === 'number' ? clamp(stageArg, 0, STAGES_DATA.length - 1) : selectedStageIdx;
         sfx.init();
         victoryQueued = false;
         releaseGrab(false);
         resetTouchInputs();
-        buildStageAndEntities();
+        buildStageAndEntities(targetStage);
+        const stage = getStage();
         const heroCfg = getHeroCfg();
+        const prevScore = keepStats ? player.score : 0;
+        const prevKills = keepStats ? player.kills : 0;
+        const prevMaxCombo = keepStats ? player.maxCombo : 1;
+        const prevLives = keepStats ? Math.max(1, player.lives) : 3;
+        const nextHp = keepStats ? Math.min(heroCfg.maxHp, Math.max(30, player.hp + 35)) : heroCfg.maxHp;
+
         Object.assign(player, {
           x: 130, y: 416, z: 0, vx: 0, vy: 0, vz: 0, facing: 1,
-          hp: heroCfg.maxHp, maxHp: heroCfg.maxHp, greenHp: 0, rage: 100, lives: 3, invuln: 0.6, blocking: false,
+          hp: nextHp, maxHp: heroCfg.maxHp, greenHp: 0, rage: 100, lives: prevLives, invuln: 0.6, blocking: false,
           state: 'IDLE', stateTime: 0, comboIndex: 0, currentAttack: null,
           attackTimer: 0, attackKind: 'none', comboStep: 0, comboWindow: 0, specialTimer: 0,
           dashDir: 1, dashCooldown: 0, grabTarget: null, grabHits: 0, grabSwingT: 0, grabCooldown: 0,
           hurtTimer: 0, hitFlashTimer: 0, afterTimer: 0, weapon: null, weaponSpent: false,
-          walkDist: 0, score: 0, combo: 1, maxCombo: 1, comboTimer: 0, kills: 0
+          walkDist: 0, lastStepFrame: -1, score: prevScore, combo: 1, maxCombo: prevMaxCombo, comboTimer: 0, kills: prevKills
         });
         player.buffer.actions.clear();
         player.hitSet.clear();
-        bossNameEl.textContent = '☠ ГЛАВАРЬ БАНДЫ: КОСТОЛОМ (БОСС)';
         if (weaponPillEl) weaponPillEl.style.display = 'none';
         document.body.classList.add('playing');
         hudEl.style.display = 'block';
         overlayEl.classList.add('hidden');
         resizeCanvas();
         levelManager.reset(VW, 0, 0);
-        const zOpt = new URLSearchParams(window.location.search).get('zone');
-        if (zOpt === '2') {
-          player.x = 1860;
-          levelManager.reset(VW, 1, 1580);
-          levelManager.lockZone();
-        } else if (zOpt === '3') {
-          player.x = 3400;
-          levelManager.reset(VW, 2, 3100);
+
+        const qs = new URLSearchParams(window.location.search);
+        if (!keepStats && qs.get('boss') === '1') {
+          const bIdx = stage.zones.length - 1;
+          const bx = stage.zones[bIdx].triggerX;
+          player.x = bx + 220;
+          levelManager.reset(VW, bIdx, bx);
           levelManager.lockZone();
         }
         cam.x = levelManager.cameraX;
@@ -3664,11 +4083,13 @@
         goBannerEl.style.display = 'none';
         gameState = 'playing';
         setSkin(player.skin);
+        showStoryBanner(stage.introChapter, stage.introLine, 4.2);
         if (document.activeElement) document.activeElement.blur();
       }
 
       function showEndScreen(victory) {
         gameState = victory ? 'victory' : 'gameover';
+        hideStoryBanner();
         releaseGrab(false);
         document.body.classList.remove('playing');
         resetTouchInputs();
@@ -3681,15 +4102,30 @@
         document.getElementById('stat-score').textContent = player.score.toLocaleString('ru-RU');
         document.getElementById('stat-kills').textContent = player.kills;
         document.getElementById('stat-combo').textContent = `x${player.maxCombo}`;
-        menuTitleEl.innerHTML = victory ? 'УЛИЦА <span>ЗАЧИЩЕНА!</span>' : 'НОКАУТ · <span>ПОПРОБУЙ ЕЩЁ</span>';
-        menuSubEl.textContent = victory
-          ? 'Все банды разбиты! Можешь выбрать другой скин и повторить зачистку.'
-          : 'Жизни закончились. Выбери бойца и бей комбо + супер-удары!';
-        playBtn.textContent = 'ИГРАТЬ СНОВА';
+
+        const stage = getStage();
+        if (victory && currentStageIdx < STAGES_DATA.length - 1) {
+          const nextIdx = currentStageIdx + 1;
+          selectStage(nextIdx, true);
+          menuTitleEl.innerHTML = stage.clearTitle;
+          menuSubEl.textContent = stage.clearSub;
+          playBtn.textContent = `УРОВЕНЬ ${nextIdx + 1}: ${STAGES_DATA[nextIdx].name.toUpperCase()} ➔`;
+        } else if (victory) {
+          selectStage(0, false);
+          menuTitleEl.innerHTML = stage.clearTitle;
+          menuSubEl.textContent = stage.clearSub;
+          playBtn.textContent = 'СЫГРАТЬ СНАЧАЛА';
+        } else {
+          selectStage(currentStageIdx, false);
+          menuTitleEl.innerHTML = 'НОКАУТ · <span>ПОПРОБУЙ ЕЩЁ</span>';
+          menuSubEl.textContent = `Уровень ${currentStageIdx + 1} (${stage.name}) не пройден. Выбери бойца и бей комбо + супер-удары!`;
+          playBtn.textContent = `ПОВТОРИТЬ УРОВЕНЬ ${currentStageIdx + 1}`;
+        }
       }
 
       function openMenu() {
         gameState = 'menu';
+        hideStoryBanner();
         releaseGrab(false);
         document.body.classList.remove('playing');
         resetTouchInputs();
@@ -3699,14 +4135,17 @@
         fightersGridEl.style.display = 'grid';
         controlsStripEl.style.display = 'flex';
         endStatsEl.style.display = 'none';
+        selectStage(currentStageIdx, false);
         menuTitleEl.innerHTML = 'NIGHT STREETS: <span>PANTHER &amp; JAGUAR</span>';
-        menuSubEl.textContent = 'Выбери одного из двух главных бойцов для прорыва по ночному Гарлему. Второй боец остаётся в меню как скин (переключить можно прямо в бою). Ломай синие бочки по улице — внутри лежат аптечки-энергетики!';
-        playBtn.textContent = 'В БОЙ!';
+        menuSubEl.textContent = 'Выбери уровень кампании и одного из двух главных бойцов. Пройди 3 главы от переулков Гарлема до бункера ROXXON — с уникальными боссами, захватами и комбо!';
+        playBtn.textContent = selectedStageIdx === 0 ? 'В БОЙ!' : `НАЧАТЬ УРОВЕНЬ ${selectedStageIdx + 1}`;
       }
 
       pickPantherBtn.addEventListener('click', () => setSkin('panther'));
       pickJaguarBtn.addEventListener('click', () => setSkin('jaguar'));
-      playBtn.addEventListener('click', startMission);
+      stageBtns.forEach((btn) => btn.addEventListener('click', () => selectStage(Number(btn.dataset.stage), false)));
+      if (storyBannerEl) storyBannerEl.addEventListener('click', hideStoryBanner);
+      playBtn.addEventListener('click', () => startMission(selectedStageIdx, campaignContinue));
       btnMenu.addEventListener('click', openMenu);
       btnSkin.addEventListener('click', () => setSkin(player.skin === 'panther' ? 'jaguar' : 'panther'));
       btnMute.addEventListener('click', toggleMute);
@@ -3993,7 +4432,7 @@
         let best = null;
         let bestDist = 999;
         for (const t of thugs) {
-          if (t.isDead || t.hp <= 0 || t.kind === 'boss' || (t.z || 0) > 10) continue;
+          if (t.isDead || t.hp <= 0 || t.isBoss || (t.z || 0) > 10) continue;
           if (!['IDLE', 'ORBIT', 'APPROACH', 'RECOVER', 'BLOCK', 'HURT'].includes(t.state)) continue;
           const dx = t.x - player.x;
           if (Math.sign(dx) !== moveDir && Math.abs(dx) > 10) continue;
@@ -4164,7 +4603,7 @@
 
       function hurtThug(t, dmg, kx, kz, tag = '', knockdown = false, hitstopVal = 0.05) {
         if (t.isDead || (t.invuln || 0) > 0 || (t.state === 'KNOCKDOWN' && t.z <= 12) || t.state === 'WAKEUP') return;
-        const isHeavyClass = t.kind === 'heavy' || t.kind === 'boss';
+        const isHeavyClass = t.isHeavyClass;
         const kbScale = isHeavyClass ? (dmg >= 26 ? 0.68 : 0.42) : 1.0;
         let finalDmg = dmg;
         let popTag = tag;
@@ -4254,6 +4693,9 @@
           spawnParticles(t.x, t.y - 78, 20, ['#ff223d', '#ffb800', '#ffffff'], 70, 270, 380, 3);
           koBodies.push({
             kind: t.kind,
+            baseSprite: t.baseSprite,
+            variant: t.bossEnraged ? t.rageVariant : t.variant,
+            scale: t.scale || 1,
             x: t.x, y: t.y, z: Math.max(8, t.z),
             vx: (kx || player.facing * 200) * 1.15,
             vz: Math.max(190, kz || 180),
@@ -4268,7 +4710,7 @@
           if (Math.random() < 0.35) {
             pickups.push({ x: t.x, y: t.y, z: 16, vz: 175, kind: Math.random() < 0.6 ? 'energy' : 'rage' });
           }
-          if (t.kind === 'boss') {
+          if (t.isBoss) {
             bossCardEl.style.display = 'none';
           }
         }
@@ -4351,7 +4793,7 @@
 
         thugs.slice().forEach((t) => {
           if (player.hitSet.has(t) || t.state === 'GRABBED') return;
-          const radius = (t.kind === 'heavy' || t.kind === 'boss') ? 28 : 22;
+          const radius = t.isHeavyClass ? 28 : 22;
           const dx = Math.abs(t.x - boxCenterX);
           const dy = Math.abs(t.y - player.y);
           const dz = Math.abs((t.z || 0) - player.z);
@@ -4483,6 +4925,11 @@
               player.vx = moveX * cfg.speedX;
               player.vy = moveY * cfg.speedY;
               player.walkDist += Math.hypot(player.vx, player.vy) * dt * 0.042;
+              const curStepFrame = Math.floor(player.walkDist * 1.15) % 6;
+              if ((curStepFrame === 1 || curStepFrame === 4) && curStepFrame !== player.lastStepFrame) {
+                player.lastStepFrame = curStepFrame;
+                spawnDust(player.x - player.facing * 6, player.y + 2, -player.facing * 0.4, 2, 'rgba(195,212,238,0.34)');
+              }
               checkGrabContact(moveX);
             } else {
               if (player.state !== 'IDLE') changePlayerState('IDLE');
@@ -4684,7 +5131,7 @@
         for (let i = thugs.length - 1; i >= 0; i--) {
           const t = thugs[i];
           t.update(dt, player, enemyDirector);
-          if (t.kind === 'boss') {
+          if (t.isBoss) {
             const pct = clamp((t.hp / t.maxHp) * 100, 0, 100);
             bossFillEl.style.width = `${pct}%`;
             bossHpTextEl.textContent = `${Math.ceil(pct)}%`;
@@ -4771,7 +5218,11 @@
         killsValEl.textContent = player.kills;
         scoreValEl.textContent = player.score.toLocaleString('ru-RU');
         comboBadgeEl.textContent = `x${player.combo}`;
-        zoneLabelEl.textContent = `ЗОНА ${Math.min(3, levelManager.currentZoneIndex + 1)}/3`;
+        if (storyTimer > 0) {
+          storyTimer -= dt;
+          if (storyTimer <= 0) hideStoryBanner();
+        }
+        zoneLabelEl.textContent = `УР.${currentStageIdx + 1}/3 · ${Math.min(levelManager.level.zones.length, levelManager.currentZoneIndex + 1)}/${levelManager.level.zones.length}`;
         if (mbtnHealEl) mbtnHealEl.classList.toggle('disabled', player.rage < 35 || (player.hp >= player.maxHp && player.greenHp <= 0));
         if (mbtnSpecialEl) mbtnSpecialEl.classList.toggle('disabled', player.hp <= 1);
         if (mbtnDashEl) mbtnDashEl.classList.toggle('disabled', player.dashCooldown > 0 || !['IDLE', 'WALK', 'BLOCK', 'ATTACK', 'KICK'].includes(player.state));
@@ -4786,169 +5237,14 @@
       }
 
       // =========================================================================
-      // 8. 32-BIT RENDERER (SKY, SUBWAY, WET ROAD, Z-SORTED FIGHTERS)
+      // 8. 32-BIT RENDERER (STAGE-THEMED BACKDROP, WET ROAD, Z-SORTED FIGHTERS)
       // =========================================================================
-      function drawParallaxSkyAndCity() {
-        const skyBands = ['#071022', '#0c1936', '#132750', '#1c3668', '#26437a'];
-        const bandH = Math.ceil(SIDEWALK_Y / skyBands.length);
-        skyBands.forEach((c, idx) => {
-          ctx.fillStyle = c;
-          ctx.fillRect(0, idx * bandH, VW, bandH + 2);
-          if (idx > 0) {
-            ctx.fillStyle = skyBands[idx - 1];
-            for (let bx = 0; bx < VW; bx += 4) ctx.fillRect(bx, idx * bandH - 2, 2, 2);
-          }
-        });
-
-        // Subtle pixel stars in upper night sky
-        ctx.fillStyle = 'rgba(218, 236, 255, 0.55)';
-        for (let st = 0; st < 28; st++) {
-          const sx = Math.round(((st * 73 - cam.x * 0.015) % VW + VW) % VW);
-          const sy = 10 + ((st * 37) % 92);
-          ctx.fillRect(sx, sy, st % 5 === 0 ? 2 : 1, 1);
-        }
-
-        const mx = Math.round(VW * 0.78 - cam.x * 0.02);
-        const my = 46;
-        const moonHalo = ctx.createRadialGradient(mx, my, 8, mx, my, 64);
-        moonHalo.addColorStop(0, 'rgba(225, 242, 255, 0.34)'); moonHalo.addColorStop(1, 'rgba(225, 242, 255, 0)');
-        ctx.fillStyle = moonHalo; ctx.beginPath(); ctx.arc(mx, my, 64, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#dcebff'; ctx.fillRect(mx - 16, my - 12, 32, 24);
-        ctx.fillRect(mx - 12, my - 16, 24, 32);
-        ctx.fillStyle = '#f5faff'; ctx.fillRect(mx - 14, my - 10, 28, 20);
-        ctx.fillStyle = '#b4c9e6'; ctx.fillRect(mx - 8, my - 4, 6, 6); ctx.fillRect(mx + 3, my + 2, 5, 4);
-
-        for (let i = 0; i < 26; i++) {
-          const bw = 48 + (i * 23) % 42, bh = 95 + (i * 47) % 118;
-          const bx = Math.round(((i * 64 - cam.x * 0.14) % (VW + 200) + VW + 200) % (VW + 200) - 100);
-          const by = SIDEWALK_Y - bh;
-          ctx.fillStyle = '#112140'; ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = '#1f3660'; ctx.fillRect(bx + 2, by, bw - 4, 3);
-          if (i % 3 === 0) {
-            ctx.fillStyle = '#25395e'; ctx.fillRect(bx + Math.floor(bw * 0.5) - 1, by - 14, 2, 14);
-            ctx.fillStyle = '#ff3850'; ctx.fillRect(bx + Math.floor(bw * 0.5) - 1, by - 16, 2, 2);
-          }
-          ctx.fillStyle = 'rgba(155, 206, 255, 0.24)';
-          for (let wy = by + 10; wy < SIDEWALK_Y - 14; wy += 10) {
-            for (let wx = bx + 6; wx < bx + bw - 8; wx += 8) if ((wx + wy + i) % 5 === 0) ctx.fillRect(wx, wy, 3, 4);
-          }
-        }
-
-        for (let i = 0; i < 20; i++) {
-          const bw = 58 + (i * 29) % 46, bh = 78 + (i * 37) % 102;
-          const bx = Math.round(((i * 88 - cam.x * 0.34) % (VW + 220) + VW + 220) % (VW + 220) - 110);
-          const by = SIDEWALK_Y - bh;
-          ctx.fillStyle = '#0d172e'; ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = '#6c89bd'; ctx.fillRect(bx, by, bw, 3);
-        }
-      }
-
-      function drawElevatedSubway(ox) {
-        const startX = Math.round(1440 + ox), endX = Math.round(2820 + ox);
-        if (endX < 0 || startX > VW) return;
-        const gx = Math.max(0, startX), gw = Math.min(VW, endX) - gx;
-        if (gw <= 0) return;
-
-        ctx.save();
-        ctx.beginPath(); ctx.rect(gx, 0, gw, SIDEWALK_Y); ctx.clip();
-        const tx = Math.round(subwayTrain.x + ox);
-        if (tx + 520 > 0 && tx < VW) {
-          ctx.fillStyle = '#121824'; ctx.fillRect(tx - 2, 70, 504, 44);
-          ctx.fillStyle = '#5c6e8c'; ctx.fillRect(tx, 72, 500, 40);
-          ctx.fillStyle = '#9db2d4'; ctx.fillRect(tx, 72, 500, 5);
-          ctx.fillStyle = '#1c52a8'; ctx.fillRect(tx, 102, 500, 6);
-          for (let wx = tx + 18; wx < tx + 478; wx += 32) {
-            ctx.fillStyle = '#182236'; ctx.fillRect(wx - 1, 80, 22, 16);
-            ctx.fillStyle = '#ffe99e'; ctx.fillRect(wx, 81, 20, 14);
-          }
-        }
-        ctx.restore();
-
-        ctx.fillStyle = '#101622'; ctx.fillRect(gx, 114, gw, 20);
-        ctx.fillStyle = '#384661'; ctx.fillRect(gx, 114, gw, 3); ctx.fillRect(gx, 131, gw, 3);
-        for (let bx = Math.max(1440, Math.floor(cam.x / 32) * 32); bx < 2820; bx += 32) {
-          const rx = Math.round(bx + ox);
-          if (rx >= gx && rx < gx + gw - 4) { ctx.fillStyle = '#242e42'; ctx.fillRect(rx, 117, 4, 14); }
-        }
-        for (let px = 1480; px <= 2780; px += 260) {
-          const sx = Math.round(px + ox);
-          if (sx < -24 || sx > VW + 24) continue;
-          ctx.fillStyle = '#121824'; ctx.fillRect(sx - 9, 134, 18, SIDEWALK_Y - 132);
-          ctx.fillStyle = '#2c384f'; ctx.fillRect(sx - 6, 134, 7, SIDEWALK_Y - 132);
-        }
-      }
-
-      function drawStreetAndSidewalk(ox, time) {
-        const swColors = ['#293142', '#333d54', '#3f4b66'];
-        const sh = Math.ceil((CURB_Y - SIDEWALK_Y) / swColors.length);
-        swColors.forEach((c, idx) => {
-          ctx.fillStyle = c;
-          ctx.fillRect(0, SIDEWALK_Y + idx * sh, VW, sh + 1);
-        });
-
-        ctx.fillStyle = 'rgba(10, 14, 22, 0.45)';
-        for (let wx = Math.floor(cam.x / 52) * 52; wx < cam.x + VW + 52; wx += 52) {
-          const sx = Math.round(wx + ox);
-          ctx.fillRect(sx, SIDEWALK_Y, 2, 16);
-          ctx.fillRect(sx - 5, SIDEWALK_Y + 16, 2, 18);
-          ctx.fillRect(sx - 10, SIDEWALK_Y + 34, 2, CURB_Y - (SIDEWALK_Y + 34));
-        }
-        ctx.fillStyle = '#5e6f8f'; ctx.fillRect(0, CURB_Y - 6, VW, 7);
-        ctx.fillStyle = '#e2f0ff'; ctx.fillRect(0, CURB_Y - 9, VW, 4);
-        ctx.fillStyle = '#b0c9eb'; ctx.fillRect(0, SIDEWALK_Y, VW, 4);
-
-        const roadBands = ['#101522', '#141b2a', '#192234', '#131a28', '#0c101b'];
-        const rbh = Math.ceil((VH - CURB_Y) / roadBands.length);
-        roadBands.forEach((c, idx) => {
-          ctx.fillStyle = c;
-          ctx.fillRect(0, CURB_Y + 1 + idx * rbh, VW, rbh + 1);
-        });
-
-        for (let wx = Math.floor(cam.x / 84) * 84; wx < cam.x + VW + 84; wx += 84) {
-          const sx = Math.round(wx + ox);
-          ctx.fillStyle = 'rgba(255, 198, 56, 0.62)'; ctx.fillRect(sx, 416, 46, 5);
-          if (wx % 672 === 0) {
-            ctx.fillStyle = 'rgba(220, 234, 250, 0.34)';
-            for (let cy = CURB_Y + 16; cy < VH - 18; cy += 20) ctx.fillRect(sx + 8, cy, 48, 9);
-          }
-        }
-
-        manholes.forEach((mh) => {
-          const mx = Math.round(mh.x + ox);
-          if (mx < -28 || mx > VW + 28) return;
-          ctx.fillStyle = '#090d14'; ctx.fillRect(mx - 19, mh.y - 5, 38, 10);
-          ctx.fillStyle = '#253147'; ctx.fillRect(mx - 15, mh.y - 4, 30, 8);
-          ctx.fillStyle = '#0e131e'; ctx.fillRect(mx - 10, mh.y - 2, 20, 3);
-        });
-
-        puddles.forEach((pd) => {
-          const px = Math.round(pd.x + ox);
-          if (px < -90 || px > VW + 90) return;
-          ctx.fillStyle = 'rgba(24, 48, 86, 0.5)';
-          ctx.beginPath(); ctx.ellipse(px, pd.y, pd.w * 0.5, pd.h * 0.5, 0, 0, Math.PI * 2); ctx.fill();
-          const sh = Math.round(Math.sin(time * 3 + pd.x) * 5);
-          ctx.fillStyle = 'rgba(255, 204, 118, 0.28)'; ctx.fillRect(px - 18 + sh, pd.y - 2, 22, 3);
-          ctx.fillStyle = 'rgba(85, 224, 255, 0.22)'; ctx.fillRect(px - 8 - sh, pd.y + 1, 18, 2);
-        });
-      }
-
       function render(time) {
         ctx.setTransform(HD_SCALE, 0, 0, HD_SCALE, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-
-        if (streetLamps.length) streetLamps.length = 0;
-        if (neonSigns.length) neonSigns.length = 0;
-        for (let i = manholes.length - 1; i >= 0; i--) {
-          if (manholes[i].x > 1440) manholes.splice(i, 1);
-        }
-        for (let i = 0; i < props.length; i++) {
-          const pr = props[i];
-          if (pr.x >= 1500 && (pr.type === 'taxi' || pr.type === 'hydrant')) {
-            pr.type = pr.x < 3100 ? 'crate' : 'barrel';
-            pr.breakable = true;
-          }
-        }
 
         const sx = cam.shake > 0 ? (Math.random() - 0.5) * cam.shake : 0;
         const sy = cam.shake > 0 ? (Math.random() - 0.5) * cam.shake : 0;
@@ -4966,7 +5262,6 @@
           if (bx + bw < -10 || bx > VW + 10) return;
           ctx.drawImage(b.sprite, bx, SIDEWALK_Y - bh + sy, bw, bh);
         });
-        drawSOR4ZoneTransitionColumns(ox, sy);
 
         neonSigns.forEach((s) => {
           const nx = Math.round(s.x + ox);
@@ -5000,19 +5295,21 @@
           ctx.restore();
         });
 
-        // Ghost afterimages behind dashing/heavy strikers
+        // Ghost afterimages behind dashing/heavy strikers (iOS-safe cached silhouettes, zero ctx.filter)
         afterimages.forEach((ag) => {
-          const img = charImages[ag.key] || charImages[ag.fallback];
-          const meta = CHAR_META[ag.key] || CHAR_META[ag.fallback];
-          if (!img || !img.complete || img.naturalWidth === 0) return;
+          const baseKey = CHAR_META[ag.key] ? ag.key : ag.fallback;
+          const rawImg = charImages[baseKey];
+          const meta = CHAR_META[baseKey];
+          if (!rawImg || !rawImg.complete || rawImg.naturalWidth === 0) return;
+          const ghostMode = ag.fallback === 'panther' ? 'ghostPanther' : (ag.fallback === 'jaguar' ? 'ghostJaguar' : 'boss');
+          const img = getCachedVariant(baseKey, rawImg, ghostMode);
           const frac = ag.life / ag.maxLife;
-          const w = img.naturalWidth || meta.w, h = img.naturalHeight || meta.h;
+          const w = rawImg.naturalWidth || meta.w, h = rawImg.naturalHeight || meta.h;
           ctx.save();
-          ctx.globalAlpha = frac * 0.42;
+          ctx.globalAlpha = frac * 0.44;
           ctx.globalCompositeOperation = 'lighter';
           ctx.translate(Math.round(ag.x + ox), Math.round(ag.y - ag.z + sy));
           ctx.scale(ag.facing, 1);
-          ctx.filter = ag.fallback === 'panther' ? 'brightness(1.3) saturate(2.4)' : 'brightness(1.4) sepia(1) saturate(4)';
           const prevS = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
           ctx.drawImage(img, -Math.round(w * meta.anchorX), -h + 2);
           ctx.imageSmoothingEnabled = prevS;
@@ -5056,18 +5353,19 @@
             ctx.restore();
           } else if (d.kind === 'ko') {
             const k = d.obj, kx = Math.round(k.x + ox), ky = Math.round(k.y - k.z + sy);
-            const isHeavyClass = k.kind === 'heavy' || k.kind === 'boss';
-            const baseKey = isHeavyClass ? 'heavy' : (k.kind === 'fast' || k.kind === 'thrower' ? 'fast' : 'normal');
-            const img = charImages[baseKey], meta = CHAR_META[baseKey];
-            if (!img || !img.complete) return;
+            const isHeavyClass = k.kind === 'heavy' || k.kind === 'boss' || k.kind === 'scarBoss' || k.kind === 'clubBoss';
+            const baseKey = k.baseSprite || (isHeavyClass ? 'heavy' : (k.kind === 'fast' || k.kind === 'thrower' ? 'fast' : 'normal'));
+            const rawImg = charImages[baseKey], meta = CHAR_META[baseKey];
+            if (!rawImg || !rawImg.complete) return;
+            const koMode = k.life > k.maxLife * 0.72 ? 'white' : (k.variant || 'darkKO');
+            const img = getCachedVariant(baseKey, rawImg, koMode);
             ctx.save();
             ctx.globalAlpha = clamp(k.life / k.maxLife, 0, 1);
             ctx.translate(kx, ky - 50);
             ctx.rotate(k.rot);
-            ctx.scale(k.facing * (k.kind === 'boss' ? 1.22 : 1), 1);
-            ctx.filter = k.life > k.maxLife * 0.72 ? 'brightness(2.2)' : 'brightness(0.85)';
+            ctx.scale(k.facing * (k.scale || (k.kind === 'boss' ? 1.24 : 1)), k.scale || (k.kind === 'boss' ? 1.24 : 1));
             const prevS = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(img, -Math.round((img.naturalWidth || meta.w) * meta.anchorX), -(img.naturalHeight || meta.h) + 52);
+            ctx.drawImage(img, -Math.round((rawImg.naturalWidth || meta.w) * meta.anchorX), -(rawImg.naturalHeight || meta.h) + 52);
             ctx.imageSmoothingEnabled = prevS;
             ctx.restore();
           } else if (d.kind === 'prop') {
@@ -5119,16 +5417,16 @@
             }
           } else if (d.kind === 'thug') {
             const t = d.obj, tx = Math.round(t.x + ox), ty = Math.round(t.y - t.z + sy);
-            const isHeavyClass = t.kind === 'heavy' || t.kind === 'boss';
-            const baseKey = isHeavyClass ? 'heavy' : (t.kind === 'fast' || t.kind === 'thrower' ? 'fast' : 'normal');
+            const isHeavyClass = t.isHeavyClass;
+            const baseKey = t.baseSprite;
             ctx.fillStyle = 'rgba(0,0,0,0.46)';
-            ctx.beginPath(); ctx.ellipse(tx, t.y, t.kind === 'boss' ? 48 : (isHeavyClass ? 42 : 34), 9, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(tx, t.y, t.isBoss ? 48 : (isHeavyClass ? 42 : 34), 9, 0, 0, Math.PI * 2); ctx.fill();
 
-            if (t.kind === 'boss') {
+            if (t.isBoss) {
               ctx.save();
               ctx.globalCompositeOperation = 'lighter';
               const auraR = t.bossEnraged ? 52 + Math.sin(time * 9) * 6 : 44;
-              ctx.strokeStyle = t.bossEnraged ? 'rgba(255, 45, 75, 0.72)' : 'rgba(255, 165, 35, 0.45)';
+              ctx.strokeStyle = t.bossEnraged ? 'rgba(255, 45, 75, 0.72)' : (t.kind === 'clubBoss' ? 'rgba(40, 232, 255, 0.52)' : 'rgba(255, 165, 35, 0.48)');
               ctx.lineWidth = t.bossEnraged ? 3 : 2;
               ctx.beginPath(); ctx.ellipse(tx, t.y, auraR, auraR * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
               if (t.state === 'BOSS_CHARGE_PREP') {
@@ -5147,26 +5445,41 @@
             let walking = false;
             let tiltAngle = 0;
             let liftOff = 0;
+            let poseProgress = 0.36;
             if (t.state === 'KNOCKDOWN') {
               pose = 'hurt';
-              tiltAngle = -1.45;
-              liftOff = 22;
+              const fall = easeOutCubic(clamp(t.stateTime / 0.32, 0, 1));
+              tiltAngle = -1.45 * fall;
+              liftOff = 22 * fall;
+              poseProgress = clamp(t.stateTime / 0.85, 0, 1);
             } else if (t.state === 'WAKEUP') {
               pose = 'block';
-              tiltAngle = -(1 - clamp(t.stateTime / 0.35, 0, 1)) * 0.65;
-            } else if (t.state === 'HURT') pose = 'hurt';
-            else if (t.state === 'BLOCK' || t.blockTimer > 0) pose = 'block';
-            else if (['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_SLAM_PREP'].includes(t.state)) pose = 'windup';
-            else if (t.state === 'BOSS_CHARGE' || t.state === 'BOSS_SLAM') pose = 'cross';
-            else if (t.state === 'ATTACK') pose = t.atkVariant || 'jab';
-            else if (['ORBIT', 'APPROACH', 'RANGED_REPOSITION'].includes(t.state)) walking = true;
+              const up = clamp(t.stateTime / 0.35, 0, 1);
+              tiltAngle = -(1 - easeOutCubic(up)) * 0.72;
+              poseProgress = up;
+            } else if (t.state === 'HURT') {
+              pose = 'hurt';
+              poseProgress = clamp(t.stateTime / (isHeavyClass ? 0.22 : t.hurtDuration), 0, 1);
+            } else if (t.state === 'BLOCK' || t.blockTimer > 0) {
+              pose = 'block';
+            } else if (['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_SLAM_PREP'].includes(t.state)) {
+              pose = 'windup';
+              poseProgress = clamp(t.stateTime / (t.windupDuration || 0.4), 0, 1);
+            } else if (t.state === 'BOSS_CHARGE' || t.state === 'BOSS_SLAM') {
+              pose = 'cross';
+              poseProgress = clamp(t.stateTime / 0.42, 0, 1);
+            } else if (t.state === 'ATTACK') {
+              pose = t.atkVariant || 'jab';
+              poseProgress = clamp(t.stateTime / (t.attackDuration || 0.26), 0, 1);
+            } else if (['ORBIT', 'APPROACH', 'RANGED_REPOSITION'].includes(t.state)) {
+              walking = true;
+            }
 
-            const scaleM = t.kind === 'boss' ? 1.22 : (t.kind === 'thrower' ? 0.96 : 1.0);
-            let flt = null;
-            if (t.flashTimer > 0) flt = 'brightness(2.35)';
-            else if (t.isTelegraphing && Math.floor(time * 22) % 2 === 0) flt = 'brightness(1.48)';
-            else if (t.kind === 'boss') flt = t.bossEnraged ? 'hue-rotate(-16deg) saturate(1.6) contrast(1.12)' : 'hue-rotate(-10deg) saturate(1.3) contrast(1.08)';
-            else if (t.kind === 'thrower') flt = 'hue-rotate(248deg) saturate(1.35)';
+            const scaleM = t.scale;
+            const variant = t.isBoss ? (t.bossEnraged ? t.rageVariant : t.variant) : (t.kind === 'thrower' ? 'thrower' : null);
+            let flashAlpha = 0;
+            if (t.flashTimer > 0) flashAlpha = 0.88;
+            else if (t.isTelegraphing && Math.floor(time * 22) % 2 === 0) flashAlpha = 0.36;
 
             ctx.save();
             if ((t.invuln || 0) > 0 && Math.floor(time * 20) % 2 === 0) ctx.globalAlpha = 0.55;
@@ -5175,13 +5488,16 @@
             if (tiltAngle !== 0) ctx.rotate(tiltAngle);
             drawAnimatedSprite(ctx, baseKey, {
               pose,
+              poseProgress,
               walking,
-              walkPhase: t.animT * (t.kind === 'fast' || t.kind === 'thrower' ? 7.6 : (isHeavyClass ? 4.4 : 5.4)),
+              dashing: t.state === 'BOSS_CHARGE',
+              walkPhase: t.walkDist * 1.15,
               scale: scaleM,
               time,
               phase: t.animT,
-              filter: flt,
-              fxColor: t.kind === 'boss' ? '#ff334d' : (t.kind === 'thrower' ? '#c860ff' : (isHeavyClass ? '#ff5533' : (t.kind === 'fast' ? '#78ff9e' : '#ffb800')))
+              variant,
+              flashAlpha,
+              fxColor: t.isBoss ? (t.kind === 'clubBoss' ? '#2ee8ff' : '#ff334d') : (t.kind === 'thrower' ? '#c860ff' : (isHeavyClass ? '#ff5533' : (t.kind === 'fast' ? '#78ff9e' : '#ffb800')))
             });
             ctx.restore();
 
@@ -5189,15 +5505,15 @@
             if (t.isTelegraphing) {
               ctx.save();
               ctx.fillStyle = '#090b12'; ctx.font = '900 20px sans-serif'; ctx.textAlign = 'center';
-              const badge = t.kind === 'boss' ? '⚡!' : (t.kind === 'thrower' ? '🎯!' : '!');
-              const byOff = t.kind === 'boss' ? 232 : (isHeavyClass ? 204 : 176);
+              const badge = t.isBoss ? '⚡!' : (t.kind === 'thrower' ? '🎯!' : '!');
+              const byOff = t.isBoss ? 232 : (isHeavyClass ? 204 : 176);
               ctx.fillText(badge, tx + 2, ty - byOff + 2);
               ctx.fillStyle = Math.floor(time * 24) % 2 === 0 ? '#ffe44d' : '#ff3848';
               ctx.fillText(badge, tx, ty - byOff);
               ctx.restore();
             }
 
-            if (t.kind !== 'boss' && t.hp < t.maxHp) {
+            if (!t.isBoss && t.hp < t.maxHp) {
               const barY = ty - (isHeavyClass ? 204 : 176);
               ctx.fillStyle = '#000'; ctx.fillRect(tx - 24, barY, 48, 6);
               ctx.fillStyle = t.kind === 'thrower' ? '#c860ff' : (isHeavyClass ? '#ffb800' : '#ff3344');
@@ -5205,6 +5521,7 @@
             }
           } else if (d.kind === 'player') {
             const px = Math.round(player.x + ox), py = Math.round(player.y - player.z + sy);
+            const hCfg = getHeroCfg();
             ctx.fillStyle = 'rgba(0,0,0,0.5)';
             ctx.beginPath(); ctx.ellipse(px, player.y, 35, 9, 0, 0, Math.PI * 2); ctx.fill();
 
@@ -5212,14 +5529,43 @@
             let walking = false;
             let pTilt = 0;
             let pLift = 0;
-            if (player.state === 'KNOCKDOWN') { pose = 'hurt'; pTilt = -1.42; pLift = 20; }
-            else if (player.state === 'WAKEUP') { pose = 'block'; pTilt = -(1 - clamp(player.stateTime / 0.35, 0, 1)) * 0.6; }
-            else if (player.state === 'HURT') pose = 'hurt';
-            else if (['ATTACK', 'KICK', 'AIR_ATTACK', 'SPECIAL', 'DASH_ATTACK', 'THROW'].includes(player.state)) pose = player.attackKind;
-            else if (player.state === 'GRAB') pose = player.grabSwingT > 0 ? 'jab' : 'block';
-            else if (player.state === 'BLOCK') pose = 'block';
-            else if (player.z > 2 || player.state === 'JUMP') pose = 'jump';
-            else if (player.state === 'WALK' || player.state === 'DASH') walking = true;
+            let pProgress = 0.36;
+            if (player.state === 'KNOCKDOWN') {
+              pose = 'hurt';
+              const fall = easeOutCubic(clamp(player.stateTime / 0.30, 0, 1));
+              pTilt = -1.42 * fall;
+              pLift = 20 * fall;
+              pProgress = clamp(player.stateTime / 0.70, 0, 1);
+            } else if (player.state === 'WAKEUP') {
+              pose = 'block';
+              const up = clamp(player.stateTime / 0.35, 0, 1);
+              pTilt = -(1 - easeOutCubic(up)) * 0.65;
+              pProgress = up;
+            } else if (player.state === 'HURT') {
+              pose = 'hurt';
+              pProgress = clamp(player.stateTime / 0.25, 0, 1);
+            } else if (['ATTACK', 'KICK', 'AIR_ATTACK', 'SPECIAL', 'DASH_ATTACK'].includes(player.state)) {
+              pose = player.attackKind;
+              const dur = player.currentAttack ? player.currentAttack.duration : 0.26;
+              const mult = (player.state === 'ATTACK' || player.state === 'KICK') ? hCfg.animSpeed : 1;
+              pProgress = clamp((player.stateTime * mult) / dur, 0, 1);
+            } else if (player.state === 'THROW') {
+              pose = 'kick';
+              pProgress = clamp(player.stateTime / 0.26, 0, 1);
+            } else if (player.state === 'GRAB') {
+              if (player.grabSwingT > 0) {
+                pose = 'jab';
+                pProgress = clamp(1 - player.grabSwingT / 0.16, 0.18, 0.9);
+              } else {
+                pose = 'block';
+              }
+            } else if (player.state === 'BLOCK') {
+              pose = 'block';
+            } else if (player.z > 2 || player.state === 'JUMP') {
+              pose = 'jump';
+            } else if (player.state === 'WALK' || player.state === 'DASH') {
+              walking = true;
+            }
 
             ctx.save();
             if (player.invuln > 0 && Math.floor(time * 20) % 2 === 0) ctx.globalAlpha = 0.55;
@@ -5228,18 +5574,21 @@
             if (pTilt !== 0) ctx.rotate(pTilt);
             drawAnimatedSprite(ctx, player.skin, {
               pose,
+              poseProgress: pProgress,
               walking,
-              walkPhase: player.walkDist * 1.12,
+              dashing: player.state === 'DASH',
+              walkPhase: player.walkDist * 1.15,
               time,
-              filter: player.hitFlashTimer > 0 ? 'brightness(2.2)' : null,
-              fxColor: getHeroCfg().fxColor
+              flashAlpha: player.hitFlashTimer > 0 ? 0.85 : 0,
+              fxColor: hCfg.fxColor
             });
             if (player.weapon && !['KNOCKDOWN', 'HURT', 'GRAB'].includes(player.state)) {
               const wSpr = sprites[player.weapon.type];
               const swinging = ['ATTACK', 'KICK', 'DASH_ATTACK'].includes(player.state);
+              const wCurve = swinging ? computeStrikeCurve(pProgress) : 0;
               ctx.save();
-              ctx.translate(swinging ? 34 : 18, swinging ? -96 : -88);
-              ctx.rotate(swinging ? 0.12 : -0.78);
+              ctx.translate(swinging ? 26 + wCurve * 14 : 18, swinging ? -96 + wCurve * 6 : -88);
+              ctx.rotate(swinging ? -0.35 + wCurve * 0.65 : -0.78);
               ctx.drawImage(wSpr, -4, -Math.round(wSpr.height * 0.5));
               ctx.restore();
             }
@@ -5293,58 +5642,62 @@
           ctx.restore();
         });
 
-        // Additive Zone Lighting: Street lanterns + magenta neons + club spotlights + concrete bunker lamp cones
+        // Additive Stage Lighting & Atmosphere (per-level theme across entire 0..LEVEL_W)
+        const stageTheme = getStage().theme;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        // Zone 1 lighting (lanterns, tattoo magenta spill, blinking barrier amber beacons)
-        [338, 620, 906, 1260].forEach((wx) => {
-          const lx = Math.round(wx + ox);
-          if (lx < -160 || lx > VW + 160) return;
-          const isNeon = wx === 338 || wx === 1260;
-          const rad = isNeon ? 150 : 120;
-          const ly = isNeon ? 186 : 64;
-          const g = ctx.createRadialGradient(lx + (isNeon ? 75 : 0), ly, 6, lx + (isNeon ? 75 : 0), ly + 36, rad);
-          g.addColorStop(0, isNeon ? 'rgba(255, 58, 206, 0.34)' : 'rgba(255, 206, 124, 0.30)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(lx + (isNeon ? 75 : 0), ly + 36, rad, 0, Math.PI * 2); ctx.fill();
-        });
-        const blink = 0.55 + 0.45 * Math.sin(time * 7.5);
-        [694, 740, 802, 848].forEach((bx) => {
-          const lx = Math.round(bx + ox);
-          if (lx < -40 || lx > VW + 40) return;
-          const bg = ctx.createRadialGradient(lx, 232, 1, lx, 232, 26);
-          bg.addColorStop(0, `rgba(255, 196, 62, ${(0.55 * blink).toFixed(2)})`);
-          bg.addColorStop(1, 'rgba(255, 120, 20, 0)');
-          ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(lx, 232, 26, 0, Math.PI * 2); ctx.fill();
-        });
-
-        // Zone 2 DJ stage cyan/magenta concert haze
-        [2010, 2700].forEach((djx) => {
-          const sxPos = Math.round(djx + ox);
-          if (sxPos < -280 || sxPos > VW + 280) return;
-          const dg = ctx.createRadialGradient(sxPos, 175, 12, sxPos, 210, 220);
-          dg.addColorStop(0, 'rgba(54, 236, 255, 0.24)');
-          dg.addColorStop(0.55, 'rgba(182, 62, 255, 0.14)');
-          dg.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(sxPos, 210, 220, 0, Math.PI * 2); ctx.fill();
-        });
-
-        // Zone 3 volumetric hanging lamp beams illuminating graffiti wall & tiles
-        [3192, 3394, 3582, 3784, 3972, 4174, 4362, 4564].forEach((lxWorld) => {
-          const lx = Math.round(lxWorld + ox);
-          if (lx < -210 || lx > VW + 210) return;
-          const lg = ctx.createLinearGradient(lx, 32, lx, 440);
-          lg.addColorStop(0, 'rgba(255, 244, 205, 0.28)');
-          lg.addColorStop(0.45, 'rgba(240, 236, 210, 0.13)');
-          lg.addColorStop(1, 'rgba(200, 205, 195, 0)');
-          ctx.fillStyle = lg;
-          ctx.beginPath();
-          ctx.moveTo(lx - 48, 34); ctx.lineTo(lx + 48, 34);
-          ctx.lineTo(lx + 150, 445); ctx.lineTo(lx - 150, 445);
-          ctx.closePath(); ctx.fill();
-        });
+        if (stageTheme === 'z1') {
+          for (let block = 0; block < LEVEL_W; block += 920) {
+            [338, 620, 906].forEach((offset) => {
+              const wx = block + offset;
+              const lx = Math.round(wx + ox);
+              if (lx < -180 || lx > VW + 180) return;
+              const isNeon = offset === 338;
+              const rad = isNeon ? 150 : 120;
+              const ly = isNeon ? 186 : 64;
+              const cxPos = lx + (isNeon ? 75 : 0);
+              const g = ctx.createRadialGradient(cxPos, ly, 6, cxPos, ly + 36, rad);
+              g.addColorStop(0, isNeon ? 'rgba(255, 58, 206, 0.34)' : 'rgba(255, 206, 124, 0.30)');
+              g.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(cxPos, ly + 36, rad, 0, Math.PI * 2); ctx.fill();
+            });
+            const blink = 0.55 + 0.45 * Math.sin(time * 7.5);
+            [694, 740, 802, 848].forEach((offset) => {
+              const lx = Math.round(block + offset + ox);
+              if (lx < -40 || lx > VW + 40) return;
+              const bg = ctx.createRadialGradient(lx, 232, 1, lx, 232, 26);
+              bg.addColorStop(0, `rgba(255, 196, 62, ${(0.55 * blink).toFixed(2)})`);
+              bg.addColorStop(1, 'rgba(255, 120, 20, 0)');
+              ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(lx, 232, 26, 0, Math.PI * 2); ctx.fill();
+            });
+          }
+        } else if (stageTheme === 'z2') {
+          for (let djx = 490; djx < LEVEL_W; djx += 690) {
+            const sxPos = Math.round(djx + ox);
+            if (sxPos < -280 || sxPos > VW + 280) continue;
+            const dg = ctx.createRadialGradient(sxPos, 175, 12, sxPos, 210, 220);
+            dg.addColorStop(0, 'rgba(54, 236, 255, 0.24)');
+            dg.addColorStop(0.55, 'rgba(182, 62, 255, 0.14)');
+            dg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(sxPos, 210, 220, 0, Math.PI * 2); ctx.fill();
+          }
+        } else {
+          for (let lxWorld = 190; lxWorld < LEVEL_W; lxWorld += 200) {
+            const lx = Math.round(lxWorld + ox);
+            if (lx < -210 || lx > VW + 210) continue;
+            const lg = ctx.createLinearGradient(lx, 32, lx, 440);
+            lg.addColorStop(0, 'rgba(255, 244, 205, 0.28)');
+            lg.addColorStop(0.45, 'rgba(240, 236, 210, 0.13)');
+            lg.addColorStop(1, 'rgba(200, 205, 195, 0)');
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.moveTo(lx - 48, 34); ctx.lineTo(lx + 48, 34);
+            ctx.lineTo(lx + 150, 445); ctx.lineTo(lx - 150, 445);
+            ctx.closePath(); ctx.fill();
+          }
+        }
 
         glowBursts.forEach((gb) => {
           const gx = Math.round(gb.x + ox), frac = gb.life / gb.maxLife;
@@ -5355,22 +5708,18 @@
         });
         ctx.restore();
 
-        // Foreground Depth Layer (Zone 1 chain-link street fence & posters, Zone 2 monitor corner stacks, Zone 3 bunker arch)
         drawSOR4Foreground(ox, sy, time);
 
-        // Zone-Aware Atmospheric Particles (Zone 1 crisp snow specks, Zone 2 rising club sparks, Zone 3 warm dust motes)
-        const camMid = cam.x + VW * 0.5;
         snow.forEach((s) => {
-          const worldX = s.x + cam.x;
-          if (worldX < 1520) {
+          if (stageTheme === 'z1') {
             ctx.fillStyle = `rgba(230, 244, 255, ${(s.alpha * 0.85).toFixed(2)})`;
             ctx.fillRect(s.x, s.y, s.size, s.size);
-          } else if (worldX < 3100) {
+          } else if (stageTheme === 'z2') {
             const sparkY = VH - ((s.y * 1.15 + time * 35) % VH);
             const warm = s.phase % 2 < 1 ? 'rgba(255, 166, 62,' : 'rgba(255, 78, 210,';
             ctx.fillStyle = warm + (s.alpha * 0.9).toFixed(2) + ')';
             ctx.fillRect(s.x, sparkY, s.size * 1.15, s.size * 1.8);
-          } else if (camMid > 2700) {
+          } else {
             ctx.fillStyle = `rgba(255, 242, 200, ${(s.alpha * 0.35).toFixed(2)})`;
             ctx.fillRect(s.x, s.y, Math.max(1, s.size * 0.8), Math.max(1, s.size * 0.8));
           }
@@ -5480,36 +5829,28 @@
 
       function drawSOR4ParallaxBackdrop(ox, sy, time) {
         ensureSOR4Patterns();
+        const theme = getStage().theme;
 
-        // Zone 1 sky behind open alley gaps (world x 0..1520)
-        const z1End = Math.max(0, Math.min(VW, 1520 + ox));
-        if (z1End > 0) {
+        if (theme === 'z1') {
           const sg = ctx.createLinearGradient(0, 0, 0, SIDEWALK_Y);
           sg.addColorStop(0, '#070b18'); sg.addColorStop(1, '#141e36');
-          ctx.fillStyle = sg; ctx.fillRect(0, 0, z1End, SIDEWALK_Y + 6);
-        }
-
-        // Zone 2 Rooftop Club Concert Skyline + Sweeping Searchlights (world x 1520..3100)
-        const z2Start = Math.max(0, 1520 + ox);
-        const z2End = Math.min(VW, 3100 + ox);
-        if (z2End > z2Start) {
+          ctx.fillStyle = sg; ctx.fillRect(0, 0, VW, SIDEWALK_Y + 6);
+        } else if (theme === 'z2') {
           ctx.save();
-          ctx.beginPath(); ctx.rect(z2Start, 0, z2End - z2Start, SIDEWALK_Y + 10); ctx.clip();
+          ctx.beginPath(); ctx.rect(0, 0, VW, SIDEWALK_Y + 10); ctx.clip();
           const cg = ctx.createLinearGradient(0, 0, 0, SIDEWALK_Y);
           cg.addColorStop(0, '#0a0720'); cg.addColorStop(0.55, '#1f1046'); cg.addColorStop(1, '#3b1c6e');
-          ctx.fillStyle = cg; ctx.fillRect(z2Start, 0, z2End - z2Start, SIDEWALK_Y + 10);
+          ctx.fillStyle = cg; ctx.fillRect(0, 0, VW, SIDEWALK_Y + 10);
 
-          // Parallax city towers
           const sky = sprites.z2SkylineStrip;
           const pOff = -((cam.x * 0.32) % sky.width);
           for (let sx = pOff; sx < VW + sky.width; sx += sky.width) {
             ctx.drawImage(sky, sx, 16 + sy * 0.3);
           }
 
-          // Animated sweeping purple/magenta/cyan concert spotlights
           ctx.globalCompositeOperation = 'lighter';
           for (let b = 0; b < 7; b++) {
-            const bx = z2Start + ((b * 210 + 90) % 1480);
+            const bx = (b * 185 + 60) % (VW + 120);
             const sway = Math.sin(time * (1.1 + (b % 3) * 0.35) + b * 1.4) * 160;
             const beamG = ctx.createLinearGradient(bx, 240, bx + sway, 0);
             const col = b % 2 === 0 ? 'rgba(255, 64, 218,' : 'rgba(62, 232, 255,';
@@ -5521,122 +5862,94 @@
             ctx.closePath(); ctx.fill();
           }
           ctx.restore();
-        }
-
-        // Zone 3 Industrial Concrete Arena ceiling fill (world x 3100..LEVEL_W)
-        const z3Start = Math.max(0, 3100 + ox);
-        if (z3Start < VW) {
+        } else {
           ctx.fillStyle = '#363b3e';
-          ctx.fillRect(z3Start, 0, VW - z3Start, SIDEWALK_Y + 6);
+          ctx.fillRect(0, 0, VW, SIDEWALK_Y + 6);
         }
-      }
-
-      function drawSOR4ZoneTransitionColumns(ox, sy) {
-        [1520, 3100].forEach((bxWorld, idx) => {
-          const x = Math.round(bxWorld + ox);
-          if (x < -40 || x > VW + 40) return;
-          inkStroke(ctx, (c) => c.rect(x - 14, -4 + sy, 28, 294), idx === 0 ? '#1b2030' : '#252a2e', 2.4, '#080a10');
-          ctx.fillStyle = idx === 0 ? '#2ee8ff' : '#d89624';
-          ctx.fillRect(x - 3, 28 + sy, 6, 210);
-        });
       }
 
       function drawStreetAndSidewalk(ox, time) {
         ensureSOR4Patterns();
+        const theme = getStage().theme;
 
-        // ZONE 1: Wet Sidewalk Curb + Herringbone Cobblestone Street + Glowing Neon Puddle Reflections
-        const z1End = Math.max(0, Math.min(VW, 1520 + ox));
-        if (z1End > 0) {
+        if (theme === 'z1') {
           ctx.save();
-          ctx.beginPath(); ctx.rect(0, SIDEWALK_Y, z1End, VH - SIDEWALK_Y); ctx.clip();
+          ctx.beginPath(); ctx.rect(0, SIDEWALK_Y, VW, VH - SIDEWALK_Y); ctx.clip();
 
-          // Weathered Sidewalk & Curb (y = 286..340)
           const swG = ctx.createLinearGradient(0, SIDEWALK_Y, 0, CURB_Y);
           swG.addColorStop(0, '#2a2f38'); swG.addColorStop(0.8, '#3b424c'); swG.addColorStop(1, '#4b545e');
-          ctx.fillStyle = swG; ctx.fillRect(0, SIDEWALK_Y, z1End, CURB_Y - SIDEWALK_Y);
-          // Wall contact AO shadow
+          ctx.fillStyle = swG; ctx.fillRect(0, SIDEWALK_Y, VW, CURB_Y - SIDEWALK_Y);
           const ao = ctx.createLinearGradient(0, SIDEWALK_Y, 0, SIDEWALK_Y + 18);
           ao.addColorStop(0, 'rgba(6,8,14,0.68)'); ao.addColorStop(1, 'rgba(6,8,14,0)');
-          ctx.fillStyle = ao; ctx.fillRect(0, SIDEWALK_Y, z1End, 18);
-          // Inked sidewalk stone joints
+          ctx.fillStyle = ao; ctx.fillRect(0, SIDEWALK_Y, VW, 18);
+
           ctx.strokeStyle = 'rgba(10,12,18,0.65)'; ctx.lineWidth = 1.4;
-          for (let sx = 0; sx < 1560; sx += 52) {
+          const xStartJoint = Math.floor(cam.x / 52) * 52;
+          for (let sx = xStartJoint; sx < cam.x + VW + 104; sx += 52) {
             const xScreen = sx + ox;
             ctx.beginPath(); ctx.moveTo(xScreen, SIDEWALK_Y); ctx.lineTo(xScreen - 14, CURB_Y); ctx.stroke();
           }
-          // Stone curb drop edge
-          ctx.fillStyle = '#525b66'; ctx.fillRect(0, CURB_Y - 5, z1End, 6);
-          ctx.fillStyle = '#11151d'; ctx.fillRect(0, CURB_Y, z1End, 3);
+          ctx.fillStyle = '#525b66'; ctx.fillRect(0, CURB_Y - 5, VW, 6);
+          ctx.fillStyle = '#11151d'; ctx.fillRect(0, CURB_Y, VW, 3);
 
-          // Cobblestone Herringbone Street (y = 342..520)
           const ct = sprites.z1CobbleTile;
           for (let y = CURB_Y + 2; y < VH; y += ct._logicalH) {
-            const xStart = Math.floor(-ox / ct._logicalW) * ct._logicalW;
-            for (let wx = xStart; wx < 1520 + ct._logicalW; wx += ct._logicalW) {
+            const xStart = Math.floor(cam.x / ct._logicalW) * ct._logicalW;
+            for (let wx = xStart; wx < cam.x + VW + ct._logicalW; wx += ct._logicalW) {
               ctx.drawImage(ct, wx + ox, y, ct._logicalW, ct._logicalH);
             }
           }
 
-          // Inked Street Manhole Covers
-          [220, 740, 1220].forEach((mxWorld) => {
+          for (let mxWorld = 220; mxWorld < LEVEL_W; mxWorld += 500) {
             const mx = mxWorld + ox, my = 436;
-            if (mx < -60 || mx > VW + 60) return;
+            if (mx < -60 || mx > VW + 60) continue;
             inkStroke(ctx, (c) => c.ellipse(mx, my, 36, 13, 0, 0, Math.PI * 2), '#1e242c', 2.0, '#080a0f');
             ctx.strokeStyle = '#36404d'; ctx.lineWidth = 1.2;
             ctx.beginPath(); cArcRings(ctx, mx, my); ctx.stroke();
-          });
+          }
 
-          // Wet Puddle Sheen + Glowing Magenta Neon / Amber Lamp Reflections (Signature Ref Image #1 look!)
-          const puddles = [
-            { x: 240, y: 372, rx: 145, ry: 22, ref: 'rgba(255, 198, 122, 0.34)', ref2: 'rgba(72, 118, 180, 0.25)' },
-            { x: 465, y: 382, rx: 135, ry: 24, ref: 'rgba(255, 48, 206, 0.42)', ref2: 'rgba(255, 136, 232, 0.28)' },
-            { x: 785, y: 374, rx: 125, ry: 21, ref: 'rgba(255, 178, 64, 0.36)', ref2: 'rgba(255, 224, 150, 0.22)' },
-            { x: 1090, y: 385, rx: 140, ry: 24, ref: 'rgba(255, 48, 206, 0.38)', ref2: 'rgba(104, 168, 224, 0.24)' }
+          const puddleDefs = [
+            { o: 240, y: 372, rx: 145, ry: 22, ref: 'rgba(255, 198, 122, 0.34)', ref2: 'rgba(72, 118, 180, 0.25)' },
+            { o: 465, y: 382, rx: 135, ry: 24, ref: 'rgba(255, 48, 206, 0.42)', ref2: 'rgba(255, 136, 232, 0.28)' },
+            { o: 785, y: 374, rx: 125, ry: 21, ref: 'rgba(255, 178, 64, 0.36)', ref2: 'rgba(255, 224, 150, 0.22)' }
           ];
-          puddles.forEach((pd, idx) => {
-            const px = pd.x + ox;
-            if (px + pd.rx < 0 || px - pd.rx > VW) return;
-            ctx.save();
-            ctx.beginPath(); ctx.ellipse(px, pd.y, pd.rx, pd.ry, 0, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(12, 16, 26, 0.58)'; ctx.fill();
-            ctx.strokeStyle = 'rgba(148, 178, 212, 0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
-            ctx.clip();
-            const wg = ctx.createRadialGradient(px, pd.y, 4, px, pd.y, pd.rx * 0.85);
-            wg.addColorStop(0, pd.ref); wg.addColorStop(0.55, pd.ref2); wg.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = wg; ctx.fillRect(px - pd.rx, pd.y - pd.ry, pd.rx * 2, pd.ry * 2);
-            // Animated horizontal puddle ripple glint
-            const rip = Math.sin(time * 2.2 + idx * 1.9) * 14;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-            ctx.fillRect(px - 36 + rip, pd.y - 3, 52, 2);
-            ctx.fillRect(px - 18 - rip * 0.7, pd.y + 4, 38, 1.5);
-            ctx.restore();
-          });
+          for (let block = 0; block < LEVEL_W; block += 960) {
+            puddleDefs.forEach((pd, idx) => {
+              const px = block + pd.o + ox;
+              if (px + pd.rx < 0 || px - pd.rx > VW) return;
+              ctx.save();
+              ctx.beginPath(); ctx.ellipse(px, pd.y, pd.rx, pd.ry, 0, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(12, 16, 26, 0.58)'; ctx.fill();
+              ctx.strokeStyle = 'rgba(148, 178, 212, 0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+              ctx.clip();
+              const wg = ctx.createRadialGradient(px, pd.y, 4, px, pd.y, pd.rx * 0.85);
+              wg.addColorStop(0, pd.ref); wg.addColorStop(0.55, pd.ref2); wg.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = wg; ctx.fillRect(px - pd.rx, pd.y - pd.ry, pd.rx * 2, pd.ry * 2);
+              const rip = Math.sin(time * 2.2 + idx * 1.9 + block * 0.01) * 14;
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+              ctx.fillRect(px - 36 + rip, pd.y - 3, 52, 2);
+              ctx.fillRect(px - 18 - rip * 0.7, pd.y + 4, 38, 1.5);
+              ctx.restore();
+            });
+          }
 
           ctx.restore();
-        }
-
-        // ZONE 2: Bolted Cyber-Steel Rooftop Club Stage Floor + Electric Cyan Neon Floor Strips (world 1520..3100)
-        const z2Start = Math.max(0, 1520 + ox);
-        const z2End = Math.min(VW, 3100 + ox);
-        if (z2End > z2Start) {
+        } else if (theme === 'z2') {
           ctx.save();
-          ctx.beginPath(); ctx.rect(z2Start, SIDEWALK_Y, z2End - z2Start, VH - SIDEWALK_Y); ctx.clip();
+          ctx.beginPath(); ctx.rect(0, SIDEWALK_Y, VW, VH - SIDEWALK_Y); ctx.clip();
 
-          // Stage Deck Tiles
           const sd = sprites.z2SteelDeck;
           for (let y = SIDEWALK_Y; y < VH; y += sd._logicalH) {
-            const xStart = Math.max(1520, Math.floor(-ox / sd._logicalW) * sd._logicalW);
-            for (let wx = xStart; wx < 3100 + sd._logicalW; wx += sd._logicalW) {
+            const xStart = Math.floor(cam.x / sd._logicalW) * sd._logicalW;
+            for (let wx = xStart; wx < cam.x + VW + sd._logicalW; wx += sd._logicalW) {
               ctx.drawImage(sd, wx + ox, y, sd._logicalW, sd._logicalH);
             }
           }
-          // Stage apron rim
-          ctx.fillStyle = '#0c1020'; ctx.fillRect(z2Start, SIDEWALK_Y, z2End - z2Start, 10);
+          ctx.fillStyle = '#0c1020'; ctx.fillRect(0, SIDEWALK_Y, VW, 10);
 
-          // Glowing Electric Cyan Stage Arena Perimeter Tubes (matching Ref Image #2!)
-          [1660, 2360].forEach((arenaX) => {
+          for (let arenaX = 110; arenaX < LEVEL_W; arenaX += 690) {
             const ax = arenaX + ox;
-            if (ax > VW + 40 || ax + 700 < -40) return;
+            if (ax > VW + 40 || ax + 700 < -40) continue;
             drawNeonPath(ctx, '#26e2ff', '#ebfdff', 5.2, 2.0, (c) => {
               c.moveTo(ax + 70, 312);
               c.lineTo(ax + 610, 312);
@@ -5644,48 +5957,40 @@
               c.lineTo(ax - 5, 488);
               c.closePath();
             });
-            // Glowing DJ stage cyan under-wash
             const fg = ctx.createRadialGradient(ax + 340, 330, 20, ax + 340, 380, 280);
             fg.addColorStop(0, 'rgba(42, 232, 255, 0.22)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = fg; ctx.fillRect(ax - 20, 290, 720, 230);
-          });
+          }
 
           ctx.restore();
-        }
-
-        // ZONE 3: Square Industrial Concrete Tiles + Shattered Hole Craters + Caution Tape Strips (world 3100..LEVEL_W)
-        const z3Start = Math.max(0, 3100 + ox);
-        if (z3Start < VW) {
+        } else {
           ctx.save();
-          ctx.beginPath(); ctx.rect(z3Start, SIDEWALK_Y, VW - z3Start, VH - SIDEWALK_Y); ctx.clip();
+          ctx.beginPath(); ctx.rect(0, SIDEWALK_Y, VW, VH - SIDEWALK_Y); ctx.clip();
 
-          // Warm concrete floor gradient darkened near bottom edge
           const fg = ctx.createLinearGradient(0, SIDEWALK_Y, 0, VH);
           fg.addColorStop(0, '#5a5c56'); fg.addColorStop(0.45, '#686a62'); fg.addColorStop(1, '#3b3d39');
-          ctx.fillStyle = fg; ctx.fillRect(z3Start, SIDEWALK_Y, VW - z3Start, VH - SIDEWALK_Y);
+          ctx.fillStyle = fg; ctx.fillRect(0, SIDEWALK_Y, VW, VH - SIDEWALK_Y);
 
-          // Bench cast shadow along wall
           const wShadow = ctx.createLinearGradient(0, SIDEWALK_Y, 0, SIDEWALK_Y + 26);
           wShadow.addColorStop(0, 'rgba(10,12,14,0.68)'); wShadow.addColorStop(1, 'rgba(10,12,14,0)');
-          ctx.fillStyle = wShadow; ctx.fillRect(z3Start, SIDEWALK_Y, VW - z3Start, 26);
+          ctx.fillStyle = wShadow; ctx.fillRect(0, SIDEWALK_Y, VW, 26);
 
-          // Perspective Square Industrial Floor Tiles (matching Ref Image #3!)
           const rows = 9;
           ctx.strokeStyle = 'rgba(12, 14, 16, 0.62)';
           ctx.lineWidth = 1.4;
           for (let r = 0; r <= rows; r++) {
             const ry = SIDEWALK_Y + 6 + Math.pow(r / rows, 1.15) * (VH - SIDEWALK_Y - 6);
-            ctx.beginPath(); ctx.moveTo(z3Start, ry); ctx.lineTo(VW, ry); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, ry); ctx.lineTo(VW, ry); ctx.stroke();
           }
-          for (let wx = 3100; wx < LEVEL_W + 240; wx += 42) {
+          const xTileStart = Math.floor(cam.x / 42) * 42 - 168;
+          for (let wx = xTileStart; wx < cam.x + VW + 240; wx += 42) {
             const topX = wx + ox;
             const skew = (topX - VW * 0.5) * 0.24;
             if (topX < -180 || topX > VW + 180) continue;
             ctx.beginPath(); ctx.moveTo(topX, SIDEWALK_Y + 6); ctx.lineTo(topX + skew, VH); ctx.stroke();
           }
 
-          // Broken Missing-Tile Holes showing dark jagged subfloor (Ref Image #3 foreground craters!)
-          [[3320, 488, 92, 22], [3565, 456, 46, 14], [3810, 492, 118, 24], [4210, 486, 86, 20]].forEach(([hxWorld, hy, hw, hh]) => {
+          [[260, 488, 92, 22], [585, 456, 46, 14], [910, 492, 118, 24], [1480, 486, 86, 20], [1980, 490, 96, 22]].forEach(([hxWorld, hy, hw, hh]) => {
             const hx = hxWorld + ox;
             if (hx + hw < 0 || hx - hw > VW) return;
             inkStroke(ctx, (c) => {
@@ -5701,8 +6006,7 @@
             ctx.fillRect(hx - hw * 0.25, hy - hh * 0.25, hw * 0.45, hh * 0.45);
           });
 
-          // Scattered pinkish-white tape strips lying across concrete tiles (signature Ref #3 detail!)
-          [[3420, 424, -0.18], [3690, 450, -0.22], [4040, 434, 0.16]].forEach(([txWorld, ty, ang]) => {
+          [[360, 424, -0.18], [760, 450, -0.22], [1240, 434, 0.16], [1760, 444, -0.15]].forEach(([txWorld, ty, ang]) => {
             const tx = txWorld + ox;
             if (tx < -100 || tx > VW + 100) return;
             ctx.save(); ctx.translate(tx, ty); ctx.rotate(ang);
@@ -5721,34 +6025,27 @@
       }
 
       function drawSOR4Foreground(ox, sy, time) {
-        // Zone 1 Foreground Chain-Link Fence & Draped Posters along bottom foreground (1.14x parallax)
-        const z1End = Math.max(0, Math.min(VW, 1520 + ox));
-        if (z1End > 0) {
+        const theme = getStage().theme;
+        if (theme === 'z1') {
           ctx.save();
-          ctx.beginPath(); ctx.rect(0, VH - 48, z1End, 48); ctx.clip();
+          ctx.beginPath(); ctx.rect(0, VH - 48, VW, 48); ctx.clip();
           const fOx = -Math.round(cam.x * 1.14);
-          // Top horizontal iron pipe + dark wire diamond mesh
-          inkStroke(ctx, (c) => c.rect(0, VH - 36, z1End, 4), '#171b24', 1.4, '#06080d');
+          inkStroke(ctx, (c) => c.rect(0, VH - 36, VW, 4), '#171b24', 1.4, '#06080d');
           ctx.strokeStyle = 'rgba(12, 16, 24, 0.72)'; ctx.lineWidth = 1.25;
           ctx.beginPath();
-          for (let fx = (fOx % 16) - 48; fx < z1End + 48; fx += 14) {
+          for (let fx = (fOx % 16) - 48; fx < VW + 48; fx += 14) {
             ctx.moveTo(fx, VH - 34); ctx.lineTo(fx + 34, VH);
             ctx.moveTo(fx + 34, VH - 34); ctx.lineTo(fx, VH);
           }
           ctx.stroke();
-          // Heavy timber fence posts + draped flyers along rail (matching Ref #1 bottom!)
-          for (let pxWorld = 40; pxWorld < 1850; pxWorld += 280) {
+          for (let pxWorld = 40; pxWorld < LEVEL_W + 450; pxWorld += 280) {
             const px = pxWorld + fOx;
-            if (px < -100 || px > z1End + 100) continue;
+            if (px < -100 || px > VW + 100) continue;
             inkStroke(ctx, (c) => c.roundRect(px, VH - 46, 16, 48, 3), '#241c18', 2.0, '#07090e');
             inkStroke(ctx, (c) => c.rect(px + 95, VH - 38, 44, 16), '#7c828c', 1.4, '#0b0d12');
           }
           ctx.restore();
-        }
-
-        // Zone 2 Rooftop Bottom-Corner Speaker Rig Silhouettes (matching Ref #2 foreground)
-        const camCenter = cam.x + VW * 0.5;
-        if (camCenter >= 1520 && camCenter < 3100) {
+        } else if (theme === 'z2') {
           inkStroke(ctx, (c) => { c.moveTo(0, VH); c.lineTo(0, VH - 28); c.lineTo(94, VH - 20); c.lineTo(136, VH); c.closePath(); }, '#0d101c', 2.0);
           inkStroke(ctx, (c) => { c.moveTo(VW, VH); c.lineTo(VW, VH - 28); c.lineTo(VW - 94, VH - 20); c.lineTo(VW - 136, VH); c.closePath(); }, '#0d101c', 2.0);
         }
@@ -5756,19 +6053,21 @@
 
       function drawSOR4CombatFX(ctx, state, dx, dy, h, scaleM) {
         const pose = state.pose;
+        const p = clamp(state.poseProgress !== undefined ? state.poseProgress : 0.35, 0, 1);
         const fx = state.fxColor || '#ffe255';
         const s = scaleM || 1;
-        const drawCrescent = (cx, cy, rOuter, startAng, endAng, thickness, glowCol) => {
+        const drawCrescent = (cx, cy, rOuter, startAng, endAng, thickness, glowCol, alpha = 1) => {
+          if (alpha <= 0.04) return;
           ctx.save();
           ctx.translate(cx, cy);
+          ctx.globalAlpha = alpha;
           ctx.globalCompositeOperation = 'lighter';
           ctx.shadowColor = glowCol;
-          ctx.shadowBlur = 18;
+          ctx.shadowBlur = 16;
           // Build tapered crescent ribbon path (broad center belly tapering to needle tips!)
           const midAng = (startAng + endAng) * 0.5;
           const rInner = Math.max(8, rOuter - thickness);
           const x0 = Math.cos(startAng) * rOuter, y0 = Math.sin(startAng) * rOuter;
-          const x1 = Math.cos(endAng) * rOuter, y1 = Math.sin(endAng) * rOuter;
           const g = ctx.createRadialGradient(0, 0, rInner * 0.65, 0, 0, rOuter);
           g.addColorStop(0, 'rgba(255,255,255,0)');
           g.addColorStop(0.55, glowCol);
@@ -5803,15 +6102,24 @@
           ctx.restore();
         };
 
-        if (pose === 'jab' || pose === 'cross' || pose === 'Attack') {
-          drawCrescent(dx + 34 * s, dy - h * 0.64 * s, 46 * s, -0.78, 0.72, 22 * s, fx);
-        } else if (pose === 'uppercut') {
-          drawCrescent(dx + 24 * s, dy - h * 0.54 * s, 58 * s, -1.65, 0.30, 26 * s, fx);
-        } else if (pose === 'kick' || pose === 'jumpKick') {
-          drawCrescent(dx + 34 * s, dy - h * 0.48 * s, 60 * s, -0.95, 0.52, 26 * s, '#ffba38');
+        const isStrike = ['jab', 'cross', 'Attack', 'uppercut', 'kick', 'jumpKick'].includes(pose);
+        if (isStrike) {
+          if (p < 0.12 || p > 0.80) return;
+          const arcPhase = clamp((p - 0.12) / 0.68, 0, 1);
+          const alpha = Math.sin(arcPhase * Math.PI);
+          const reachS = 0.82 + easeOutCubic(Math.min(1, arcPhase * 1.45)) * 0.26;
+          if (pose === 'jab' || pose === 'cross' || pose === 'Attack') {
+            drawCrescent(dx + 34 * s, dy - h * 0.64 * s, 46 * s * reachS, -0.78 + (arcPhase - 0.3) * 0.22, 0.72 + (arcPhase - 0.3) * 0.22, 22 * s, fx, alpha);
+          } else if (pose === 'uppercut') {
+            drawCrescent(dx + 24 * s, dy - h * 0.54 * s, 58 * s * reachS, -1.65 - arcPhase * 0.25, 0.30, 26 * s, fx, alpha);
+          } else {
+            drawCrescent(dx + 34 * s, dy - h * 0.48 * s, 60 * s * reachS, -0.95 + (arcPhase - 0.3) * 0.24, 0.52 + (arcPhase - 0.3) * 0.2, 26 * s, '#ffba38', alpha);
+          }
         } else if (pose === 'block') {
+          const pulse = 0.68 + 0.32 * Math.sin((state.time || 0) * 11);
           ctx.save();
           ctx.translate(dx + 32 * s, dy - h * 0.58 * s);
+          ctx.globalAlpha = pulse;
           ctx.globalCompositeOperation = 'lighter';
           ctx.strokeStyle = '#4ef4ff';
           ctx.shadowColor = '#28d8ff';
@@ -5874,6 +6182,8 @@
         render(time);
       }
 
+      const initStageOpt = new URLSearchParams(window.location.search).get('stage') || new URLSearchParams(window.location.search).get('zone');
+      if (initStageOpt === '2' || initStageOpt === '3') selectStage(Number(initStageOpt) - 1, false);
       drawSkinPreview(previewPanther, 'panther', 0);
       drawSkinPreview(previewJaguar, 'jaguar', 0);
       requestAnimationFrame(loop);
