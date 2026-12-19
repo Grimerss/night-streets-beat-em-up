@@ -163,6 +163,19 @@
       color: var(--muted);
     }
 
+    #weapon-pill {
+      display: none;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      background: rgba(255, 204, 64, 0.18);
+      border: 1px solid rgba(255, 204, 64, 0.55);
+      color: #ffe37e;
+    }
+
     #hud-center {
       flex: 1;
       max-width: 380px;
@@ -804,6 +817,7 @@
 
       <div class="hud-card" id="hud-right">
         <div class="score-row">
+          <span id="weapon-pill">БИТА ×8</span>
           <span id="combo-badge">x1</span>
           <span id="score-val">0</span>
         </div>
@@ -1888,6 +1902,39 @@
           g.beginPath(); g.moveTo(11, 12); g.lineTo(8, 17); g.lineTo(10.5, 17); g.lineTo(9, 21); g.lineTo(13, 16); g.lineTo(10.5, 16); g.closePath(); g.fill();
         }, 1);
 
+        // 7B. PICKUP WEAPONS (BASEBALL BAT & STEEL PIPE) & RANGED PROJECTILES
+        sprites.bat = makeHDSprite(40, 14, (g) => {
+          const wg = g.createLinearGradient(6, 2, 38, 12);
+          wg.addColorStop(0, '#a66832'); wg.addColorStop(0.5, '#e2a35c'); wg.addColorStop(1, '#7a451a');
+          inkStroke(g, (c) => {
+            c.moveTo(4, 5); c.lineTo(14, 5); c.lineTo(36, 2); c.quadraticCurveTo(39, 7, 36, 12); c.lineTo(14, 9); c.lineTo(4, 9); c.closePath();
+          }, wg, 2.0);
+          g.fillStyle = '#181c26'; g.fillRect(5, 5.5, 9, 3);
+          g.fillStyle = '#f8d290'; g.fillRect(19, 5, 13, 1.5);
+        }, 1);
+
+        sprites.pipe = makeHDSprite(42, 12, (g) => {
+          const mg = g.createLinearGradient(2, 2, 40, 10);
+          mg.addColorStop(0, '#5a6678'); mg.addColorStop(0.45, '#b8c8dc'); mg.addColorStop(1, '#394250');
+          inkStroke(g, (c) => c.roundRect(2, 3, 38, 6, 2), mg, 2.0);
+          inkStroke(g, (c) => c.rect(28, 2, 6, 8), '#c83444', 1.4);
+          g.fillStyle = '#ffffff'; g.fillRect(6, 4.5, 18, 1.5);
+        }, 1);
+
+        sprites.bottle = makeHDSprite(16, 24, (g) => {
+          const bg = g.createLinearGradient(4, 4, 12, 22);
+          bg.addColorStop(0, '#5ce668'); bg.addColorStop(1, '#185422');
+          inkStroke(g, (c) => {
+            c.moveTo(6, 2); c.lineTo(10, 2); c.lineTo(10, 7); c.lineTo(13, 11); c.lineTo(13, 21); c.lineTo(3, 21); c.lineTo(3, 11); c.lineTo(6, 7); c.closePath();
+          }, bg, 1.8);
+          g.fillStyle = '#ffe470'; g.fillRect(4, 13, 8, 4);
+        }, 1);
+
+        sprites.knife = makeHDSprite(24, 10, (g) => {
+          inkStroke(g, (c) => { c.moveTo(10, 2); c.lineTo(22, 5); c.lineTo(10, 8); c.closePath(); }, '#d4e4f4', 1.6);
+          inkStroke(g, (c) => c.roundRect(2, 3, 8, 4, 1), '#b82034', 1.6);
+        }, 1);
+
         // 8. GALVANIZED TRASH CAN (30 x 38)
         sprites.trashCan = makeHDSprite(30, 38, (g, w, h) => {
           const mg = g.createLinearGradient(4, 0, 26, 0);
@@ -2173,6 +2220,39 @@
           return p.bake([10, 14, 22]);
         })();
 
+        // 7B. PICKUP WEAPONS (BASEBALL BAT & STEEL PIPE) & RANGED PROJECTILES
+        sprites.bat = makeHDSprite(40, 14, (g) => {
+          const wg = g.createLinearGradient(6, 2, 38, 12);
+          wg.addColorStop(0, '#a66832'); wg.addColorStop(0.5, '#e2a35c'); wg.addColorStop(1, '#7a451a');
+          inkStroke(g, (c) => {
+            c.moveTo(4, 5); c.lineTo(14, 5); c.lineTo(36, 2); c.quadraticCurveTo(39, 7, 36, 12); c.lineTo(14, 9); c.lineTo(4, 9); c.closePath();
+          }, wg, 2.0);
+          g.fillStyle = '#181c26'; g.fillRect(5, 5.5, 9, 3);
+          g.fillStyle = '#f8d290'; g.fillRect(19, 5, 13, 1.5);
+        }, 1);
+
+        sprites.pipe = makeHDSprite(42, 12, (g) => {
+          const mg = g.createLinearGradient(2, 2, 40, 10);
+          mg.addColorStop(0, '#5a6678'); mg.addColorStop(0.45, '#b8c8dc'); mg.addColorStop(1, '#394250');
+          inkStroke(g, (c) => c.roundRect(2, 3, 38, 6, 2), mg, 2.0);
+          inkStroke(g, (c) => c.rect(28, 2, 6, 8), '#c83444', 1.4);
+          g.fillStyle = '#ffffff'; g.fillRect(6, 4.5, 18, 1.5);
+        }, 1);
+
+        sprites.bottle = makeHDSprite(16, 24, (g) => {
+          const bg = g.createLinearGradient(4, 4, 12, 22);
+          bg.addColorStop(0, '#5ce668'); bg.addColorStop(1, '#185422');
+          inkStroke(g, (c) => {
+            c.moveTo(6, 2); c.lineTo(10, 2); c.lineTo(10, 7); c.lineTo(13, 11); c.lineTo(13, 21); c.lineTo(3, 21); c.lineTo(3, 11); c.lineTo(6, 7); c.closePath();
+          }, bg, 1.8);
+          g.fillStyle = '#ffe470'; g.fillRect(4, 13, 8, 4);
+        }, 1);
+
+        sprites.knife = makeHDSprite(24, 10, (g) => {
+          inkStroke(g, (c) => { c.moveTo(10, 2); c.lineTo(22, 5); c.lineTo(10, 8); c.closePath(); }, '#d4e4f4', 1.6);
+          inkStroke(g, (c) => c.roundRect(2, 3, 8, 4, 1), '#b82034', 1.6);
+        }, 1);
+
         // 8. GALVANIZED TRASH CAN (30 x 38)
         sprites.trashCan = (() => {
           const p = new Px32(30, 38);
@@ -2407,6 +2487,8 @@
       let hitBursts = [];
       let dustPuffs = [];
       let koBodies = [];
+      let projectiles = [];
+      let shockwaves = [];
 
       const snow = Array.from({ length: 205 }, () => ({
         x: Math.random() * 1120,
@@ -2605,6 +2687,7 @@
         grabHits: 0,
         grabSwingT: 0,
         grabCooldown: 0,
+        weapon: null,
         hurtTimer: 0,
         hitFlashTimer: 0,
         afterTimer: 0,
@@ -2624,6 +2707,7 @@
           this.slots = { left: null, right: null };
         }
         requestSlot(enemy, targetPlayer) {
+          if (enemy.kind === 'thrower') return null;
           if (this.slots.left === enemy) return 'left';
           if (this.slots.right === enemy) return 'right';
           const preferred = enemy.x < targetPlayer.x ? 'left' : 'right';
@@ -2651,10 +2735,11 @@
       }
 
       const ENEMY_CONFIG = {
-        fast:   { radius: 20, maxHp: 48,  speedX: 128, speedY: 92, attackRangeX: 54, attackRangeY: 22, attackDamage: 9,  windupDuration: 0.28, attackDuration: 0.24, recoverDuration: 0.45 },
-        normal: { radius: 22, maxHp: 68,  speedX: 84,  speedY: 62, attackRangeX: 58, attackRangeY: 22, attackDamage: 12, windupDuration: 0.36, attackDuration: 0.26, recoverDuration: 0.55 },
-        heavy:  { radius: 28, maxHp: 145, speedX: 60,  speedY: 56, attackRangeX: 70, attackRangeY: 24, attackDamage: 17, windupDuration: 0.48, attackDuration: 0.30, recoverDuration: 0.68 },
-        boss:   { radius: 30, maxHp: 320, speedX: 76,  speedY: 62, attackRangeX: 74, attackRangeY: 26, attackDamage: 21, windupDuration: 0.42, attackDuration: 0.30, recoverDuration: 0.52 }
+        fast:    { radius: 20, maxHp: 48,  speedX: 128, speedY: 92, attackRangeX: 54,  attackRangeY: 22, attackDamage: 9,  windupDuration: 0.28, attackDuration: 0.24, recoverDuration: 0.45 },
+        normal:  { radius: 22, maxHp: 68,  speedX: 84,  speedY: 62, attackRangeX: 58,  attackRangeY: 22, attackDamage: 12, windupDuration: 0.36, attackDuration: 0.26, recoverDuration: 0.55 },
+        thrower: { radius: 20, maxHp: 56,  speedX: 104, speedY: 86, attackRangeX: 280, attackRangeY: 24, attackDamage: 14, windupDuration: 0.44, attackDuration: 0.26, recoverDuration: 1.25 },
+        heavy:   { radius: 28, maxHp: 145, speedX: 60,  speedY: 56, attackRangeX: 70,  attackRangeY: 24, attackDamage: 17, windupDuration: 0.48, attackDuration: 0.30, recoverDuration: 0.68 },
+        boss:    { radius: 32, maxHp: 380, speedX: 84,  speedY: 66, attackRangeX: 78,  attackRangeY: 26, attackDamage: 22, windupDuration: 0.42, attackDuration: 0.30, recoverDuration: 0.48 }
       };
 
       const enemyDirector = new EnemyDirector(2);
@@ -2700,15 +2785,27 @@
           this.enteredArena = false;
           this.thrownByPlayer = false;
           this.thrownHits = null;
+          this.bossEnraged = false;
+          this.bossCycle = 0;
+          this.bossCooldown = 1.6;
+          this.bossTargetX = x;
+          this.bossTargetY = y;
+          this.bossAfterTimer = 0;
+          this.throwKind = 'bottle';
           this.animT = rand(0, 6);
         }
-        get isTelegraphing() { return this.state === 'WINDUP'; }
+        get isTelegraphing() {
+          return ['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_SLAM_PREP'].includes(this.state);
+        }
+        get hasHyperArmor() {
+          return this.kind === 'boss' && ['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_CHARGE', 'BOSS_SLAM_PREP', 'BOSS_SLAM'].includes(this.state);
+        }
         changeState(newState, director = enemyDirector) {
           this.state = newState;
           this.stateTime = 0;
           this.hasDealtDamage = false;
           if (newState === 'WINDUP') {
-            if (this.kind === 'normal') this.atkVariant = 'jab';
+            if (this.kind === 'normal' || this.kind === 'thrower') this.atkVariant = 'jab';
             else {
               const vars = ['jab', 'cross', 'kick'];
               this.atkVariant = vars[Math.floor(this.animT * 5 + this.x * 0.1) % vars.length];
@@ -2730,9 +2827,32 @@
           if (this.flashTimer > 0) this.flashTimer -= dt;
           if (this.invuln > 0) this.invuln -= dt;
           if (this.blockTimer > 0) this.blockTimer -= dt;
+          if (this.bossCooldown > 0) this.bossCooldown -= dt;
           if (this.hitstopTimer > 0) { this.hitstopTimer -= dt; return; }
 
           this.stateTime += dt;
+          if (this.kind === 'boss' && !this.bossEnraged && this.hp > 0 && this.hp <= this.maxHp * 0.5 && !['KNOCKDOWN', 'DEAD'].includes(this.state)) {
+            this.bossEnraged = true;
+            this.speedX = 104;
+            this.speedY = 82;
+            this.windupDuration = 0.34;
+            this.recoverDuration = 0.38;
+            this.invuln = 0.7;
+            this.bossCooldown = 0.3;
+            bossNameEl.textContent = '☠ КОСТОЛОМ · ЯРОСТЬ!';
+            sfx.boom();
+            cam.shake = Math.max(cam.shake, 8);
+            shockwaves.push({ x: this.x, y: this.y, r: 18, maxR: 145, life: 0.42, maxLife: 0.42, color: '#ff334d' });
+            addPopup(this.x, this.y - 196, 'ЯРОСТЬ БОССА!', '#ff4d6a');
+            if (thugs.length <= 2) {
+              const sideX = targetPlayer.x < cam.x + VW * 0.5 ? cam.x + VW + 45 : cam.x - 45;
+              thugs.push(new Enemy('fast', sideX, clamp(targetPlayer.y + rand(-36, 36), WALK_TOP, WALK_BOT)));
+            }
+            if (targetPlayer.hp < targetPlayer.maxHp * 0.6) {
+              pickups.push({ x: cam.x + VW * 0.5, y: 420, z: 32, vz: 180, kind: 'energy' });
+            }
+          }
+
           if (Math.abs(this.knockbackVx) > 1) {
             this.x += this.knockbackVx * dt;
             this.knockbackVx *= Math.pow(0.001, dt);
@@ -2745,10 +2865,33 @@
               this.facing = targetPlayer.x >= this.x ? 1 : -1;
               this.thinkTimer -= dt;
               if (this.thinkTimer <= 0) {
-                this.thinkTimer = 0.20 + Math.random() * 0.30;
+                this.thinkTimer = 0.18 + Math.random() * 0.25;
+                if (this.kind === 'thrower') {
+                  this.changeState('RANGED_REPOSITION', director);
+                  break;
+                }
                 const slot = director.requestSlot(this, targetPlayer);
                 if (slot) { this.assignedSlot = slot; this.changeState('APPROACH', director); }
                 else this.changeState('ORBIT', director);
+              }
+              break;
+            }
+            case 'RANGED_REPOSITION': {
+              this.facing = targetPlayer.x >= this.x ? 1 : -1;
+              const prefSide = this.x >= targetPlayer.x ? 1 : -1;
+              let desiredX = targetPlayer.x + prefSide * 225;
+              if (desiredX < cam.x + 36) desiredX = clamp(targetPlayer.x + 225, cam.x + 36, cam.x + VW - 36);
+              if (desiredX > cam.x + VW - 36) desiredX = clamp(targetPlayer.x - 225, cam.x + 36, cam.x + VW - 36);
+              const desiredY = clamp(targetPlayer.y, WALK_TOP, WALK_BOT);
+              this.moveToward(desiredX, desiredY, dt, 1.0);
+              const distX = Math.abs(targetPlayer.x - this.x);
+              const distY = Math.abs(targetPlayer.y - this.y);
+              if (distX >= 140 && distX <= 340 && distY <= this.attackRangeY && this.enteredArena && this.stateTime >= 0.35) {
+                this.throwKind = this.throwKind === 'bottle' ? 'knife' : 'bottle';
+                this.changeState('WINDUP', director);
+              } else if (distX < 85 && distY < 32 && this.stateTime >= 0.4) {
+                // Emergency close-range jab if cornered
+                this.changeState('WINDUP', director);
               }
               break;
             }
@@ -2768,6 +2911,25 @@
             }
             case 'APPROACH': {
               if (!this.assignedSlot) { this.changeState('ORBIT', director); break; }
+              if (this.kind === 'boss' && this.bossCooldown <= 0 && this.enteredArena) {
+                const distToP = Math.abs(this.x - targetPlayer.x);
+                this.bossCycle = (this.bossCycle + 1) % 3;
+                if (this.bossCycle === 1 && distToP >= 95) {
+                  this.facing = targetPlayer.x >= this.x ? 1 : -1;
+                  this.bossCooldown = this.bossEnraged ? 2.4 : 3.2;
+                  addPopup(this.x, this.y - 196, '⚡ РАЗБЕГ!', '#ffe066');
+                  this.changeState('BOSS_CHARGE_PREP', director);
+                  break;
+                } else if (this.bossCycle === 2) {
+                  this.facing = targetPlayer.x >= this.x ? 1 : -1;
+                  this.bossTargetX = clamp(targetPlayer.x, cam.x + 48, cam.x + VW - 48);
+                  this.bossTargetY = clamp(targetPlayer.y, WALK_TOP, WALK_BOT);
+                  this.bossCooldown = this.bossEnraged ? 2.6 : 3.4;
+                  addPopup(this.x, this.y - 196, '⚡ УДАР ПО ЗЕМЛЕ!', '#ff7048');
+                  this.changeState('BOSS_SLAM_PREP', director);
+                  break;
+                }
+              }
               const sideSign = this.assignedSlot === 'left' ? -1 : 1;
               const tx = clamp(targetPlayer.x + sideSign * this.attackRangeX, cam.x + 26, cam.x + VW - 26);
               const ty = clamp(targetPlayer.y, WALK_TOP, WALK_BOT);
@@ -2775,6 +2937,60 @@
               this.moveToward(tx, ty, dt, 1.0);
               if (Math.abs(this.x - tx) <= 16 && Math.abs(this.y - ty) <= this.attackRangeY) {
                 this.changeState('WINDUP', director);
+              }
+              break;
+            }
+            case 'BOSS_CHARGE_PREP': {
+              this.facing = targetPlayer.x >= this.x ? 1 : -1;
+              if (this.stateTime >= (this.bossEnraged ? 0.40 : 0.52)) {
+                this.bossAfterTimer = 0;
+                sfx.swing();
+                spawnDust(this.x, this.y, -this.facing, 7);
+                this.changeState('BOSS_CHARGE', director);
+              }
+              break;
+            }
+            case 'BOSS_CHARGE': {
+              const spd = this.bossEnraged ? 460 : 390;
+              this.x += this.facing * spd * dt;
+              this.bossAfterTimer -= dt;
+              if (this.bossAfterTimer <= 0) {
+                this.bossAfterTimer = 0.04;
+                spawnGhost('heavy', 'cross', this.x, this.y, this.z, this.facing, '#ff334d');
+              }
+              if (!this.hasDealtDamage && Math.abs(targetPlayer.x - this.x) <= 44 && Math.abs(targetPlayer.y - this.y) <= 26 && Math.abs(targetPlayer.z - this.z) <= 44) {
+                this.hasDealtDamage = true;
+                hurtPlayer(25, 220 * this.facing, true);
+              }
+              if (this.stateTime >= 0.46 || this.x <= cam.x + 26 || this.x >= cam.x + VW - 26) {
+                this.changeState('RECOVER', director);
+              }
+              break;
+            }
+            case 'BOSS_SLAM_PREP': {
+              this.facing = targetPlayer.x >= this.x ? 1 : -1;
+              this.bossTargetX = clamp(targetPlayer.x, cam.x + 48, cam.x + VW - 48);
+              this.bossTargetY = clamp(targetPlayer.y, WALK_TOP, WALK_BOT);
+              if (this.stateTime >= (this.bossEnraged ? 0.36 : 0.46)) {
+                this.vz = 380;
+                sfx.jump();
+                spawnDust(this.x, this.y, 0, 7);
+                this.changeState('BOSS_SLAM', director);
+              }
+              break;
+            }
+            case 'BOSS_SLAM': {
+              this.x += (this.bossTargetX - this.x) * Math.min(1, dt * 4.5);
+              this.y = clamp(this.y + (this.bossTargetY - this.y) * Math.min(1, dt * 4.5), WALK_TOP, WALK_BOT);
+              if (this.stateTime > 0.14 && this.z <= 2) {
+                sfx.boom();
+                cam.shake = Math.max(cam.shake, 10);
+                shockwaves.push({ x: this.x, y: this.y, r: 18, maxR: 138, life: 0.38, maxLife: 0.38, color: '#ff8a2a' });
+                spawnDust(this.x, this.y, 0, 10, 'rgba(255,210,160,0.75)');
+                if (targetPlayer.z < 28 && Math.abs(targetPlayer.x - this.x) <= 132 && Math.abs(targetPlayer.y - this.y) <= 50) {
+                  hurtPlayer(22, (targetPlayer.x >= this.x ? 1 : -1) * 190, true);
+                }
+                this.changeState('RECOVER', director);
               }
               break;
             }
@@ -2786,7 +3002,24 @@
             case 'ATTACK': {
               const activeStart = this.attackDuration * 0.25;
               const activeEnd = this.attackDuration * 0.75;
-              if (!this.hasDealtDamage && this.stateTime >= activeStart && this.stateTime <= activeEnd) {
+              if (this.kind === 'thrower' && Math.abs(targetPlayer.x - this.x) > 85) {
+                if (!this.hasDealtDamage && this.stateTime >= activeStart) {
+                  this.hasDealtDamage = true;
+                  sfx.swing();
+                  const isBottle = this.throwKind === 'bottle';
+                  projectiles.push({
+                    kind: this.throwKind,
+                    x: this.x + this.facing * 26,
+                    y: this.y,
+                    z: 68,
+                    vx: this.facing * (isBottle ? 275 : 345),
+                    vz: isBottle ? 115 : 0,
+                    rot: 0,
+                    dmg: this.attackDamage,
+                    life: 2.2
+                  });
+                }
+              } else if (!this.hasDealtDamage && this.stateTime >= activeStart && this.stateTime <= activeEnd) {
                 const dx = Math.abs(targetPlayer.x - (this.x + this.facing * 42));
                 const dy = Math.abs(targetPlayer.y - this.y);
                 const dz = Math.abs(targetPlayer.z - this.z);
@@ -2803,7 +3036,7 @@
               if (this.stateTime >= this.recoverDuration) {
                 director.releaseSlot(this);
                 this.assignedSlot = null;
-                this.changeState('ORBIT', director);
+                this.changeState(this.kind === 'thrower' ? 'RANGED_REPOSITION' : 'ORBIT', director);
               }
               break;
             }
@@ -2892,6 +3125,7 @@
               [
                 { type: 'fast', side: 'left', y: 382 },
                 { type: 'normal', side: 'right', y: 448 },
+                { type: 'thrower', side: 'right', y: 398 },
                 { type: 'heavy', side: 'right', y: 414 }
               ]
             ]
@@ -2903,11 +3137,13 @@
               [
                 { type: 'fast', side: 'left', y: 386 },
                 { type: 'normal', side: 'right', y: 454 },
+                { type: 'thrower', side: 'right', y: 400 },
                 { type: 'heavy', side: 'right', y: 416 }
               ],
               [
                 { type: 'fast', side: 'left', y: 374 },
                 { type: 'fast', side: 'right', y: 462 },
+                { type: 'thrower', side: 'left', y: 438 },
                 { type: 'heavy', side: 'left', y: 412 },
                 { type: 'normal', side: 'right', y: 432 }
               ]
@@ -2920,7 +3156,7 @@
             waves: [
               [
                 { type: 'normal', side: 'left', y: 384 },
-                { type: 'fast', side: 'left', y: 462 },
+                { type: 'thrower', side: 'left', y: 456 },
                 { type: 'boss', side: 'right', y: 422 }
               ]
             ]
@@ -3057,6 +3293,8 @@
         hitBursts = [];
         dustPuffs = [];
         koBodies = [];
+        projectiles = [];
+        shockwaves = [];
         enemyDirector.reset();
 
         if (!sprites._sor4PropsReady) {
@@ -3103,32 +3341,32 @@
           ['hydrant', 165, CURB_Y + 2, false],
           ['trashCan', 280, CURB_Y + 1, true],
           ['supplyBarrel', 330, CURB_Y + 8, true],
-          ['crate', 470, CURB_Y + 6, true],
+          ['crate', 470, CURB_Y + 6, true, 'bat'],
           ['barrel', 505, CURB_Y + 7, true],
           ['taxi', 640, CURB_Y + 6, false],
           ['supplyBarrel', 795, CURB_Y + 8, true],
           ['trashCan', 960, CURB_Y + 1, true],
-          ['crate', 1180, CURB_Y + 5, true],
+          ['crate', 1180, CURB_Y + 5, true, 'pipe'],
           ['barrel', 1214, CURB_Y + 6, true],
           ['supplyBarrel', 1350, CURB_Y + 8, true],
           ['hydrant', 1520, CURB_Y + 2, false],
           ['supplyBarrel', 1665, CURB_Y + 8, true],
           ['barrel', 1790, CURB_Y + 5, true],
-          ['crate', 1825, CURB_Y + 6, true],
+          ['crate', 1825, CURB_Y + 6, true, 'bat'],
           ['supplyBarrel', 2010, CURB_Y + 8, true],
           ['taxi', 2150, CURB_Y + 6, false],
           ['trashCan', 2440, CURB_Y + 1, true],
           ['supplyBarrel', 2585, CURB_Y + 8, true],
-          ['crate', 2960, CURB_Y + 5, true],
+          ['crate', 2960, CURB_Y + 5, true, 'pipe'],
           ['barrel', 2995, CURB_Y + 6, true],
           ['supplyBarrel', 3180, CURB_Y + 8, true],
-          ['crate', 3420, CURB_Y + 5, true],
+          ['crate', 3420, CURB_Y + 5, true, 'pipe'],
           ['barrel', 3455, CURB_Y + 6, true],
           ['supplyBarrel', 3690, CURB_Y + 8, true],
           ['barrel', 3850, CURB_Y + 5, true],
-          ['crate', 3885, CURB_Y + 6, true]
+          ['crate', 3885, CURB_Y + 6, true, 'bat']
         ];
-        propList.forEach(([type, x, y, breakable]) => props.push({ type, x, y, breakable, hp: 2 }));
+        propList.forEach(([type, x, y, breakable, drop]) => props.push({ type, x, y, breakable, hp: 2, drop: drop || null }));
       }
       buildStageAndEntities();
 
@@ -3148,8 +3386,10 @@
       const killsValEl = document.getElementById('kills-val');
       const zoneLabelEl = document.getElementById('zone-label');
       const bossCardEl = document.getElementById('boss-card');
+      const bossNameEl = document.getElementById('boss-name');
       const bossFillEl = document.getElementById('boss-fill');
       const bossHpTextEl = document.getElementById('boss-hp-text');
+      const weaponPillEl = document.getElementById('weapon-pill');
       const goBannerEl = document.getElementById('go-banner');
       const scoreValEl = document.getElementById('score-val');
       const comboBadgeEl = document.getElementById('combo-badge');
@@ -3397,11 +3637,13 @@
           state: 'IDLE', stateTime: 0, comboIndex: 0, currentAttack: null,
           attackTimer: 0, attackKind: 'none', comboStep: 0, comboWindow: 0, specialTimer: 0,
           dashDir: 1, dashCooldown: 0, grabTarget: null, grabHits: 0, grabSwingT: 0, grabCooldown: 0,
-          hurtTimer: 0, hitFlashTimer: 0, afterTimer: 0,
+          hurtTimer: 0, hitFlashTimer: 0, afterTimer: 0, weapon: null, weaponSpent: false,
           walkDist: 0, score: 0, combo: 1, maxCombo: 1, comboTimer: 0, kills: 0
         });
         player.buffer.actions.clear();
         player.hitSet.clear();
+        bossNameEl.textContent = '☠ ГЛАВАРЬ БАНДЫ: КОСТОЛОМ (БОСС)';
+        if (weaponPillEl) weaponPillEl.style.display = 'none';
         document.body.classList.add('playing');
         hudEl.style.display = 'block';
         overlayEl.classList.add('hidden');
@@ -3662,6 +3904,13 @@
           pp.y -= 30 * dt; pp.life -= dt;
           if (pp.life <= 0) popups.splice(i, 1);
         }
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.life -= dt;
+          const prog = 1 - Math.max(0, sw.life / sw.maxLife);
+          sw.r = 18 + (sw.maxR - 18) * prog;
+          if (sw.life <= 0) shockwaves.splice(i, 1);
+        }
       }
 
       function releaseGrab(resetTargetState = true) {
@@ -3770,6 +4019,7 @@
         player.state = newState;
         player.stateTime = 0;
         player.hitSet.clear();
+        player.weaponSpent = false;
         player.blocking = newState === 'BLOCK';
 
         if (newState === 'ATTACK') {
@@ -3863,6 +4113,11 @@
           player.currentAttack = null;
           player.attackKind = 'none';
           player.vz = Math.max(player.vz, 190);
+          if (player.weapon) {
+            pickups.push({ x: player.x, y: player.y, z: 22, vz: 185, kind: player.weapon.type, uses: player.weapon.uses });
+            player.weapon = null;
+            addPopup(player.x, player.y - 142, 'ОРУЖИЕ ВЫБИТО!', '#ffb800');
+          }
         } else if (newState === 'WAKEUP') {
           player.currentAttack = null;
           player.attackKind = 'none';
@@ -3934,6 +4189,21 @@
             burstCol = '#58f0ff';
             hitStop = Math.max(hitStop, 0.075);
             cam.shake = Math.max(cam.shake, 6.2);
+          }
+        }
+
+        if (t.hasHyperArmor) {
+          const armorBreak = ['ВЗРЫВ!', 'БРОСОК!', 'КЕГЛЯ!', 'ТРУБА!', 'КОГТИ!', 'НОКАУТ!', 'ПРОБИТИЕ!'].includes(tag);
+          if (!armorBreak && t.hp > finalDmg) {
+            t.hp -= finalDmg;
+            t.flashTimer = 0.08;
+            t.hitstopTimer = hitstopVal * 0.4;
+            player.rage = Math.min(100, player.rage + 8);
+            const pts = Math.round(finalDmg * 4 * player.combo);
+            player.score += pts;
+            spawnHitBurst(t.x, t.y - t.z - 96, '#ff6830', 28, false);
+            addPopup(t.x, t.y - t.z - 154, `БРОНЯ! -${finalDmg}`, '#ffb800');
+            return;
           }
         }
 
@@ -4054,13 +4324,30 @@
           : player.stateTime * cfg.animSpeed;
         if (atkElapsed < atk.activeStart || atkElapsed > atk.activeEnd) return;
 
-        const scaledDmg = Math.max(6, Math.round(atk.damage * cfg.damageMult));
+        const wpn = player.weapon && ['ATTACK', 'KICK', 'DASH_ATTACK'].includes(player.state) ? player.weapon : null;
+        const wpnDmgMult = wpn ? (wpn.type === 'pipe' ? 1.45 : 1.35) : 1.0;
+        const scaledDmg = Math.max(6, Math.round(atk.damage * cfg.damageMult * wpnDmgMult));
         const hb = atk.hitbox;
-        const boxCenterX = player.x + hb.offsetX * player.facing;
-        const halfW = hb.width * 0.5;
+        const boxCenterX = player.x + (hb.offsetX + (wpn ? 10 : 0)) * player.facing;
+        const halfW = hb.width * 0.5 + (wpn ? 13 : 0);
         const tag = player.state === 'SPECIAL'
           ? cfg.specialTag
-          : (player.state === 'DASH_ATTACK' ? 'С РАЗБЕГА!' : (player.state === 'ATTACK' && player.comboIndex === 2 ? 'АППЕРКОТ!' : ''));
+          : (wpn && wpn.type === 'pipe'
+            ? 'ТРУБА!'
+            : (player.state === 'DASH_ATTACK' ? 'С РАЗБЕГА!' : (player.state === 'ATTACK' && player.comboIndex === 2 ? 'АППЕРКОТ!' : '')));
+        let landedHit = false;
+
+        for (let pi = projectiles.length - 1; pi >= 0; pi--) {
+          const prj = projectiles[pi];
+          if (Math.abs(prj.x - boxCenterX) <= halfW + 18 && Math.abs(prj.y - player.y) <= hb.zTolerance) {
+            projectiles.splice(pi, 1);
+            sfx.block();
+            player.score += 60;
+            spawnHitBurst(prj.x, prj.y - prj.z, '#70eeff', 24, false);
+            spawnParticles(prj.x, prj.y - prj.z, 8, ['#7dffad', '#ffffff'], 60, 170, 320, 2);
+            addPopup(prj.x, prj.y - prj.z - 22, 'ОТБИЛ! +60', '#70eeff');
+          }
+        }
 
         thugs.slice().forEach((t) => {
           if (player.hitSet.has(t) || t.state === 'GRABBED') return;
@@ -4069,10 +4356,11 @@
           const dy = Math.abs(t.y - player.y);
           const dz = Math.abs((t.z || 0) - player.z);
           if (dx <= halfW + radius && dy <= hb.zTolerance && dz <= hb.height) {
+            landedHit = true;
             player.hitSet.add(t);
             hitStop = Math.max(hitStop, atk.hitstop);
             cam.shake = Math.max(cam.shake, atk.knockdown ? 5.6 : 2.8);
-            sfx.hit(atk.knockdown);
+            sfx.hit(atk.knockdown || Boolean(wpn));
 
             // Recover SOR4 Green HP on melee contact (non-special attacks)
             if (player.state !== 'SPECIAL' && player.greenHp > 0) {
@@ -4081,7 +4369,7 @@
               player.hp = Math.min(player.maxHp, player.hp + heal);
             }
             const kbDir = player.state === 'SPECIAL' ? (t.x >= player.x ? 1 : -1) : player.facing;
-            hurtThug(t, scaledDmg, kbDir * atk.knockbackX, atk.knockbackZ, tag, atk.knockdown, atk.hitstop);
+            hurtThug(t, scaledDmg, kbDir * atk.knockbackX, atk.knockbackZ, tag, atk.knockdown || Boolean(wpn && wpn.type === 'pipe'), atk.hitstop);
           }
         });
 
@@ -4089,8 +4377,9 @@
           const pr = props[i];
           if (!pr.breakable || player.hitSet.has(pr)) continue;
           if (Math.abs(pr.x - boxCenterX) <= halfW + 22 && Math.abs(pr.y - player.y) <= hb.zTolerance) {
+            landedHit = true;
             player.hitSet.add(pr);
-            const isHeavy = atk.knockdown;
+            const isHeavy = atk.knockdown || Boolean(wpn);
             pr.hp -= isHeavy ? 2 : 1;
             sfx.hit(isHeavy);
             spawnHitBurst(pr.x, pr.y - 22, '#ffe270', 28, isHeavy);
@@ -4107,11 +4396,21 @@
               } else {
                 spawnDust(pr.x, pr.y, 0, 5);
                 spawnParticles(pr.x, pr.y - 12, 12, ['#b8763c', '#875126', '#ffe066'], 50, 175, 360, 3);
-                pickups.push({ x: pr.x, y: pr.y, z: 12, vz: 140, kind: Math.random() < 0.65 ? 'energy' : 'rage' });
+                const dropKind = pr.drop || (Math.random() < 0.4 ? (Math.random() < 0.5 ? 'bat' : 'pipe') : (Math.random() < 0.65 ? 'energy' : 'rage'));
+                pickups.push({ x: pr.x, y: pr.y, z: 12, vz: 150, kind: dropKind, uses: 8 });
               }
             } else {
               spawnParticles(pr.x, pr.y - 14, 5, ['#cfe2ff', '#7890aa'], 35, 95, 260, 2);
             }
+          }
+        }
+
+        if (wpn && landedHit && !player.weaponSpent) {
+          player.weaponSpent = true;
+          player.weapon.uses--;
+          if (player.weapon.uses <= 0) {
+            player.weapon = null;
+            addPopup(player.x, player.y - 144, 'ОРУЖИЕ СЛОМАНО!', '#ffb800');
           }
         }
       }
@@ -4396,7 +4695,28 @@
           }
         }
 
-        // Pickups (energy drink medkits in barrels + rage boosters)
+        // Projectiles (thrown bottles & knives from throwers)
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const prj = projectiles[i];
+          prj.life -= dt;
+          prj.x += prj.vx * dt;
+          prj.z += prj.vz * dt;
+          if (prj.kind === 'bottle') prj.vz -= 320 * dt;
+          prj.rot += Math.sign(prj.vx) * 10 * dt;
+          if (prj.life <= 0 || prj.z <= 0 || prj.x < cam.x - 80 || prj.x > cam.x + VW + 80) {
+            if (prj.z <= 0) {
+              spawnParticles(prj.x, prj.y, 8, prj.kind === 'bottle' ? ['#5ce668', '#d4ffdc'] : ['#d4e4f4', '#ffffff'], 40, 130, 300, 2);
+            }
+            projectiles.splice(i, 1);
+            continue;
+          }
+          if (Math.abs(prj.x - player.x) <= 24 && Math.abs(prj.y - player.y) <= 22 && Math.abs(prj.z - (player.z + 55)) <= 44) {
+            projectiles.splice(i, 1);
+            hurtPlayer(prj.dmg, Math.sign(prj.vx) * 95, false);
+          }
+        }
+
+        // Pickups (energy drink medkits in barrels + rage boosters + bat/pipe weapons)
         for (let i = pickups.length - 1; i >= 0; i--) {
           const pk = pickups[i];
           if (pk.z === undefined) { pk.z = 0; pk.vz = 0; }
@@ -4410,7 +4730,13 @@
           }
           if (pk.z <= 14 && pk.vz <= 20 && Math.abs(pk.x - player.x) < 42 && Math.abs(pk.y - player.y) < 36) {
             sfx.pickup();
-            if (pk.kind === 'energy' || pk.kind === 'heal') {
+            if (pk.kind === 'bat' || pk.kind === 'pipe') {
+              const uses = pk.uses || 8;
+              player.weapon = { type: pk.kind, uses };
+              player.score += 75;
+              glowBursts.push({ x: pk.x, y: pk.y - 18, radius: 60, color: pk.kind === 'pipe' ? 'rgba(130, 225, 255, 0.72)' : 'rgba(255, 204, 80, 0.72)', life: 0.28, maxLife: 0.28 });
+              addPopup(pk.x, pk.y - 42, pk.kind === 'pipe' ? `ТРУБА ×${uses}!` : `БИТА ×${uses}!`, '#ffe37e');
+            } else if (pk.kind === 'energy' || pk.kind === 'heal') {
               player.hp = Math.min(player.maxHp, player.hp + 45);
               player.greenHp = Math.max(0, Math.min(player.greenHp, player.maxHp - player.hp));
               player.rage = Math.min(100, player.rage + 25);
@@ -4449,6 +4775,14 @@
         if (mbtnHealEl) mbtnHealEl.classList.toggle('disabled', player.rage < 35 || (player.hp >= player.maxHp && player.greenHp <= 0));
         if (mbtnSpecialEl) mbtnSpecialEl.classList.toggle('disabled', player.hp <= 1);
         if (mbtnDashEl) mbtnDashEl.classList.toggle('disabled', player.dashCooldown > 0 || !['IDLE', 'WALK', 'BLOCK', 'ATTACK', 'KICK'].includes(player.state));
+        if (weaponPillEl) {
+          if (player.weapon) {
+            weaponPillEl.style.display = 'inline-block';
+            weaponPillEl.textContent = player.weapon.type === 'pipe' ? `ТРУБА ×${player.weapon.uses}` : `БИТА ×${player.weapon.uses}`;
+          } else {
+            weaponPillEl.style.display = 'none';
+          }
+        }
       }
 
       // =========================================================================
@@ -4685,27 +5019,52 @@
           ctx.restore();
         });
 
-        // Z-sort all props, pickups, thugs, KO flying bodies & main fighter cleanly along 2.5D depth Y!
+        // Ground shockwave rings from Boss Slam & Rage
+        shockwaves.forEach((sw) => {
+          const frac = clamp(sw.life / sw.maxLife, 0, 1);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = frac * 0.9;
+          ctx.strokeStyle = sw.color;
+          ctx.lineWidth = 4 * frac + 1;
+          ctx.beginPath();
+          ctx.ellipse(Math.round(sw.x + ox), Math.round(sw.y), sw.r, sw.r * 0.40, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Z-sort all props, pickups, thugs, KO flying bodies, projectiles & main fighter cleanly along 2.5D depth Y!
         const drawables = [];
         props.forEach((pr) => drawables.push({ kind: 'prop', y: pr.y, obj: pr }));
         pickups.forEach((pk) => drawables.push({ kind: 'pickup', y: pk.y, obj: pk }));
         thugs.forEach((t) => drawables.push({ kind: 'thug', y: t.y, obj: t }));
         koBodies.forEach((k) => drawables.push({ kind: 'ko', y: k.y, obj: k }));
+        projectiles.forEach((prj) => drawables.push({ kind: 'proj', y: prj.y + 1, obj: prj }));
         if (gameState !== 'menu') drawables.push({ kind: 'player', y: player.y, obj: player });
 
         const propScale = 1.28;
         drawables.sort((a, b) => a.y - b.y).forEach((d) => {
-          if (d.kind === 'ko') {
+          if (d.kind === 'proj') {
+            const prj = d.obj, px = Math.round(prj.x + ox), py = Math.round(prj.y - prj.z + sy);
+            ctx.fillStyle = 'rgba(0,0,0,0.36)';
+            ctx.beginPath(); ctx.ellipse(px, prj.y, 9, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+            const spr = prj.kind === 'bottle' ? sprites.bottle : sprites.knife;
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(prj.rot);
+            ctx.drawImage(spr, -Math.round(spr.width * 0.5), -Math.round(spr.height * 0.5));
+            ctx.restore();
+          } else if (d.kind === 'ko') {
             const k = d.obj, kx = Math.round(k.x + ox), ky = Math.round(k.y - k.z + sy);
             const isHeavyClass = k.kind === 'heavy' || k.kind === 'boss';
-            const baseKey = isHeavyClass ? 'heavy' : (k.kind === 'fast' ? 'fast' : 'normal');
+            const baseKey = isHeavyClass ? 'heavy' : (k.kind === 'fast' || k.kind === 'thrower' ? 'fast' : 'normal');
             const img = charImages[baseKey], meta = CHAR_META[baseKey];
             if (!img || !img.complete) return;
             ctx.save();
             ctx.globalAlpha = clamp(k.life / k.maxLife, 0, 1);
             ctx.translate(kx, ky - 50);
             ctx.rotate(k.rot);
-            ctx.scale(k.facing * (k.kind === 'boss' ? 1.12 : 1), 1);
+            ctx.scale(k.facing * (k.kind === 'boss' ? 1.22 : 1), 1);
             ctx.filter = k.life > k.maxLife * 0.72 ? 'brightness(2.2)' : 'brightness(0.85)';
             const prevS = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
             ctx.drawImage(img, -Math.round((img.naturalWidth || meta.w) * meta.anchorX), -(img.naturalHeight || meta.h) + 52);
@@ -4724,8 +5083,23 @@
             const pk = d.obj, px = Math.round(pk.x + ox), bob = (pk.z || 0) > 1 ? 0 : Math.sin(time * 5) * 3.5;
             const py = Math.round(pk.y - (pk.z || 0));
             ctx.fillStyle = 'rgba(0,0,0,0.42)';
-            ctx.beginPath(); ctx.ellipse(px, pk.y, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
-            if (pk.kind === 'energy' || pk.kind === 'heal') {
+            ctx.beginPath(); ctx.ellipse(px, pk.y, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+            if (pk.kind === 'bat' || pk.kind === 'pipe') {
+              const spr = sprites[pk.kind];
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              const aura = ctx.createRadialGradient(px, py - 12 + bob, 3, px, py - 12 + bob, 28);
+              aura.addColorStop(0, pk.kind === 'pipe' ? 'rgba(110, 225, 255, 0.48)' : 'rgba(255, 208, 72, 0.48)');
+              aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = aura;
+              ctx.beginPath(); ctx.arc(px, py - 12 + bob, 28, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+              ctx.save();
+              ctx.translate(px, py - 12 + Math.round(bob));
+              ctx.rotate(-0.18);
+              ctx.drawImage(spr, -Math.round(spr.width * 0.5), -Math.round(spr.height * 0.5));
+              ctx.restore();
+            } else if (pk.kind === 'energy' || pk.kind === 'heal') {
               const ew = Math.round(sprites.energyDrink.width * 1.25);
               const eh = Math.round(sprites.energyDrink.height * 1.25);
               ctx.save();
@@ -4746,9 +5120,28 @@
           } else if (d.kind === 'thug') {
             const t = d.obj, tx = Math.round(t.x + ox), ty = Math.round(t.y - t.z + sy);
             const isHeavyClass = t.kind === 'heavy' || t.kind === 'boss';
-            const baseKey = isHeavyClass ? 'heavy' : (t.kind === 'fast' ? 'fast' : 'normal');
+            const baseKey = isHeavyClass ? 'heavy' : (t.kind === 'fast' || t.kind === 'thrower' ? 'fast' : 'normal');
             ctx.fillStyle = 'rgba(0,0,0,0.46)';
-            ctx.beginPath(); ctx.ellipse(tx, t.y, isHeavyClass ? 42 : 34, 9, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(tx, t.y, t.kind === 'boss' ? 48 : (isHeavyClass ? 42 : 34), 9, 0, 0, Math.PI * 2); ctx.fill();
+
+            if (t.kind === 'boss') {
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              const auraR = t.bossEnraged ? 52 + Math.sin(time * 9) * 6 : 44;
+              ctx.strokeStyle = t.bossEnraged ? 'rgba(255, 45, 75, 0.72)' : 'rgba(255, 165, 35, 0.45)';
+              ctx.lineWidth = t.bossEnraged ? 3 : 2;
+              ctx.beginPath(); ctx.ellipse(tx, t.y, auraR, auraR * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+              if (t.state === 'BOSS_CHARGE_PREP') {
+                ctx.fillStyle = 'rgba(255, 45, 70, 0.24)';
+                ctx.fillRect(tx, t.y - 16, t.facing * 290, 32);
+              } else if (t.state === 'BOSS_SLAM_PREP' || t.state === 'BOSS_SLAM') {
+                const sxT = Math.round(t.bossTargetX + ox);
+                ctx.strokeStyle = 'rgba(255, 110, 45, 0.8)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.ellipse(sxT, t.bossTargetY, 96, 36, 0, 0, Math.PI * 2); ctx.stroke();
+              }
+              ctx.restore();
+            }
 
             let pose = 'Idle';
             let walking = false;
@@ -4763,14 +5156,17 @@
               tiltAngle = -(1 - clamp(t.stateTime / 0.35, 0, 1)) * 0.65;
             } else if (t.state === 'HURT') pose = 'hurt';
             else if (t.state === 'BLOCK' || t.blockTimer > 0) pose = 'block';
-            else if (t.state === 'WINDUP') pose = 'windup';
+            else if (['WINDUP', 'BOSS_CHARGE_PREP', 'BOSS_SLAM_PREP'].includes(t.state)) pose = 'windup';
+            else if (t.state === 'BOSS_CHARGE' || t.state === 'BOSS_SLAM') pose = 'cross';
             else if (t.state === 'ATTACK') pose = t.atkVariant || 'jab';
-            else if (t.state === 'ORBIT' || t.state === 'APPROACH') walking = true;
+            else if (['ORBIT', 'APPROACH', 'RANGED_REPOSITION'].includes(t.state)) walking = true;
 
-            const scaleM = t.kind === 'boss' ? 1.12 : 1.0;
+            const scaleM = t.kind === 'boss' ? 1.22 : (t.kind === 'thrower' ? 0.96 : 1.0);
             let flt = null;
             if (t.flashTimer > 0) flt = 'brightness(2.35)';
             else if (t.isTelegraphing && Math.floor(time * 22) % 2 === 0) flt = 'brightness(1.48)';
+            else if (t.kind === 'boss') flt = t.bossEnraged ? 'hue-rotate(-16deg) saturate(1.6) contrast(1.12)' : 'hue-rotate(-10deg) saturate(1.3) contrast(1.08)';
+            else if (t.kind === 'thrower') flt = 'hue-rotate(248deg) saturate(1.35)';
 
             ctx.save();
             if ((t.invuln || 0) > 0 && Math.floor(time * 20) % 2 === 0) ctx.globalAlpha = 0.55;
@@ -4780,29 +5176,31 @@
             drawAnimatedSprite(ctx, baseKey, {
               pose,
               walking,
-              walkPhase: t.animT * (t.kind === 'fast' ? 7.6 : (isHeavyClass ? 4.4 : 5.4)),
+              walkPhase: t.animT * (t.kind === 'fast' || t.kind === 'thrower' ? 7.6 : (isHeavyClass ? 4.4 : 5.4)),
               scale: scaleM,
               time,
               phase: t.animT,
               filter: flt,
-              fxColor: isHeavyClass ? '#ff5533' : (t.kind === 'fast' ? '#78ff9e' : '#ffb800')
+              fxColor: t.kind === 'boss' ? '#ff334d' : (t.kind === 'thrower' ? '#c860ff' : (isHeavyClass ? '#ff5533' : (t.kind === 'fast' ? '#78ff9e' : '#ffb800')))
             });
             ctx.restore();
 
-            // Windup telegraph '!' warning badge
+            // Windup telegraph '!' warning badge (+ Hyper Armor badge on Boss)
             if (t.isTelegraphing) {
               ctx.save();
-              ctx.fillStyle = '#090b12'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center';
-              ctx.fillText('!', tx + 2, ty - (isHeavyClass ? 204 : 176) + 2);
+              ctx.fillStyle = '#090b12'; ctx.font = '900 20px sans-serif'; ctx.textAlign = 'center';
+              const badge = t.kind === 'boss' ? '⚡!' : (t.kind === 'thrower' ? '🎯!' : '!');
+              const byOff = t.kind === 'boss' ? 232 : (isHeavyClass ? 204 : 176);
+              ctx.fillText(badge, tx + 2, ty - byOff + 2);
               ctx.fillStyle = Math.floor(time * 24) % 2 === 0 ? '#ffe44d' : '#ff3848';
-              ctx.fillText('!', tx, ty - (isHeavyClass ? 204 : 176));
+              ctx.fillText(badge, tx, ty - byOff);
               ctx.restore();
             }
 
             if (t.kind !== 'boss' && t.hp < t.maxHp) {
               const barY = ty - (isHeavyClass ? 204 : 176);
               ctx.fillStyle = '#000'; ctx.fillRect(tx - 24, barY, 48, 6);
-              ctx.fillStyle = isHeavyClass ? '#ffb800' : '#ff3344';
+              ctx.fillStyle = t.kind === 'thrower' ? '#c860ff' : (isHeavyClass ? '#ffb800' : '#ff3344');
               ctx.fillRect(tx - 23, barY + 1, Math.max(2, Math.round(46 * (t.hp / t.maxHp))), 4);
             }
           } else if (d.kind === 'player') {
@@ -4836,6 +5234,15 @@
               filter: player.hitFlashTimer > 0 ? 'brightness(2.2)' : null,
               fxColor: getHeroCfg().fxColor
             });
+            if (player.weapon && !['KNOCKDOWN', 'HURT', 'GRAB'].includes(player.state)) {
+              const wSpr = sprites[player.weapon.type];
+              const swinging = ['ATTACK', 'KICK', 'DASH_ATTACK'].includes(player.state);
+              ctx.save();
+              ctx.translate(swinging ? 34 : 18, swinging ? -96 : -88);
+              ctx.rotate(swinging ? 0.12 : -0.78);
+              ctx.drawImage(wSpr, -4, -Math.round(wSpr.height * 0.5));
+              ctx.restore();
+            }
             ctx.restore();
           }
         });
