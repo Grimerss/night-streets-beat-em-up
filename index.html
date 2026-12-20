@@ -2427,79 +2427,6 @@
           g.beginPath(); g.moveTo(11, 12); g.lineTo(8, 17); g.lineTo(10.5, 17); g.lineTo(9, 21); g.lineTo(13, 16); g.lineTo(10.5, 16); g.closePath(); g.fill();
         }, 1);
 
-        // 7B. PICKUP WEAPONS (BASEBALL BAT & STEEL PIPE), RANGED & CLASSIC SOR4 LOOT
-        sprites.apple = makeHDSprite(22, 24, (g) => {
-          inkStroke(g, (c) => c.arc(11, 14, 7.5, 0, Math.PI * 2), '#e8283c', 1.8);
-          g.fillStyle = '#ff7b89'; g.beginPath(); g.arc(8.5, 11.5, 2.2, 0, Math.PI * 2); g.fill();
-          inkStroke(g, (c) => c.rect(10, 3, 2, 5), '#6e421c', 1.2);
-          inkStroke(g, (c) => { c.moveTo(12, 6); c.quadraticCurveTo(18, 2, 18, 7); c.closePath(); }, '#44dc6e', 1.2);
-        }, 1);
-
-        sprites.chicken = makeHDSprite(30, 22, (g) => {
-          inkStroke(g, (c) => c.ellipse(15, 17, 13, 4, 0, 0, Math.PI * 2), '#d8e4f2', 1.6);
-          inkStroke(g, (c) => c.ellipse(14, 12, 9, 5.5, -0.1, 0, Math.PI * 2), '#d67824', 1.8);
-          inkStroke(g, (c) => c.roundRect(21, 9, 6, 3.5, 1.5), '#fff5dc', 1.3);
-          g.fillStyle = '#ffb85c'; g.beginPath(); g.ellipse(12, 10, 4, 2, 0, 0, Math.PI * 2); g.fill();
-        }, 1);
-
-        sprites.money = makeHDSprite(24, 18, (g) => {
-          inkStroke(g, (c) => c.roundRect(2, 5, 20, 10, 2), '#2ea852', 1.8);
-          g.fillStyle = '#7dff9e'; g.fillRect(4, 7, 16, 6);
-          inkStroke(g, (c) => c.rect(10, 4.5, 4, 11), '#ffdf58', 1.2);
-        }, 1);
-
-        sprites.gold = makeHDSprite(24, 20, (g) => {
-          inkStroke(g, (c) => {
-            c.moveTo(4, 15); c.lineTo(7, 6); c.lineTo(17, 6); c.lineTo(20, 15); c.closePath();
-          }, '#ffd038', 1.8);
-          g.fillStyle = '#fff5a8'; g.fillRect(8, 8, 8, 2.5);
-        }, 1);
-
-        sprites.star = makeHDSprite(26, 26, (g) => {
-          inkStroke(g, (c) => {
-            for (let i = 0; i < 10; i++) {
-              const r = i % 2 === 0 ? 11 : 4.8;
-              const a = -Math.PI * 0.5 + (i * Math.PI) / 5;
-              const sx = 13 + Math.cos(a) * r, sy = 13 + Math.sin(a) * r;
-              if (i === 0) c.moveTo(sx, sy); else c.lineTo(sx, sy);
-            }
-            c.closePath();
-          }, '#ffe442', 1.8);
-          g.fillStyle = '#ffffff'; g.beginPath(); g.arc(13, 13, 3, 0, Math.PI * 2); g.fill();
-        }, 1);
-
-        sprites.bat = makeHDSprite(40, 14, (g) => {
-          const wg = g.createLinearGradient(6, 2, 38, 12);
-          wg.addColorStop(0, '#a66832'); wg.addColorStop(0.5, '#e2a35c'); wg.addColorStop(1, '#7a451a');
-          inkStroke(g, (c) => {
-            c.moveTo(4, 5); c.lineTo(14, 5); c.lineTo(36, 2); c.quadraticCurveTo(39, 7, 36, 12); c.lineTo(14, 9); c.lineTo(4, 9); c.closePath();
-          }, wg, 2.0);
-          g.fillStyle = '#181c26'; g.fillRect(5, 5.5, 9, 3);
-          g.fillStyle = '#f8d290'; g.fillRect(19, 5, 13, 1.5);
-        }, 1);
-
-        sprites.pipe = makeHDSprite(42, 12, (g) => {
-          const mg = g.createLinearGradient(2, 2, 40, 10);
-          mg.addColorStop(0, '#5a6678'); mg.addColorStop(0.45, '#b8c8dc'); mg.addColorStop(1, '#394250');
-          inkStroke(g, (c) => c.roundRect(2, 3, 38, 6, 2), mg, 2.0);
-          inkStroke(g, (c) => c.rect(28, 2, 6, 8), '#c83444', 1.4);
-          g.fillStyle = '#ffffff'; g.fillRect(6, 4.5, 18, 1.5);
-        }, 1);
-
-        sprites.bottle = makeHDSprite(16, 24, (g) => {
-          const bg = g.createLinearGradient(4, 4, 12, 22);
-          bg.addColorStop(0, '#5ce668'); bg.addColorStop(1, '#185422');
-          inkStroke(g, (c) => {
-            c.moveTo(6, 2); c.lineTo(10, 2); c.lineTo(10, 7); c.lineTo(13, 11); c.lineTo(13, 21); c.lineTo(3, 21); c.lineTo(3, 11); c.lineTo(6, 7); c.closePath();
-          }, bg, 1.8);
-          g.fillStyle = '#ffe470'; g.fillRect(4, 13, 8, 4);
-        }, 1);
-
-        sprites.knife = makeHDSprite(24, 10, (g) => {
-          inkStroke(g, (c) => { c.moveTo(10, 2); c.lineTo(22, 5); c.lineTo(10, 8); c.closePath(); }, '#d4e4f4', 1.6);
-          inkStroke(g, (c) => c.roundRect(2, 3, 8, 4, 1), '#b82034', 1.6);
-        }, 1);
-
         // 8. GALVANIZED TRASH CAN (30 x 38)
         sprites.trashCan = makeHDSprite(30, 38, (g, w, h) => {
           const mg = g.createLinearGradient(4, 0, 26, 0);
@@ -2826,23 +2753,35 @@
           g.fillStyle = '#ffffff'; g.beginPath(); g.arc(13, 13, 3, 0, Math.PI * 2); g.fill();
         }, 1);
 
-        sprites.bat = makeHDSprite(40, 14, (g) => {
-          const wg = g.createLinearGradient(6, 2, 38, 12);
-          wg.addColorStop(0, '#a66832'); wg.addColorStop(0.5, '#e2a35c'); wg.addColorStop(1, '#7a451a');
-          inkStroke(g, (c) => {
-            c.moveTo(4, 5); c.lineTo(14, 5); c.lineTo(36, 2); c.quadraticCurveTo(39, 7, 36, 12); c.lineTo(14, 9); c.lineTo(4, 9); c.closePath();
-          }, wg, 2.0);
-          g.fillStyle = '#181c26'; g.fillRect(5, 5.5, 9, 3);
-          g.fillStyle = '#f8d290'; g.fillRect(19, 5, 13, 1.5);
-        }, 1);
+        // Heavy 32-Bit Volumetric Pixel Slugger Bat (60 x 20)
+        sprites.bat = (() => {
+          const p = new Px32(60, 20);
+          const wood = [[96, 48, 18], [148, 82, 32], [206, 132, 62], [248, 198, 126]];
+          const darkWood = [[68, 32, 12], [108, 56, 24], [156, 88, 42], [202, 138, 76]];
+          const gripTape = [[18, 22, 32], [32, 38, 54], [54, 62, 86], [84, 96, 128]];
+          const steelBand = [[64, 76, 96], [116, 132, 158], [176, 196, 222], [238, 246, 255]];
+          p.muscle(13, 10, 52, 10, 2.3, 6.2, wood, 1, 1, { foldAmp: 0.08, foldFreq: 8, bulge: 0.5, bulgeAt: 0.72 });
+          p.ellipsoid(6, 10, 3.0, 3.7, darkWood, 2, 2);
+          p.muscle(7, 10, 22, 10, 2.5, 2.8, gripTape, 2, 2, { wrapStep: 4 });
+          p.pRect(41, 4.2, 4, 11.6, steelBand, 3, 3);
+          p.pset(43, 7, [255, 248, 210], 4, 4, 1);
+          p.pset(43, 13, [255, 248, 210], 4, 4, 1);
+          return p.bake([12, 10, 18], true);
+        })();
 
-        sprites.pipe = makeHDSprite(42, 12, (g) => {
-          const mg = g.createLinearGradient(2, 2, 40, 10);
-          mg.addColorStop(0, '#5a6678'); mg.addColorStop(0.45, '#b8c8dc'); mg.addColorStop(1, '#394250');
-          inkStroke(g, (c) => c.roundRect(2, 3, 38, 6, 2), mg, 2.0);
-          inkStroke(g, (c) => c.rect(28, 2, 6, 8), '#c83444', 1.4);
-          g.fillStyle = '#ffffff'; g.fillRect(6, 4.5, 18, 1.5);
-        }, 1);
+        // Industrial 32-Bit Galvanized Steel Pipe (64 x 18)
+        sprites.pipe = (() => {
+          const p = new Px32(64, 18);
+          const steel = [[46, 56, 72], [86, 102, 126], [148, 170, 198], [224, 238, 255]];
+          const brightTip = [[72, 84, 104], [128, 146, 174], [192, 210, 236], [244, 250, 255]];
+          const redGrip = [[84, 16, 24], [142, 28, 42], [202, 46, 62], [246, 116, 128]];
+          p.muscle(10, 9, 56, 9, 3.3, 3.6, steel, 1, 1, { foldAmp: 0.04 });
+          p.muscle(6, 9, 22, 9, 3.8, 3.8, redGrip, 2, 2, { wrapStep: 4 });
+          p.pRect(22, 4, 5, 10, brightTip, 3, 3);
+          p.pRect(50, 3.5, 8, 11, brightTip, 4, 4);
+          p.pRect(46, 5, 3, 8, [255, 208, 64], 5, 5, { lock: 1 });
+          return p.bake([12, 10, 18], true);
+        })();
 
         sprites.bottle = makeHDSprite(16, 24, (g) => {
           const bg = g.createLinearGradient(4, 4, 12, 22);
@@ -6039,7 +5978,7 @@
           : f.stateTime * cfg.animSpeed;
         if (atkElapsed < atk.activeStart || atkElapsed > atk.activeEnd) return;
 
-        const wpn = f.weapon && ['ATTACK', 'KICK', 'DASH_ATTACK'].includes(f.state) ? f.weapon : null;
+        const wpn = f.weapon && ['ATTACK', 'DASH_ATTACK', 'AIR_ATTACK'].includes(f.state) ? f.weapon : null;
         const wpnDmgMult = wpn ? (wpn.type === 'pipe' ? 1.45 : 1.35) : 1.0;
         const scaledDmg = Math.max(6, Math.round(atk.damage * cfg.damageMult * wpnDmgMult));
         const hb = atk.hitbox;
@@ -6077,8 +6016,12 @@
             landedHit = true;
             f.hitSet.add(t);
             hitStop = Math.max(hitStop, atk.hitstop);
-            cam.shake = Math.max(cam.shake, atk.knockdown ? 5.6 : 2.8);
+            cam.shake = Math.max(cam.shake, atk.knockdown ? 5.6 : (wpn ? 3.8 : 2.8));
             sfx.hit(atk.knockdown || Boolean(wpn));
+            if (wpn) {
+              const wCols = wpn.type === 'pipe' ? ['#9ef4ff', '#ffffff', '#68b8ff'] : ['#ffd470', '#c87e36', '#ffffff'];
+              spawnParticles(t.x, t.y - (t.z || 0) - 74, 10, wCols, 70, 210, 320, 3);
+            }
 
             if (!isSpecialOrStar && f.greenHp > 0) {
               const heal = Math.min(f.greenHp, scaledDmg * 0.45);
@@ -6937,10 +6880,17 @@
           if (d.kind === 'thrownWpn') {
             const tw = d.obj, px = Math.round(tw.x + ox), py = Math.round(tw.y - tw.z + sy);
             const spr = sprites[tw.type];
+            const ww = Math.round(spr.width * 0.9), wh = Math.round(spr.height * 0.9);
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.strokeStyle = tw.type === 'pipe' ? 'rgba(98, 236, 255, 0.55)' : 'rgba(255, 206, 72, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(px, py, 24, tw.rot, tw.rot + Math.PI * 1.1); ctx.stroke();
+            ctx.restore();
             ctx.save();
             ctx.translate(px, py);
             ctx.rotate(tw.rot);
-            ctx.drawImage(spr, -Math.round(spr.width * 0.5), -Math.round(spr.height * 0.5));
+            ctx.drawImage(spr, -Math.round(ww * 0.5), -Math.round(wh * 0.5), ww, wh);
             ctx.restore();
           } else if (d.kind === 'proj') {
             const prj = d.obj, px = Math.round(prj.x + ox), py = Math.round(prj.y - prj.z + sy);
@@ -6987,18 +6937,19 @@
             ctx.beginPath(); ctx.ellipse(px, pk.y, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
             if (pk.kind === 'bat' || pk.kind === 'pipe') {
               const spr = sprites[pk.kind];
+              const ww = Math.round(spr.width * 0.9), wh = Math.round(spr.height * 0.9);
               ctx.save();
               ctx.globalCompositeOperation = 'lighter';
-              const aura = ctx.createRadialGradient(px, py - 12 + bob, 3, px, py - 12 + bob, 28);
+              const aura = ctx.createRadialGradient(px, py - 12 + bob, 3, px, py - 12 + bob, 30);
               aura.addColorStop(0, pk.kind === 'pipe' ? 'rgba(110, 225, 255, 0.48)' : 'rgba(255, 208, 72, 0.48)');
               aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
               ctx.fillStyle = aura;
-              ctx.beginPath(); ctx.arc(px, py - 12 + bob, 28, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(px, py - 12 + bob, 30, 0, Math.PI * 2); ctx.fill();
               ctx.restore();
               ctx.save();
               ctx.translate(px, py - 12 + Math.round(bob));
-              ctx.rotate(-0.18);
-              ctx.drawImage(spr, -Math.round(spr.width * 0.5), -Math.round(spr.height * 0.5));
+              ctx.rotate(-0.18 + Math.sin(time * 2.5) * 0.05);
+              ctx.drawImage(spr, -Math.round(ww * 0.5), -Math.round(wh * 0.5), ww, wh);
               ctx.restore();
             } else if (pk.kind === 'apple' || pk.kind === 'chicken' || pk.kind === 'money' || pk.kind === 'gold' || pk.kind === 'star' || pk.kind === 'energy' || pk.kind === 'heal') {
               const sKey = (pk.kind === 'energy' || pk.kind === 'heal') ? 'energyDrink' : pk.kind;
@@ -7106,14 +7057,16 @@
               flashAlpha,
               fxColor: t.isBoss ? (t.kind === 'clubBoss' ? '#2ee8ff' : '#ff334d') : (t.kind === 'thrower' ? '#c860ff' : (isHeavyClass ? '#ff5533' : (t.kind === 'fast' ? '#78ff9e' : '#ffb800')))
             });
-            if (t.weapon && !['KNOCKDOWN', 'HURT'].includes(t.state)) {
-              const wSpr = sprites[t.weapon.type];
-              const swinging = t.state === 'ATTACK';
-              ctx.save();
-              ctx.translate(swinging ? 34 : 18, swinging ? -92 : -84);
-              ctx.rotate(swinging ? 0.14 : -0.78);
-              ctx.drawImage(wSpr, -4, -Math.round(wSpr.height * 0.5));
-              ctx.restore();
+            if (t.weapon && !['KNOCKDOWN', 'HURT', 'WAKEUP', 'GRABBED'].includes(t.state)) {
+              const isWindup = t.state === 'WINDUP';
+              const isAtk = t.state === 'ATTACK';
+              const dur = isAtk ? Math.max(0.01, t.attackDuration) : Math.max(0.01, t.windupDuration);
+              drawHeldWeapon(ctx, t.weapon, {
+                mode: isAtk ? 'swing' : (isWindup ? 'windup' : (walking ? 'walk' : 'idle')),
+                progress: clamp(t.stateTime / dur, 0, 1),
+                walkPhase: t.walkDist * 1.15,
+                time
+              });
             }
             ctx.restore();
 
@@ -7207,15 +7160,23 @@
               flashAlpha: fp.hitFlashTimer > 0 ? 0.85 : 0,
               fxColor: fp.state === 'STAR' ? '#ffe855' : hCfg.fxColor
             });
-            if (fp.weapon && !['KNOCKDOWN', 'HURT', 'GRAB'].includes(fp.state)) {
-              const wSpr = sprites[fp.weapon.type];
-              const swinging = ['ATTACK', 'KICK', 'DASH_ATTACK'].includes(fp.state);
-              const wCurve = swinging ? computeStrikeCurve(pProgress) : 0;
-              ctx.save();
-              ctx.translate(swinging ? 26 + wCurve * 14 : 18, swinging ? -96 + wCurve * 6 : -88);
-              ctx.rotate(swinging ? -0.35 + wCurve * 0.65 : -0.78);
-              ctx.drawImage(wSpr, -4, -Math.round(wSpr.height * 0.5));
-              ctx.restore();
+            if (fp.weapon && !['KNOCKDOWN', 'HURT', 'WAKEUP'].includes(fp.state)) {
+              const isWeaponSwing = ['ATTACK', 'DASH_ATTACK', 'AIR_ATTACK'].includes(fp.state);
+              const mode = isWeaponSwing
+                ? 'swing'
+                : (fp.state === 'BLOCK'
+                  ? 'block'
+                  : (fp.state === 'THROW' || fp.state === 'GRAB' || fp.state === 'KICK'
+                    ? 'tuck'
+                    : (fp.state === 'DASH'
+                      ? 'dash'
+                      : (walking ? 'walk' : 'idle'))));
+              drawHeldWeapon(ctx, fp.weapon, {
+                mode,
+                progress: pProgress,
+                walkPhase: fp.walkDist * 1.15,
+                time
+              });
             }
             ctx.restore();
 
@@ -7793,6 +7754,93 @@
           inkStroke(ctx, (c) => { c.moveTo(0, VH); c.lineTo(0, VH - 28); c.lineTo(94, VH - 20); c.lineTo(136, VH); c.closePath(); }, '#0d101c', 2.0);
           inkStroke(ctx, (c) => { c.moveTo(VW, VH); c.lineTo(VW, VH - 28); c.lineTo(VW - 94, VH - 20); c.lineTo(VW - 136, VH); c.closePath(); }, '#0d101c', 2.0);
         }
+      }
+
+      function drawHeldWeapon(ctx, weapon, opts) {
+        const wSpr = sprites[weapon.type];
+        if (!wSpr) return;
+        const wW = Math.round(wSpr.width * 0.90), wH = Math.round(wSpr.height * 0.90);
+        const mode = opts.mode || 'idle';
+        const p = clamp(opts.progress || 0, 0, 1);
+        const t = opts.time || 0;
+        const wp = opts.walkPhase || 0;
+
+        let hx = 28, hy = -112, rot = -0.68;
+        let showTrail = false;
+        let trailStart = -1.65, trailEnd = 0.25, trailAlpha = 0;
+
+        if (mode === 'windup') {
+          const e = easeOutCubic(p);
+          hx = 26 - e * 14;
+          hy = -112 - e * 16;
+          rot = -0.68 - e * 1.48;
+        } else if (mode === 'swing') {
+          if (p < 0.20) {
+            const c = p / 0.20;
+            hx = 24 - c * 12;
+            hy = -112 - c * 14;
+            rot = -0.68 - c * 1.38;
+          } else if (p <= 0.68) {
+            const s = easeOutCubic((p - 0.20) / 0.48);
+            hx = 14 + s * 36;
+            hy = -126 + s * 20;
+            rot = -1.85 + s * 2.15;
+            showTrail = true;
+            trailStart = -1.75;
+            trailEnd = rot + 0.08;
+            trailAlpha = Math.sin(clamp((p - 0.20) / 0.48, 0, 1) * Math.PI);
+          } else {
+            const rec = (p - 0.68) / 0.32;
+            hx = 50 - rec * 22;
+            hy = -106 - rec * 6;
+            rot = 0.30 - rec * 0.98;
+          }
+        } else if (mode === 'block') {
+          hx = 26; hy = -106; rot = -1.18;
+        } else if (mode === 'dash') {
+          hx = 30; hy = -102; rot = -0.32;
+        } else if (mode === 'tuck') {
+          hx = -6; hy = -94; rot = 2.35;
+        } else if (mode === 'walk') {
+          const bob = Math.abs(Math.sin(wp)) * 4;
+          hx = 27 + Math.cos(wp) * 4;
+          hy = -110 - bob;
+          rot = -0.64 + Math.sin(wp) * 0.14;
+        } else {
+          const br = Math.sin(t * 3.6);
+          hx = 28;
+          hy = -112 + br * 1.5;
+          rot = -0.68 + br * 0.04;
+        }
+
+        const isPipe = weapon.type === 'pipe';
+        if (showTrail && trailAlpha > 0.05) {
+          ctx.save();
+          ctx.translate(hx - 2, hy + 2);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = trailAlpha * 0.88;
+          const rOuter = 54, rInner = 28;
+          const col = isPipe ? '#62ecff' : '#ffc844';
+          const g = ctx.createRadialGradient(0, 0, rInner, 0, 0, rOuter);
+          g.addColorStop(0, 'rgba(255,255,255,0)');
+          g.addColorStop(0.55, col);
+          g.addColorStop(1, '#ffffff');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, rOuter, trailStart, trailEnd, false);
+          const midA = (trailStart + trailEnd) * 0.5;
+          ctx.quadraticCurveTo(Math.cos(midA) * rInner, Math.sin(midA) * rInner, Math.cos(trailStart) * rOuter, Math.sin(trailStart) * rOuter);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.rotate(rot);
+        // Anchor handle base neatly inside character's real painted lead fist without hiding the face
+        ctx.drawImage(wSpr, -9, -Math.round(wH * 0.5), wW, wH);
+        ctx.restore();
       }
 
       function drawSOR4CombatFX(ctx, state, dx, dy, h, scaleM) {
