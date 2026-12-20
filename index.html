@@ -3967,6 +3967,10 @@
 
           if (!this.enteredArena) {
             if (this.x >= cam.x + 24 && this.x <= cam.x + VW - 24) this.enteredArena = true;
+            else if (this.animT > 2.4) {
+              this.x = clamp(this.x, cam.x + 36, cam.x + VW - 36);
+              this.enteredArena = true;
+            }
           } else {
             const leftW = cam.x + 22, rightW = cam.x + VW - 22;
             // SoR4 Wall Bounce on heavy knockdowns / throws slamming the screen edge!
@@ -4042,19 +4046,23 @@
           id: 0,
           theme: 'z1',
           name: 'Переулок Гарлема',
-          length: 2800,
+          length: 3680,
+          exitX: 3500,
+          exitLabel: 'CLUB METRO ➔',
+          exitBanner: 'ДВЕРЬ В КЛУБ METRO ОТКРЫТА! ➔ ИДИ В ВЫХОД!',
           laneMinY: WALK_TOP,
           laneMaxY: WALK_BOT,
           introChapter: 'ГЛАВА 1 · ПЕРЕУЛОК ГАРЛЕМА',
-          introLine: 'Банда Костолома перекрыла ночной Гарлем. Прорвись к выходу — в синих бочках лежат энергетики!',
+          introLine: 'Банда Костолома перекрыла ночной Гарлем. Прорвись через квартал к входу в Клуб METRO!',
           bossChapter: 'БОСС ГЛАВЫ 1 · ШРАМ',
-          bossLine: 'Шрам: «Дальше квартала не пройдёте! Снесите этих двоих!»',
+          bossLine: 'Шрам: «Крыша METRO закрыта для посторонних! Снесите этих двоих!»',
           clearTitle: 'ПЕРЕУЛОК <span>ЗАЧИЩЕН!</span>',
           clearSub: 'Дорога на неоновую крышу клуба METRO открыта! (+35 HP и полная Ярость на следующий этап)',
           buildings: [
             { x: 0, spr: 'z1StoopAndGate' }, { x: 290, spr: 'z1BrickNeon' }, { x: 620, spr: 'z1ShutterBarriers' },
             { x: 920, spr: 'z1StoopAndGate' }, { x: 1210, spr: 'z1BrickNeon' }, { x: 1540, spr: 'z1ShutterBarriers' },
-            { x: 1840, spr: 'z1StoopAndGate' }, { x: 2130, spr: 'z1BrickNeon' }, { x: 2460, spr: 'z1ShutterBarriers' }
+            { x: 1840, spr: 'z1StoopAndGate' }, { x: 2130, spr: 'z1BrickNeon' }, { x: 2460, spr: 'z1ShutterBarriers' },
+            { x: 2760, spr: 'z1StoopAndGate' }, { x: 3050, spr: 'z1BrickNeon' }, { x: 3380, spr: 'z1ShutterBarriers' }
           ],
           props: [
             ['hydrant', 165, CURB_Y + 2, false],
@@ -4073,7 +4081,11 @@
             ['supplyBarrel', 1995, CURB_Y + 8, true],
             ['crate', 2160, CURB_Y + 6, true, 'bat'],
             ['barrel', 2195, CURB_Y + 5, true],
-            ['supplyBarrel', 2480, CURB_Y + 8, true]
+            ['supplyBarrel', 2480, CURB_Y + 8, true],
+            ['taxi', 2680, CURB_Y + 6, false],
+            ['crate', 2920, CURB_Y + 5, true, 'pipe'],
+            ['supplyBarrel', 3160, CURB_Y + 8, true],
+            ['barrel', 3220, CURB_Y + 6, true]
           ],
           zones: [
             {
@@ -4093,7 +4105,7 @@
             },
             {
               id: 's1_z2',
-              triggerX: 960,
+              triggerX: 880,
               waves: [
                 [
                   { type: 'fast', side: 'left', y: 386 },
@@ -4102,15 +4114,31 @@
                 ],
                 [
                   { type: 'fast', side: 'left', y: 374 },
-                  { type: 'fast', side: 'right', y: 460 },
-                  { type: 'heavy', side: 'left', y: 412 },
-                  { type: 'normal', side: 'right', y: 432 }
+                  { type: 'normal', side: 'right', y: 460 },
+                  { type: 'heavy', side: 'left', y: 412 }
+                ]
+              ]
+            },
+            {
+              id: 's1_z3',
+              triggerX: 1650,
+              waves: [
+                [
+                  { type: 'normal', side: 'left', y: 384 },
+                  { type: 'fast', side: 'right', y: 456 },
+                  { type: 'thrower', side: 'right', y: 414 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 376 },
+                  { type: 'heavy', side: 'right', y: 416 },
+                  { type: 'normal', side: 'right', y: 454 },
+                  { type: 'thrower', side: 'left', y: 432 }
                 ]
               ]
             },
             {
               id: 's1_boss',
-              triggerX: 1840,
+              triggerX: 2420,
               isBoss: true,
               bossName: '🥊 ГЛАВАРЬ РАЙОНА: ШРАМ',
               waves: [
@@ -4127,21 +4155,25 @@
           id: 1,
           theme: 'z2',
           name: 'Клуб METRO',
-          length: 2950,
+          length: 3740,
+          exitX: 3550,
+          exitLabel: 'ROXXON LIFT ↓',
+          exitBanner: 'ГРУЗОВОЙ ЛИФТ В БУНКЕР ОТКРЫТ! ➔ ЗАХОДИ!',
           laneMinY: WALK_TOP,
           laneMaxY: WALK_BOT,
           introChapter: 'ГЛАВА 2 · КЛУБ НА КРЫШЕ «METRO»',
-          introLine: 'Ты пробился на крышу клуба METRO. Разберись с охраной и доберись до Диджея Молота!',
+          introLine: 'Ты на неоновой крыше клуба METRO. Зачисти танцпол и отбери ключ от лифта у Диджея Молота!',
           bossChapter: 'БОСС ГЛАВЫ 2 · ДИДЖЕЙ МОЛОТ',
           bossLine: 'Диджей Молот: «Включаю бас на максимум — вас сдует с крыши!»',
           clearTitle: 'КЛУБ METRO <span>ЗАХВАЧЕН!</span>',
-          clearSub: 'Охрана крыши повержена! Впереди финал — подземный бетонный бункер ROXXON.',
+          clearSub: 'Охрана крыши повержена! Спускаемся в финал — подземный бетонный бункер ROXXON.',
           buildings: [
             { x: 0, spr: 'z2SpeakerBay' }, { x: 290, spr: 'z2DjStage' },
             { x: 690, spr: 'z2SpeakerBay' }, { x: 980, spr: 'z2DjStage' },
             { x: 1380, spr: 'z2SpeakerBay' }, { x: 1670, spr: 'z2DjStage' },
             { x: 2070, spr: 'z2SpeakerBay' }, { x: 2360, spr: 'z2DjStage' },
-            { x: 2760, spr: 'z2SpeakerBay' }
+            { x: 2760, spr: 'z2SpeakerBay' }, { x: 3050, spr: 'z2DjStage' },
+            { x: 3450, spr: 'z2SpeakerBay' }
           ],
           props: [
             ['supplyBarrel', 190, CURB_Y + 8, true],
@@ -4155,7 +4187,10 @@
             ['barrel', 1715, CURB_Y + 5, true],
             ['supplyBarrel', 2020, CURB_Y + 8, true],
             ['crate', 2350, CURB_Y + 5, true, 'pipe'],
-            ['supplyBarrel', 2560, CURB_Y + 8, true]
+            ['supplyBarrel', 2560, CURB_Y + 8, true],
+            ['crate', 2840, CURB_Y + 6, true, 'bat'],
+            ['barrel', 2880, CURB_Y + 5, true],
+            ['supplyBarrel', 3210, CURB_Y + 8, true]
           ],
           zones: [
             {
@@ -4176,7 +4211,7 @@
             },
             {
               id: 's2_z2',
-              triggerX: 1060,
+              triggerX: 940,
               waves: [
                 [
                   { type: 'fast', side: 'left', y: 386 },
@@ -4186,14 +4221,30 @@
                 [
                   { type: 'fast', side: 'left', y: 374 },
                   { type: 'normal', side: 'right', y: 462 },
-                  { type: 'thrower', side: 'left', y: 438 },
                   { type: 'heavy', side: 'left', y: 412 }
                 ]
               ]
             },
             {
+              id: 's2_z3',
+              triggerX: 1740,
+              waves: [
+                [
+                  { type: 'normal', side: 'left', y: 386 },
+                  { type: 'fast', side: 'right', y: 452 },
+                  { type: 'thrower', side: 'right', y: 412 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 380 },
+                  { type: 'heavy', side: 'right', y: 416 },
+                  { type: 'thrower', side: 'left', y: 456 },
+                  { type: 'normal', side: 'right', y: 438 }
+                ]
+              ]
+            },
+            {
               id: 's2_boss',
-              triggerX: 2020,
+              triggerX: 2480,
               isBoss: true,
               bossName: '🎧 БОСС КЛУБА: ДИДЖЕЙ МОЛОТ',
               waves: [
@@ -4210,20 +4261,24 @@
           id: 2,
           theme: 'z3',
           name: 'Бункер ROXXON',
-          length: 2550,
+          length: 3510,
+          exitX: 3340,
+          exitLabel: 'SECTOR CLEAR ★',
+          exitBanner: 'ШЛЮЗ ROXXON РАЗБЛОКИРОВАН! ПОБЕДА!',
           laneMinY: WALK_TOP,
           laneMaxY: WALK_BOT,
           introChapter: 'ФИНАЛ · БУНКЕР ROXXON',
-          introLine: 'Подземная бетонная арена корпорации. Собери оружие и победи Костолома в решающем бою!',
+          introLine: 'Подземная арена корпорации. Сбрасывай бандитов в провалы и одолей Костолома у шлюза!',
           bossChapter: 'ФИНАЛЬНЫЙ БОСС · КОСТОЛОМ',
-          bossLine: 'Костолом: «Вы пришли прямо в моё логово. Сейчас я раздавлю обоих!»',
+          bossLine: 'Костолом: «Вы дошли до самого реактора. Здесь вам обоим конец!»',
           clearTitle: 'ИСТОРИЯ <span>ПРОЙДЕНА!</span>',
-          clearSub: 'Главари разгромлены и ночной Гарлем свободен! Отличная работа — можешь повторить зачистку другим бойцом.',
+          clearSub: 'Бункер ROXXON зачищен, главари разгромлены и ночной Гарлем свободен!',
           buildings: [
             { x: 0, spr: 'z3ArenaWallA' }, { x: 390, spr: 'z3ArenaWallB' },
             { x: 780, spr: 'z3ArenaWallA' }, { x: 1170, spr: 'z3ArenaWallB' },
             { x: 1560, spr: 'z3ArenaWallA' }, { x: 1950, spr: 'z3ArenaWallB' },
-            { x: 2340, spr: 'z3ArenaWallA' }
+            { x: 2340, spr: 'z3ArenaWallA' }, { x: 2730, spr: 'z3ArenaWallB' },
+            { x: 3120, spr: 'z3ArenaWallA' }
           ],
           props: [
             ['supplyBarrel', 180, CURB_Y + 8, true],
@@ -4236,7 +4291,11 @@
             ['crate', 1710, CURB_Y + 5, true, 'pipe'],
             ['barrel', 1745, CURB_Y + 6, true],
             ['supplyBarrel', 1940, CURB_Y + 8, true],
-            ['crate', 2140, CURB_Y + 6, true, 'bat']
+            ['crate', 2140, CURB_Y + 6, true, 'bat'],
+            ['supplyBarrel', 2420, CURB_Y + 8, true],
+            ['crate', 2680, CURB_Y + 5, true, 'pipe'],
+            ['barrel', 2715, CURB_Y + 6, true],
+            ['supplyBarrel', 3020, CURB_Y + 8, true]
           ],
           zones: [
             {
@@ -4257,7 +4316,7 @@
             },
             {
               id: 's3_z2',
-              triggerX: 960,
+              triggerX: 880,
               waves: [
                 [
                   { type: 'fast', side: 'left', y: 384 },
@@ -4272,8 +4331,25 @@
               ]
             },
             {
+              id: 's3_z3',
+              triggerX: 1620,
+              waves: [
+                [
+                  { type: 'normal', side: 'left', y: 384 },
+                  { type: 'fast', side: 'right', y: 452 },
+                  { type: 'thrower', side: 'right', y: 412 }
+                ],
+                [
+                  { type: 'fast', side: 'left', y: 376 },
+                  { type: 'heavy', side: 'right', y: 414 },
+                  { type: 'heavy', side: 'left', y: 448 },
+                  { type: 'thrower', side: 'right', y: 458 }
+                ]
+              ]
+            },
+            {
               id: 's3_boss',
-              triggerX: 1650,
+              triggerX: 2290,
               isBoss: true,
               bossName: '☠ ГЛАВАРЬ БАНДЫ: КОСТОЛОМ (БОСС)',
               waves: [
@@ -4302,6 +4378,8 @@
           this.currentZoneIndex = 0;
           this.currentWaveIndex = 0;
           this.zoneActive = false;
+          this.awaitingExit = false;
+          this.exitWaitTimer = 0;
           this.levelCleared = false;
           this.showGoArrow = false;
           this.goBlinkTimer = 0;
@@ -4320,6 +4398,8 @@
           this.currentZoneIndex = zoneIdx;
           this.currentWaveIndex = 0;
           this.zoneActive = false;
+          this.awaitingExit = false;
+          this.exitWaitTimer = 0;
           this.levelCleared = false;
           this.showGoArrow = false;
           this.goBlinkTimer = 0;
@@ -4335,19 +4415,23 @@
           const living = list.filter((fp) => !fp.out && fp.lives > 0);
           const leadList = living.length ? living : list;
           const leadX = leadList.reduce((mx, fp) => Math.max(mx, fp.x), 0);
+          const maxCameraX = Math.max(0, this.level.length - this.viewWidth);
 
           if (!this.cameraLocked) {
             const desiredCameraX = leadX - this.viewWidth * 0.42;
-            const maxCameraX = this.level.length - this.viewWidth;
             if (desiredCameraX > this.cameraX) {
               const nextCam = Math.min(desiredCameraX, maxCameraX);
               this.cameraX += (nextCam - this.cameraX) * Math.min(1, dt * 8);
               if (Math.abs(nextCam - this.cameraX) < 1) this.cameraX = nextCam;
             }
             const zone = this.currentZone;
-            if (zone && this.cameraX >= zone.triggerX) {
-              this.cameraX = zone.triggerX;
-              this.lockZone();
+            if (zone) {
+              const effectiveTriggerX = Math.min(zone.triggerX, maxCameraX);
+              const crossX = zone.triggerX + Math.min(340, this.viewWidth * 0.40);
+              if (this.cameraX >= effectiveTriggerX - 1 || leadX >= crossX) {
+                this.cameraX = clamp(effectiveTriggerX, 0, maxCameraX);
+                this.lockZone();
+              }
             }
           }
 
@@ -4356,6 +4440,19 @@
           list.forEach((fp) => {
             fp.x = clamp(fp.x, leftBound, rightBound);
           });
+
+          if (this.awaitingExit) {
+            this.exitWaitTimer -= dt;
+            this.goBlinkTimer += dt;
+            const exitX = this.level.exitX || (this.level.length - 175);
+            if (leadX >= exitX - 68 || this.exitWaitTimer <= 0) {
+              this.awaitingExit = false;
+              this.levelCleared = true;
+              this.showGoArrow = false;
+              sfx.pickup();
+            }
+            return;
+          }
 
           if (this.zoneActive) {
             const aliveEnemies = enemies.filter((e) => !e.isDead);
@@ -4390,8 +4487,16 @@
             this.cameraLocked = false;
             this.currentZoneIndex++;
             if (this.currentZoneIndex >= this.level.zones.length) {
-              this.levelCleared = true;
-              this.showGoArrow = false;
+              bossCardEl.style.display = 'none';
+              const st = getStage();
+              const isFinale = currentStageIdx >= STAGES_DATA.length - 1;
+              this.awaitingExit = true;
+              this.exitWaitTimer = isFinale ? 2.4 : 6.5;
+              this.showGoArrow = !isFinale;
+              this.goBlinkTimer = 0;
+              if (typeof showStoryBanner === 'function' && st.exitBanner) {
+                showStoryBanner(isFinale ? 'ФИНАЛ ЗАВЕРШЁН!' : 'ВЫХОД ОТКРЫТ!', st.exitBanner, 3.6);
+              }
             } else {
               this.showGoArrow = true;
               this.goBlinkTimer = 0;
@@ -4473,15 +4578,15 @@
         });
 
         if (stage.theme === 'z1') {
-          [420, 1180, 2060].forEach((hx, idx) => {
+          [420, 1180, 1960, 2740].forEach((hx, idx) => {
             stageHazards.push({ type: 'steam', x: hx, y: 432, rx: 40, ry: 18, state: 'idle', timer: 1.5 + idx * 0.9 });
           });
         } else if (stage.theme === 'z2') {
-          [460, 1290, 2240].forEach((hx, idx) => {
+          [460, 1280, 2080, 2860].forEach((hx, idx) => {
             stageHazards.push({ type: 'electro', x: hx, y: 422, rx: 52, ry: 20, state: 'idle', timer: 1.8 + idx * 1.1 });
           });
         } else {
-          [[260, 488, 72, 18], [585, 456, 38, 12], [910, 492, 90, 20], [1480, 486, 68, 18], [1980, 490, 74, 18]].forEach(([hx, hy, hw, hh]) => {
+          [[260, 488, 72, 18], [585, 456, 38, 12], [910, 492, 90, 20], [1480, 486, 68, 18], [1980, 490, 74, 18], [2480, 484, 70, 18], [2890, 452, 46, 14]].forEach(([hx, hy, hw, hh]) => {
             stageHazards.push({ type: 'pit', x: hx, y: hy, rx: hw, ry: hh, state: 'active', timer: 0 });
           });
         }
@@ -5056,7 +5161,7 @@
         const qs = new URLSearchParams(window.location.search);
         if (!keepStats && qs.get('boss') === '1') {
           const bIdx = stage.zones.length - 1;
-          const bx = stage.zones[bIdx].triggerX;
+          const bx = Math.min(stage.zones[bIdx].triggerX, Math.max(0, stage.length - VW));
           fighters[0].x = bx + 220;
           fighters[1].x = bx + 175;
           levelManager.reset(VW, bIdx, bx);
@@ -6521,6 +6626,7 @@
         levelManager.viewWidth = VW;
         levelManager.update(dt, activeF, thugs);
         cam.x = levelManager.cameraX;
+        goBannerEl.textContent = levelManager.awaitingExit ? 'ВЫХОД ОТКРЫТ · GO ➔' : 'ВПЕРЁД · GO ➔';
         goBannerEl.style.display = levelManager.isGoArrowVisible() ? 'block' : 'none';
 
         if (levelManager.levelCleared && !victoryQueued) {
@@ -6714,6 +6820,8 @@
           if (bx + bw < -10 || bx > VW + 10) return;
           ctx.drawImage(b.sprite, bx, SIDEWALK_Y - bh + sy, bw, bh);
         });
+
+        drawStageExitLandmark(ox, sy, time);
 
         neonSigns.forEach((s) => {
           const nx = Math.round(s.x + ox);
@@ -7529,8 +7637,9 @@
             ctx.beginPath(); ctx.moveTo(topX, SIDEWALK_Y + 6); ctx.lineTo(topX + skew, VH); ctx.stroke();
           }
 
-          [[260, 488, 92, 22], [585, 456, 46, 14], [910, 492, 118, 24], [1480, 486, 86, 20], [1980, 490, 96, 22]].forEach(([hxWorld, hy, hw, hh]) => {
-            const hx = hxWorld + ox;
+          stageHazards.forEach((hz) => {
+            if (hz.type !== 'pit') return;
+            const hx = hz.x + ox, hy = hz.y, hw = hz.rx * 1.25, hh = hz.ry * 1.22;
             if (hx + hw + 12 < 0 || hx - hw - 12 > VW) return;
             const pitPath = (c, exp = 0) => {
               const ex = hw + exp, ey = hh + exp * 0.35;
@@ -7577,7 +7686,7 @@
             ctx.restore();
           });
 
-          [[360, 424, -0.18], [760, 450, -0.22], [1240, 434, 0.16], [1760, 444, -0.15]].forEach(([txWorld, ty, ang]) => {
+          [[360, 424, -0.18], [760, 450, -0.22], [1240, 434, 0.16], [1760, 444, -0.15], [2420, 428, 0.19], [2980, 446, -0.17]].forEach(([txWorld, ty, ang]) => {
             const tx = txWorld + ox;
             if (tx < -100 || tx > VW + 100) return;
             ctx.save(); ctx.translate(tx, ty); ctx.rotate(ang);
@@ -7587,6 +7696,70 @@
 
           ctx.restore();
         }
+
+        const stEnd = getStage();
+        if (levelManager.awaitingExit) {
+          const ex = Math.round((stEnd.exitX || (LEVEL_W - 175)) + ox);
+          if (ex > -140 && ex < VW + 140) {
+            const pulse = 0.55 + 0.45 * Math.sin(time * 8);
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.strokeStyle = `rgba(92, 255, 168, ${pulse})`;
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.ellipse(ex, 418, 56, 22, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = `rgba(60, 255, 175, ${(0.18 * pulse).toFixed(2)})`;
+            ctx.fill();
+            ctx.fillStyle = '#a8ffd0';
+            ctx.font = '900 10.5px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ВХОД ➔', ex, 422);
+            ctx.restore();
+          }
+        }
+      }
+
+      function drawStageExitLandmark(ox, sy, time) {
+        const st = getStage();
+        const ex = Math.round((st.exitX || (LEVEL_W - 175)) + ox);
+        if (ex < -180 || ex > VW + 180) return;
+        const openNow = Boolean(levelManager.awaitingExit || levelManager.levelCleared);
+        const pulse = openNow ? (0.65 + 0.35 * Math.sin(time * 7)) : 0.4;
+        const accent = openNow ? '#58ff9c' : (st.theme === 'z2' ? '#2ee8ff' : '#ff4d62');
+        const gw = 136, gh = 176;
+        const gx = ex - Math.round(gw * 0.5);
+        const gy = SIDEWALK_Y - gh + Math.round(sy);
+
+        ctx.save();
+        // Heavy architectural frame flush at stage end
+        inkStroke(ctx, (c) => c.rect(gx, gy, gw, gh), '#181e2c', 2.4, '#090d16');
+        ctx.fillStyle = openNow ? '#0c2b22' : '#0b0e18';
+        ctx.fillRect(gx + 14, gy + 36, gw - 28, gh - 36);
+        if (openNow) {
+          const portal = ctx.createLinearGradient(ex, gy + 36, ex, SIDEWALK_Y);
+          portal.addColorStop(0, `rgba(92, 255, 168, ${(0.58 * pulse).toFixed(2)})`);
+          portal.addColorStop(1, `rgba(38, 232, 255, ${(0.24 * pulse).toFixed(2)})`);
+          ctx.fillStyle = portal;
+          ctx.fillRect(gx + 14, gy + 36, gw - 28, gh - 36);
+        } else {
+          // Sealed shutter bars while bosses still guard the sector
+          ctx.strokeStyle = '#28324a';
+          ctx.lineWidth = 2.2;
+          for (let ry = gy + 46; ry < SIDEWALK_Y; ry += 18) {
+            ctx.beginPath(); ctx.moveTo(gx + 14, ry); ctx.lineTo(gx + gw - 14, ry); ctx.stroke();
+          }
+        }
+        // Neon marquee header with destination label
+        inkStroke(ctx, (c) => c.roundRect(gx - 6, gy - 4, gw + 12, 30, 5), '#0e1526', 2, accent);
+        ctx.fillStyle = openNow ? '#a8ffd0' : '#ffd5dc';
+        ctx.font = '900 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(st.exitLabel || 'EXIT ➔', ex, gy + 15);
+        // Side status beacon lights
+        [-gw * 0.44, gw * 0.44].forEach((bxOff) => {
+          ctx.fillStyle = accent;
+          ctx.beginPath(); ctx.arc(ex + bxOff, gy + 66, 5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
       }
 
       function cArcRings(c, mx, my) {
